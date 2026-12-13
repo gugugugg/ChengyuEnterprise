@@ -1,0 +1,13 @@
+{
+  "round": "practice",
+  "reference": false,
+  "source": "journey",
+  "label": "裁判归因演练",
+  "start": "2026-12-13T06:02:00+08:00",
+  "end": "2026-12-13T06:02:00+08:00",
+  "counts": {
+    "fail": 2
+  },
+  "unique_issues": 0,
+  "observations": 2
+}

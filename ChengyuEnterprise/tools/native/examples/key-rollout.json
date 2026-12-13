@@ -1,0 +1,24 @@
+{
+  "at": "2026-12-11T08:30",
+  "keyboard": {
+    "name": "生鲜一号秤", "pages": 1, "rows": 3, "columns": 5,
+    "reserved": [1, 15], "legend_width": 8, "legend_height": 1,
+    "sections": [{"department": "蔬果", "first": 2, "last": 10}]
+  },
+  "products": [
+    {
+      "format": "gross", "sku": "F327", "name": "红心柚", "price": 1290, "tare": 20, "unit": "kg",
+      "plu": 327, "desired": 2, "department": "蔬果", "locked": true,
+      "notices": [{"ticket": 907, "fixed_price": 1090, "valid_until": "2026-12-12"}]
+    },
+    {
+      "format": "gross", "sku": "F561", "name": "精品红富士", "nickname": "红富士",
+      "department": "蔬果", "price": 1490, "tare": 8, "plu": 561, "current": 4
+    },
+    {
+      "format": "gross", "sku": "B103", "name": "散装芝麻小饼", "department": "烘焙",
+      "price": 4590, "tare": 15, "plu": 103, "desired": 11, "width": 2
+    }
+  ],
+  "samples": [{"key": 2, "grams": 1020}, {"key": 4, "grams": 508}, {"key": 11, "grams": 265}]
+}

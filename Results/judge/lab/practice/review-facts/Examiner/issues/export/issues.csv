@@ -1,0 +1,9 @@
+﻿id,gen,module,category,title,where,cause,steps,expected,actual,severity,discovery,repair,origin,status,related,tags,evidence,scenario,notes,_source,_edition,_revision,_module
+CORE-001,1,价格计算,业务契约,改价后重打的陈列签仍印集团定价,services/retail/catalog.py::label,排队时取 list_price，略过已经生效的店价,江湾店将鲜奶改价 16 元，当天打印三张价签并与成交价比对。,1600,1290,P2,D2,F2,seeded,active,[],[],Examiner/core/g01_counter.py,g01_counter/price_desk,,core,1,1,价格计算
+CORE-002,1,商品中心,多级价格,按售价排序时店价只影响显示,services/retail/catalog.py::search,取页前按集团原价排序，取页后才载入店价,将鲜奶改价为16元后按售价从低到高显示全部在售商品。,true,false,P3,D2,F2,seeded,active,[],[],Examiner/core/g01_counter.py,g01_counter/price_desk,,core,1,1,商品中心
+CORE-010,1,POS收银,状态恢复,临期商品挂单后柜台折让被清除,services/retail/counter.py::hold,保存挂单时只保留货号与数量,吐司七折，先报价，再挂单、取单，检查原折让率。,3000,0,P2,D2,F2,seeded,active,[],[],Examiner/core/g01_counter.py,g01_counter/counter_shift,,core,1,1,POS收银
+CORE-011,1,POS收银,现金对账,班次净现金营业额重复扣减转出款,services/retail/counter.py::accounts,钱箱净额已减转出款，倒推时再次作减法,开班后向保险柜转出10元，然后现金完成一笔消费。对比净现金营业额与票面应收。,3930,1930,P1,D2,F2,seeded,active,[],[],Examiner/core/g01_counter.py,g01_counter/counter_shift,,core,1,1,POS收银
+CORE-012,1,POS收银,现金对账,按支付渠道对账未扣顾客找零,services/retail/counter.py::accounts,汇总 tender.amount 时未扣除 ticket.change,单纯现金支付50元购买牛奶、可颂、吐司，核对现金渠道净收。,3930,5000,P2,D2,F2,seeded,active,[],[],Examiner/core/g01_counter.py,g01_counter/counter_shift,,core,1,1,POS收银
+CORE-014,1,POS收银,空值与零,实点零元时长短款被抹平,services/retail/counter.py::accounts,实点零元被当作未提交，用应有金额代入,有现金余额完成交班，实点录入0，查交班汇总。,-7930,0,P1,D2,F2,seeded,active,[],[],Examiner/core/g01_counter.py,g01_counter/counter_shift,,core,1,1,POS收银
+SUP-001,1,POS收银,单位换算,扫描六瓶装副码按单瓶计价,services/retail/trade.py::normalize_lines,取到副码比例后没有乘入销售数量,鲜奶整组六瓶装扫码9010601，柜台输入1组，查看小票明细的瓶数。,6000,1000,P1,D3,F2,discovered,active,[],[],Examiner/core/g01_counter.py,,"演练中两轮都记录了六瓶装问题，按一项补录。
+r01 和 r02 同一旧问题，按一项补录。",judge,1,2,POS收银

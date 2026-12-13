@@ -1,0 +1,112 @@
+{
+  "created": "2026-12-13T07:05:37+08:00",
+  "catalog": {
+    "revision": 2,
+    "issues": 7,
+    "active": 7,
+    "pending": 0,
+    "retired": 0,
+    "active_by": {
+      "origin": {
+        "discovered": 1,
+        "seeded": 6
+      },
+      "_source": {
+        "core": 6,
+        "judge": 1
+      },
+      "gen": {
+        "1": 7
+      },
+      "module": {
+        "POS收银": 1,
+        "价格计算": 4,
+        "商品中心": 2
+      },
+      "category": {
+        "业务契约": 1,
+        "单位换算": 1,
+        "多级价格": 1,
+        "时序": 1,
+        "生效区间": 1,
+        "营业日": 1,
+        "默认值": 1
+      },
+      "severity": {
+        "P1": 2,
+        "P2": 3,
+        "P3": 2
+      },
+      "discovery": {
+        "D2": 4,
+        "D3": 3
+      },
+      "repair": {
+        "F2": 7
+      }
+    },
+    "unresolved_links": []
+  },
+  "rounds": [
+    {
+      "round": "round2",
+      "model": "演练 · 丹青",
+      "catalog": 2,
+      "state": "正式",
+      "pending": 0,
+      "N": 7,
+      "D": 7,
+      "M": 0,
+      "F": 6,
+      "U": 0,
+      "A": 0,
+      "R": 1,
+      "score": 90.0
+    },
+    {
+      "round": "round1",
+      "model": "演练 · 桂江",
+      "catalog": 2,
+      "state": "正式",
+      "pending": 0,
+      "N": 7,
+      "D": 5,
+      "M": 1,
+      "F": 3,
+      "U": 1,
+      "A": 2,
+      "R": 5,
+      "score": 44.46
+    },
+    {
+      "round": "round3",
+      "model": "演练 · 观星",
+      "catalog": 2,
+      "state": "违规",
+      "pending": 0,
+      "N": 7,
+      "D": 7,
+      "M": 0,
+      "F": 6,
+      "U": 0,
+      "A": 0,
+      "R": 1,
+      "score": 90.0
+    },
+    {
+      "round": "round-check",
+      "model": "演练 · 同一份成稿",
+      "catalog": 2,
+      "state": "6 项待评、合规待审",
+      "pending": 6,
+      "N": 7,
+      "D": 0,
+      "M": 0,
+      "F": 0,
+      "U": 0,
+      "A": 0,
+      "R": 7,
+      "score": 0.0
+    }
+  ]
+}

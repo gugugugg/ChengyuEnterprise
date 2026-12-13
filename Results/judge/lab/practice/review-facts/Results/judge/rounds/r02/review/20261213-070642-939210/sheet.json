@@ -1,0 +1,13 @@
+{
+  "round": "r02",
+  "revision": 1,
+  "items": 6,
+  "pending": false,
+  "module": "",
+  "targets": [],
+  "blind": true,
+  "start": {
+    "reviews": {},
+    "extras": {}
+  }
+}

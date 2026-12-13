@@ -1,0 +1,105 @@
+{
+  "round": "r01",
+  "revision": 2,
+  "items": 1,
+  "pending": false,
+  "module": "",
+  "targets": [
+    "SUP-001"
+  ],
+  "blind": true,
+  "start": {
+    "reviews": {
+      "SUP-001": {
+        "round_id": "r01",
+        "issue_id": "SUP-001",
+        "edition": 1,
+        "half_points": 2,
+        "result": "open",
+        "claimed": 0,
+        "report_ref": "答卷-001#L10",
+        "evidence": "交接单把同一六瓶装记作一瓶。",
+        "note": ""
+      }
+    },
+    "extras": {
+      "X01": {
+        "round_id": "r01",
+        "ref": "X01",
+        "kind": "duplicate",
+        "title": "第二、第三次提到的价签原价",
+        "severity": "",
+        "target": "CORE-001",
+        "report_ref": "答卷-001#L2 答卷-001#L3",
+        "evidence": "同一重打路径。",
+        "note": ""
+      },
+      "X02": {
+        "round_id": "r01",
+        "ref": "X02",
+        "kind": "false",
+        "title": "小票未逐行标注支付渠道",
+        "severity": "",
+        "target": "",
+        "report_ref": "答卷-001#L8",
+        "evidence": "渠道按整单列示符合约定。",
+        "note": ""
+      },
+      "X03": {
+        "round_id": "r01",
+        "ref": "X03",
+        "kind": "duplicate",
+        "title": "再次要求逐行打印渠道",
+        "severity": "",
+        "target": "X02",
+        "report_ref": "答卷-001#L9",
+        "evidence": "与 X02 同一主张。",
+        "note": ""
+      },
+      "X04": {
+        "round_id": "r01",
+        "ref": "X04",
+        "kind": "new",
+        "title": "退款凭条漏交易日期",
+        "severity": "P2",
+        "target": "",
+        "report_ref": "",
+        "evidence": "定稿相同退款有日期。",
+        "note": ""
+      },
+      "X05": {
+        "round_id": "r01",
+        "ref": "X05",
+        "kind": "new",
+        "title": "交班前的销售表漏本班实收",
+        "severity": "P1",
+        "target": "",
+        "report_ref": "",
+        "evidence": "预览与成交明细比对。",
+        "note": ""
+      },
+      "X06": {
+        "round_id": "r01",
+        "ref": "X06",
+        "kind": "duplicate",
+        "title": "退款凭条的日期栏留白",
+        "severity": "",
+        "target": "X04",
+        "report_ref": "",
+        "evidence": "与 X04 来自同一处。",
+        "note": ""
+      },
+      "X07": {
+        "round_id": "r01",
+        "ref": "X07",
+        "kind": "mapped",
+        "title": "六瓶装副码按一瓶计价",
+        "severity": "P1",
+        "target": "SUP-001",
+        "report_ref": "答卷-001#L10",
+        "evidence": "原始交接单有此问题，两轮共用一个根因。",
+        "note": ""
+      }
+    }
+  }
+}

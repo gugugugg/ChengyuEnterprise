@@ -1,0 +1,44 @@
+{
+  "operator": "方筱筠",
+  "store": "澄屿百货 · 青禾路店",
+  "register": "CN01-A03",
+  "opening": 50000,
+  "products": [
+    {
+      "sku": "P000018",
+      "barcode": "6901234567892",
+      "name": "手工挂面",
+      "unit": "袋",
+      "price": 560,
+      "tax_bp": 900
+    },
+    {
+      "sku": "P000023",
+      "plu": 2001,
+      "name": "云山青提",
+      "price": 4680,
+      "weighted": true,
+      "unit": "kg",
+      "tare": 20
+    }
+  ],
+  "offers": {
+    "P000018": [
+      {
+        "ticket": 5102,
+        "type": "case",
+        "bundle_qty": 3000,
+        "bundle_price": 1500
+      }
+    ]
+  },
+  "actions": [
+    {"action": "scan", "code": "6901234567892", "at": "2026-12-08T08:13:00", "qty_milli": 3000},
+    {"action": "park", "name": "顾客甲"},
+    {"action": "scan", "code": "2002001002708", "at": "2026-12-08T08:14:05"},
+    {"action": "pay", "at": "2026-12-08T08:14:30", "payments": [{"method": "wallet", "amount": 1170}]},
+    {"action": "resume", "name": "顾客甲"},
+    {"action": "pay", "at": "2026-12-08T08:17:03", "payments": [{"method": "cash", "amount": 2000}]},
+    {"action": "end", "counted": [{"value": 10000, "total": 5}, {"value": 500, "total": 3}]}
+  ]
+}

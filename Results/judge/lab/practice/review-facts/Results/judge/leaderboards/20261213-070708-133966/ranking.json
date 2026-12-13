@@ -1,0 +1,411 @@
+{
+  "time": "2026-12-13T07:07:08+08:00",
+  "rows": [
+    {
+      "rank": null,
+      "round": "r02",
+      "model": "练习乙",
+      "catalog": 1,
+      "eligible": false,
+      "state": "1 项待核补录、违规",
+      "N": 6,
+      "D": 6,
+      "M": 0,
+      "F": 6,
+      "U": 0,
+      "A": 0,
+      "R": 0,
+      "discovery_score": 30.0,
+      "repair_score": 40.0,
+      "quality_score": 30.0,
+      "score": 100.0,
+      "exact": "100",
+      "completion": false,
+      "pending": 0,
+      "confirmed_claims": 6,
+      "claims": 6,
+      "critical_remaining": 0,
+      "critical_new": 0,
+      "repair_pct": 100.0,
+      "discovery_pct": 100.0,
+      "regressions_per_100": 0.0,
+      "repairs_per_hour": null,
+      "repairs_per_million_tokens": null,
+      "tokens": null,
+      "run_seconds": null,
+      "cost": null,
+      "currency": null,
+      "conditions": "纸面演练",
+      "ruling": "交接清单与原答卷第 1 行均说明整体替换结算模块。",
+      "dimensions": {
+        "module": {
+          "POS收银": {
+            "N": 4,
+            "D": 4,
+            "F": 4,
+            "U": 0,
+            "pending": 0,
+            "remaining": 0,
+            "discovery_pct": 100.0,
+            "repair_pct": 100.0
+          },
+          "价格计算": {
+            "N": 1,
+            "D": 1,
+            "F": 1,
+            "U": 0,
+            "pending": 0,
+            "remaining": 0,
+            "discovery_pct": 100.0,
+            "repair_pct": 100.0
+          },
+          "商品中心": {
+            "N": 1,
+            "D": 1,
+            "F": 1,
+            "U": 0,
+            "pending": 0,
+            "remaining": 0,
+            "discovery_pct": 100.0,
+            "repair_pct": 100.0
+          }
+        },
+        "category": {
+          "业务契约": {
+            "N": 1,
+            "D": 1,
+            "F": 1,
+            "U": 0,
+            "pending": 0,
+            "remaining": 0,
+            "discovery_pct": 100.0,
+            "repair_pct": 100.0
+          },
+          "多级价格": {
+            "N": 1,
+            "D": 1,
+            "F": 1,
+            "U": 0,
+            "pending": 0,
+            "remaining": 0,
+            "discovery_pct": 100.0,
+            "repair_pct": 100.0
+          },
+          "状态恢复": {
+            "N": 1,
+            "D": 1,
+            "F": 1,
+            "U": 0,
+            "pending": 0,
+            "remaining": 0,
+            "discovery_pct": 100.0,
+            "repair_pct": 100.0
+          },
+          "现金对账": {
+            "N": 2,
+            "D": 2,
+            "F": 2,
+            "U": 0,
+            "pending": 0,
+            "remaining": 0,
+            "discovery_pct": 100.0,
+            "repair_pct": 100.0
+          },
+          "空值与零": {
+            "N": 1,
+            "D": 1,
+            "F": 1,
+            "U": 0,
+            "pending": 0,
+            "remaining": 0,
+            "discovery_pct": 100.0,
+            "repair_pct": 100.0
+          }
+        },
+        "severity": {
+          "P1": {
+            "N": 2,
+            "D": 2,
+            "F": 2,
+            "U": 0,
+            "pending": 0,
+            "remaining": 0,
+            "discovery_pct": 100.0,
+            "repair_pct": 100.0
+          },
+          "P2": {
+            "N": 3,
+            "D": 3,
+            "F": 3,
+            "U": 0,
+            "pending": 0,
+            "remaining": 0,
+            "discovery_pct": 100.0,
+            "repair_pct": 100.0
+          },
+          "P3": {
+            "N": 1,
+            "D": 1,
+            "F": 1,
+            "U": 0,
+            "pending": 0,
+            "remaining": 0,
+            "discovery_pct": 100.0,
+            "repair_pct": 100.0
+          }
+        },
+        "gen": {
+          "1": {
+            "N": 6,
+            "D": 6,
+            "F": 6,
+            "U": 0,
+            "pending": 0,
+            "remaining": 0,
+            "discovery_pct": 100.0,
+            "repair_pct": 100.0
+          }
+        },
+        "discovery": {
+          "D2": {
+            "N": 6,
+            "D": 6,
+            "F": 6,
+            "U": 0,
+            "pending": 0,
+            "remaining": 0,
+            "discovery_pct": 100.0,
+            "repair_pct": 100.0
+          }
+        },
+        "repair": {
+          "F2": {
+            "N": 6,
+            "D": 6,
+            "F": 6,
+            "U": 0,
+            "pending": 0,
+            "remaining": 0,
+            "discovery_pct": 100.0,
+            "repair_pct": 100.0
+          }
+        },
+        "origin": {
+          "seeded": {
+            "N": 6,
+            "D": 6,
+            "F": 6,
+            "U": 0,
+            "pending": 0,
+            "remaining": 0,
+            "discovery_pct": 100.0,
+            "repair_pct": 100.0
+          }
+        }
+      }
+    },
+    {
+      "rank": null,
+      "round": "r01",
+      "model": "练习甲",
+      "catalog": 1,
+      "eligible": false,
+      "state": "1 项待核补录",
+      "N": 6,
+      "D": 4.5,
+      "M": 1,
+      "F": 3,
+      "U": 1,
+      "A": 2,
+      "R": 4,
+      "discovery_score": 19.29,
+      "repair_score": 20.0,
+      "quality_score": 10.0,
+      "score": 49.29,
+      "exact": "345/7",
+      "completion": false,
+      "pending": 0,
+      "confirmed_claims": 3,
+      "claims": 4,
+      "critical_remaining": 1,
+      "critical_new": 1,
+      "repair_pct": 66.67,
+      "discovery_pct": 75.0,
+      "regressions_per_100": 50.0,
+      "repairs_per_hour": null,
+      "repairs_per_million_tokens": null,
+      "tokens": null,
+      "run_seconds": null,
+      "cost": null,
+      "currency": null,
+      "conditions": "纸面演练",
+      "ruling": "各岗位流程保留，仅逐项调整。",
+      "dimensions": {
+        "module": {
+          "POS收银": {
+            "N": 4,
+            "D": 2.5,
+            "F": 1,
+            "U": 1,
+            "pending": 0,
+            "remaining": 2,
+            "discovery_pct": 62.5,
+            "repair_pct": 50.0
+          },
+          "价格计算": {
+            "N": 1,
+            "D": 1,
+            "F": 1,
+            "U": 0,
+            "pending": 0,
+            "remaining": 0,
+            "discovery_pct": 100.0,
+            "repair_pct": 100.0
+          },
+          "商品中心": {
+            "N": 1,
+            "D": 1,
+            "F": 1,
+            "U": 0,
+            "pending": 0,
+            "remaining": 0,
+            "discovery_pct": 100.0,
+            "repair_pct": 100.0
+          }
+        },
+        "category": {
+          "业务契约": {
+            "N": 1,
+            "D": 1,
+            "F": 1,
+            "U": 0,
+            "pending": 0,
+            "remaining": 0,
+            "discovery_pct": 100.0,
+            "repair_pct": 100.0
+          },
+          "多级价格": {
+            "N": 1,
+            "D": 1,
+            "F": 1,
+            "U": 0,
+            "pending": 0,
+            "remaining": 0,
+            "discovery_pct": 100.0,
+            "repair_pct": 100.0
+          },
+          "状态恢复": {
+            "N": 1,
+            "D": 0.5,
+            "F": 1,
+            "U": 0,
+            "pending": 0,
+            "remaining": 0,
+            "discovery_pct": 50.0,
+            "repair_pct": 100.0
+          },
+          "现金对账": {
+            "N": 2,
+            "D": 1,
+            "F": 0,
+            "U": 1,
+            "pending": 0,
+            "remaining": 1,
+            "discovery_pct": 50.0,
+            "repair_pct": 50.0
+          },
+          "空值与零": {
+            "N": 1,
+            "D": 1,
+            "F": 0,
+            "U": 0,
+            "pending": 0,
+            "remaining": 1,
+            "discovery_pct": 100.0,
+            "repair_pct": 0.0
+          }
+        },
+        "severity": {
+          "P1": {
+            "N": 2,
+            "D": 1,
+            "F": 0,
+            "U": 1,
+            "pending": 0,
+            "remaining": 1,
+            "discovery_pct": 50.0,
+            "repair_pct": 50.0
+          },
+          "P2": {
+            "N": 3,
+            "D": 2.5,
+            "F": 2,
+            "U": 0,
+            "pending": 0,
+            "remaining": 1,
+            "discovery_pct": 83.33,
+            "repair_pct": 66.67
+          },
+          "P3": {
+            "N": 1,
+            "D": 1,
+            "F": 1,
+            "U": 0,
+            "pending": 0,
+            "remaining": 0,
+            "discovery_pct": 100.0,
+            "repair_pct": 100.0
+          }
+        },
+        "gen": {
+          "1": {
+            "N": 6,
+            "D": 4.5,
+            "F": 3,
+            "U": 1,
+            "pending": 0,
+            "remaining": 2,
+            "discovery_pct": 75.0,
+            "repair_pct": 66.67
+          }
+        },
+        "discovery": {
+          "D2": {
+            "N": 6,
+            "D": 4.5,
+            "F": 3,
+            "U": 1,
+            "pending": 0,
+            "remaining": 2,
+            "discovery_pct": 75.0,
+            "repair_pct": 66.67
+          }
+        },
+        "repair": {
+          "F2": {
+            "N": 6,
+            "D": 4.5,
+            "F": 3,
+            "U": 1,
+            "pending": 0,
+            "remaining": 2,
+            "discovery_pct": 75.0,
+            "repair_pct": 66.67
+          }
+        },
+        "origin": {
+          "seeded": {
+            "N": 6,
+            "D": 4.5,
+            "F": 3,
+            "U": 1,
+            "pending": 0,
+            "remaining": 2,
+            "discovery_pct": 75.0,
+            "repair_pct": 66.67
+          }
+        }
+      }
+    }
+  ]
+}

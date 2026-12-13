@@ -1,0 +1,35 @@
+{
+  "as_of": "2026-12-12",
+  "workbook": "tools/native/examples/membership.xml",
+  "series": [
+    {
+      "code": "T12", "title": "茶饮体验券", "stores": ["CN01", "CN02"],
+      "categories": ["茶饮"], "amount": 200, "threshold": 1800,
+      "starts": "2026-12-01", "ends": "2026-12-31",
+      "sponsor": "N18", "funding_bp": 5000
+    }
+  ],
+  "gift_stock": {"CN01": {"MUG": 6}},
+  "actions": [
+    {
+      "activity": "account", "action": "join", "number": "V180",
+      "at": "2026-12-08", "tier": 2, "home": "CN01"
+    },
+    {
+      "activity": "coupon", "action": "issue", "member": "V180", "batch": "T12",
+      "at": "2026-12-09", "store": "CN01", "serial": "T12-0180"
+    },
+    {
+      "activity": "sale", "ref": "A910", "member": "V180", "store": "CN01",
+      "at": "2026-12-11T13:10", "points": 50, "coupon": "T12-0180",
+      "lines": [
+        {"sku": "C50", "price": 2200, "qty_milli": 2000, "category": "茶饮", "supplier": "N18"},
+        {"sku": "S13", "price": 4800, "category": "西点", "supplier": "A51"}
+      ]
+    },
+    {
+      "activity": "refund", "ref": "R103", "original": "A910",
+      "at": "2026-12-12", "lines": [{"line": 1, "qty_milli": 1000}]
+    }
+  ]
+}

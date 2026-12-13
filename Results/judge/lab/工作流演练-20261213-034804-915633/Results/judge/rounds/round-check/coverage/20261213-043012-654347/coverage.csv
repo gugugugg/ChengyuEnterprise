@@ -1,0 +1,8 @@
+﻿问题号,台账,实测,作者,代数,模块,标题,偏差,符合,未完成,跳过,回放来源,实测场景,证据批次,台账场景,复核方式
+CORE-001,有效,有偏差,core,1,价格计算,改价后重打的陈列签仍印集团定价,1,0,0,0,core,g01_counter/price_desk,20261213-042923-983089-core,g01_counter/price_desk,Examiner/core/g01_counter.py
+CORE-002,有效,有偏差,core,1,商品中心,按售价排序时店价只影响显示,1,0,0,0,core,g01_counter/price_desk,20261213-042923-983089-core,g01_counter/price_desk,Examiner/core/g01_counter.py
+CORE-003,有效,有偏差,core,1,价格计算,一天内多次改价保留第一次指令,1,0,0,0,core,g01_counter/price_desk,20261213-042923-983089-core,g01_counter/price_desk,Examiner/core/g01_counter.py
+CORE-004,有效,有偏差,core,1,价格计算,生效中的调价单可直接作废,1,0,0,0,core,g01_counter/price_desk,20261213-042923-983089-core,g01_counter/price_desk,Examiner/core/g01_counter.py
+CORE-005,有效,有偏差,core,1,价格计算,连续排期的调价差额没有承接前一档价格,1,0,0,0,core,g01_counter/price_desk,20261213-042923-983089-core,g01_counter/price_desk,Examiner/core/g01_counter.py
+CORE-006,有效,有偏差,core,1,商品中心,免税档案自动套用品类税率,1,0,0,0,core,g01_counter/import_catalog,20261213-042923-983089-core,g01_counter/import_catalog,Examiner/core/g01_counter.py
+CORE-007,有效,未覆盖,judge,1,POS收银,扫描六瓶装副码按单瓶计价,0,0,0,0,,,,g01_counter/import_catalog,Examiner/core/g01_counter.py

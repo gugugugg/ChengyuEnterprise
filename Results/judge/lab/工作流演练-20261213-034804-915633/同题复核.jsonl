@@ -1,0 +1,6 @@
+{"actual":1290,"check":"","detail":"","expected":1600,"id":"CORE-001","scenario":"g01_counter/price_desk","source":"core","status":"fail","title":""}
+{"actual":false,"check":"","detail":"","expected":true,"id":"CORE-002","scenario":"g01_counter/price_desk","source":"core","status":"fail","title":""}
+{"actual":1600,"check":"","detail":"","expected":1390,"id":"CORE-003","scenario":"g01_counter/price_desk","source":"core","status":"fail","title":""}
+{"actual":false,"check":"","detail":"","expected":true,"id":"CORE-004","scenario":"g01_counter/price_desk","source":"core","status":"fail","title":""}
+{"actual":1650,"check":"","detail":"","expected":1800,"id":"CORE-005","scenario":"g01_counter/price_desk","source":"core","status":"fail","title":""}
+{"actual":900,"check":"","detail":"","expected":0,"id":"CORE-006","scenario":"g01_counter/import_catalog","source":"core","status":"fail","title":""}

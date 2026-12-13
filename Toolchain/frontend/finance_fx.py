@@ -1,0 +1,37 @@
+import os
+os.environ.setdefault('WORKSTATION','http://127.0.0.1:17615')
+from journey import *
+
+with visit('/#/hq/settlement') as p:
+ d=dlg(p).last
+ control(p,'汇兑试算').click()
+ field(d,'原币种1').select_option('JPY')
+ field(d,'原币金额1').fill('10000')
+ d.locator('summary').click()
+ field(d,'手续费率（%）').fill('1')
+ field(d,'封顶手续费').fill('2')
+ with p.expect_response('**/api/fx/convert') as resp:
+  control(d,'试算').click()
+ print(resp.value.json())
+ text(d,'手续费合计').wait_for()
+ shot(p,'bill-rate')
+ control(d,'新增一笔').click()
+ field(d,'原币种2').select_option('USD')
+ field(d,'原币金额2').fill('40')
+ field(d,'封顶手续费').fill('')
+ control(d,'试算').click()
+ text(d,'手续费合计').wait_for()
+ print(d.inner_text()[-300:])
+ control(d,'取消').click()
+ control(p,'汇率簿').click()
+ control(p,'登记牌价').click()
+ d.get_by_role("combobox",name="牌价用途").select_option('report')
+ d.get_by_role('combobox',name='报价币种').select_option('JPY')
+ field(d,'中间价').fill('0.045')
+ field(d,'暂存为草稿，稍后发布').check()
+ control(d,'保存草稿').click()
+ control(d,'发布牌价').click()
+ control(d,'确认发布').click()
+ control(d,'据此修订').wait_for()
+ print(d.inner_text()[:200])
+ shot(p,'billing-jpy')

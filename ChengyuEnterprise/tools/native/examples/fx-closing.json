@@ -1,0 +1,29 @@
+{
+  "reference": "DC-212", "as_of": "2026-12-12T23:00:00",
+  "quotes": [
+    {"ref": "D01", "currency": "USD", "mid": "7.1", "effective": "2026-12-01"},
+    {"ref": "J01", "currency": "JPY", "mid": "0.047", "effective": "2026-12-01"},
+    {"ref": "D11", "currency": "USD", "mid": "7.2", "effective": "2026-12-11"}
+  ],
+  "offices": [
+    {"code": "CN01", "currency": "CNY", "account": "CN-A"},
+    {"code": "JP01", "currency": "JPY", "account": "JP-A"}
+  ],
+  "contracts": [
+    {"code": "D31", "settlement": "CNY", "due_days": 3, "fee_bp": 15, "allow_offset": true}
+  ],
+  "transfers": [
+    {"ref": "C100", "origin": "CN01", "destination": "JP01", "contract": "D31", "at": "2026-12-09", "currency": "CNY", "amount": 41000},
+    {"ref": "J001", "origin": "JP01", "destination": "CN01", "contract": "D31", "at": "2026-12-10", "currency": "JPY", "amount": 3000}
+  ],
+  "partners": [
+    {"id": "K1", "name": "东湾百货", "store": "CN01", "kind": "customer", "currency": "USD", "terms": 14},
+    {"id": "D7", "name": "日用商品部", "store": "JP01", "kind": "supplier", "currency": "JPY", "terms": 7}
+  ],
+  "events": [
+    {"action": "issue", "ref": "T20", "partner": "K1", "at": "2026-12-03", "amount": 10000},
+    {"action": "issue", "ref": "T21", "partner": "D7", "at": "2026-12-09", "amount": 8000},
+    {"action": "settle", "ref": "R19", "partner": "K1", "at": "2026-12-11", "amount": 4000},
+    {"action": "period", "at": "2026-12-12T20:00:00", "reopen": "2026-12-13"}
+  ]
+}

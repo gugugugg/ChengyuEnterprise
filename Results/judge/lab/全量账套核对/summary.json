@@ -1,0 +1,172 @@
+{
+  "created": "2026-12-13T16:40:24+08:00",
+  "资料": {
+    "样本": {
+      "profile": "sample",
+      "initial": {
+        "company": "澄屿商业集团",
+        "version": "9.0",
+        "business_date": "2026-12-12"
+      },
+      "clock": "2026-12-12T10:00:00+08:00",
+      "start": "2026-12-13T16:22:24+08:00",
+      "end": "2026-12-13T16:25:10+08:00",
+      "counts": {
+        "pass": 1088,
+        "fail": 167
+      },
+      "unique_issues": 118,
+      "observations": 1255,
+      "startups": [
+        {
+          "directory": "business-data",
+          "clock": "2026-12-12T10:00:00+08:00",
+          "seconds": 13.41
+        },
+        {
+          "directory": "business-data",
+          "clock": "2026-12-12T10:00:00+08:00",
+          "seconds": 3.86
+        },
+        {
+          "directory": "business-data",
+          "clock": "2026-12-12T10:00:00+08:00",
+          "seconds": 3.72
+        },
+        {
+          "directory": "business-data",
+          "clock": "2026-12-12T10:00:00+08:00",
+          "seconds": 4.77
+        },
+        {
+          "directory": "business-data",
+          "clock": "2026-12-12T10:00:00+08:00",
+          "seconds": 4.69
+        },
+        {
+          "directory": "business-data",
+          "clock": "2026-12-12T10:00:00+08:00",
+          "seconds": 3.88
+        },
+        {
+          "directory": "business-data",
+          "clock": "2026-12-12T10:00:00+08:00",
+          "seconds": 3.91
+        },
+        {
+          "directory": "business-data",
+          "clock": "2026-12-13T09:00:00+08:00",
+          "seconds": 3.5
+        },
+        {
+          "directory": "business-data",
+          "clock": "2026-12-31T16:30:00+08:00",
+          "seconds": 3.58
+        },
+        {
+          "directory": "business-data",
+          "clock": "2027-01-01T10:00:00+08:00",
+          "seconds": 3.61
+        },
+        {
+          "directory": "business-data",
+          "clock": "2027-01-01T14:00:00-08:00",
+          "seconds": 4.0
+        },
+        {
+          "directory": "business-data",
+          "clock": "2027-01-02T14:00:00-08:00",
+          "seconds": 4.16
+        }
+      ],
+      "batch": "20261213-162224-435433-journey",
+      "scenarios": 161
+    },
+    "全量": {
+      "profile": "full",
+      "initial": {
+        "company": "澄屿商业集团",
+        "version": "9.0",
+        "business_date": "2026-12-12"
+      },
+      "clock": "2026-12-12T10:00:00+08:00",
+      "start": "2026-12-13T16:30:02+08:00",
+      "end": "2026-12-13T16:37:49+08:00",
+      "counts": {
+        "pass": 1088,
+        "fail": 167
+      },
+      "unique_issues": 118,
+      "observations": 1255,
+      "startups": [
+        {
+          "directory": "business-data",
+          "clock": "2026-12-12T10:00:00+08:00",
+          "seconds": 294.03
+        },
+        {
+          "directory": "business-data",
+          "clock": "2026-12-12T10:00:00+08:00",
+          "seconds": 3.64
+        },
+        {
+          "directory": "business-data",
+          "clock": "2026-12-12T10:00:00+08:00",
+          "seconds": 3.56
+        },
+        {
+          "directory": "business-data",
+          "clock": "2026-12-12T10:00:00+08:00",
+          "seconds": 3.58
+        },
+        {
+          "directory": "business-data",
+          "clock": "2026-12-12T10:00:00+08:00",
+          "seconds": 3.62
+        },
+        {
+          "directory": "business-data",
+          "clock": "2026-12-12T10:00:00+08:00",
+          "seconds": 4.02
+        },
+        {
+          "directory": "business-data",
+          "clock": "2026-12-12T10:00:00+08:00",
+          "seconds": 3.91
+        },
+        {
+          "directory": "business-data",
+          "clock": "2026-12-13T09:00:00+08:00",
+          "seconds": 3.72
+        },
+        {
+          "directory": "business-data",
+          "clock": "2026-12-31T16:30:00+08:00",
+          "seconds": 3.84
+        },
+        {
+          "directory": "business-data",
+          "clock": "2027-01-01T10:00:00+08:00",
+          "seconds": 3.75
+        },
+        {
+          "directory": "business-data",
+          "clock": "2027-01-01T14:00:00-08:00",
+          "seconds": 4.03
+        },
+        {
+          "directory": "business-data",
+          "clock": "2027-01-02T14:00:00-08:00",
+          "seconds": 4.0
+        }
+      ],
+      "batch": "20261213-163002-871431-journey",
+      "scenarios": 161
+    }
+  },
+  "时钟相同": true,
+  "顺序相同": true,
+  "状态差异": 0,
+  "归因差异": 0,
+  "观察点": 1255
+}

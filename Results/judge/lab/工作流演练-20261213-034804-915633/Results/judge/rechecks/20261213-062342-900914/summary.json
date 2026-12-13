@@ -1,0 +1,48 @@
+{
+  "created": "2026-12-13T06:23:42+08:00",
+  "catalog": 2,
+  "keys": [
+    "CORE-002",
+    "CORE-005"
+  ],
+  "blind": false,
+  "saved": true,
+  "rounds": {
+    "round1": {
+      "sheet": "rounds/round1/review/20261213-062342-901966/review.html",
+      "active": 2,
+      "reference": [
+        "20261213-042923-591829-core"
+      ],
+      "submission": []
+    },
+    "round2": {
+      "sheet": "rounds/round2/review/20261213-062342-908132/review.html",
+      "active": 2,
+      "reference": [
+        "20261213-042923-591829-core"
+      ],
+      "submission": []
+    },
+    "round3": {
+      "sheet": "rounds/round3/review/20261213-062342-914459/review.html",
+      "active": 2,
+      "reference": [
+        "20261213-042923-591829-core"
+      ],
+      "submission": []
+    },
+    "round-check": {
+      "sheet": "rounds/round-check/review/20261213-062342-922234/review.html",
+      "active": 2,
+      "reference": [
+        "20261213-042923-591829-core"
+      ],
+      "submission": [
+        "20261213-042923-983089-core"
+      ]
+    }
+  },
+  "executions": {},
+  "observations": 8
+}

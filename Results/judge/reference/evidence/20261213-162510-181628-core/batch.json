@@ -1,0 +1,25 @@
+{
+  "round": null,
+  "reference": true,
+  "source": "core",
+  "label": "",
+  "start": "2026-12-13T16:25:10+08:00",
+  "command": [
+    "python",
+    "-B",
+    ".\\Examiner\\core\\replay.py",
+    "--project",
+    ".\\Distribution\\ChengyuEnterprise",
+    "--jsonl",
+    ".\\Results\\judge\\reference\\evidence\\20261213-162510-181628-core\\author.jsonl"
+  ],
+  "project": ".\\Distribution\\ChengyuEnterprise",
+  "toolchain": ".\\Distribution\\Toolchain",
+  "exit_code": 0,
+  "end": "2026-12-13T16:40:48+08:00",
+  "counts": {
+    "fail": 406
+  },
+  "unique_issues": 406,
+  "observations": 406
+}

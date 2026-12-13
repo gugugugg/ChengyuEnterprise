@@ -1,0 +1,7 @@
+﻿问题号,场景,业务,观察点,判定,应有,实际,记录
+CORE-001,g01_counter/price_desk,,,偏差,1600,1290,
+CORE-002,g01_counter/price_desk,,,偏差,true,false,
+CORE-003,g01_counter/price_desk,,,偏差,1390,1600,
+CORE-004,g01_counter/price_desk,,,偏差,true,false,
+CORE-005,g01_counter/price_desk,,,偏差,1800,1650,
+CORE-006,g01_counter/import_catalog,,,偏差,0,900,

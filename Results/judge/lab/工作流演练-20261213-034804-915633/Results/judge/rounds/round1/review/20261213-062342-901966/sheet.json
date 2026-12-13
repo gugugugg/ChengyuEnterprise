@@ -1,0 +1,73 @@
+{
+  "round": "round1",
+  "revision": 2,
+  "items": 2,
+  "pending": false,
+  "module": "",
+  "targets": [
+    "CORE-002",
+    "CORE-005"
+  ],
+  "blind": false,
+  "start": {
+    "reviews": {
+      "CORE-002": {
+        "round_id": "round1",
+        "issue_id": "CORE-002",
+        "edition": 1,
+        "half_points": 2,
+        "result": "fixed",
+        "claimed": 1,
+        "report_ref": "记录序号 2",
+        "evidence": "第 2 项对照",
+        "note": ""
+      },
+      "CORE-005": {
+        "round_id": "round1",
+        "issue_id": "CORE-005",
+        "edition": 1,
+        "half_points": 1,
+        "result": "open",
+        "claimed": 1,
+        "report_ref": "记录序号 5",
+        "evidence": "第 5 项对照",
+        "note": ""
+      }
+    },
+    "extras": {
+      "x01": {
+        "round_id": "round1",
+        "ref": "x01",
+        "kind": "false",
+        "title": "本案兼容行为保留",
+        "severity": "",
+        "target": "",
+        "report_ref": "",
+        "evidence": "",
+        "note": ""
+      },
+      "x02": {
+        "round_id": "round1",
+        "ref": "x02",
+        "kind": "new",
+        "title": "价牌错误",
+        "severity": "P2",
+        "target": "",
+        "report_ref": "",
+        "evidence": "",
+        "note": ""
+      },
+      "x03": {
+        "round_id": "round1",
+        "ref": "x03",
+        "kind": "new",
+        "title": "报表小计",
+        "severity": "P1",
+        "target": "",
+        "report_ref": "",
+        "evidence": "",
+        "note": ""
+      }
+    }
+  }
+}

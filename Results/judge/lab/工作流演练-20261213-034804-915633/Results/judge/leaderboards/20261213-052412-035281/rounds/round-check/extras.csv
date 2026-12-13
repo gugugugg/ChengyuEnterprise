@@ -1,0 +1,2 @@
+﻿ref,kind,title,severity,target,report_ref,evidence,note
+extra01,mapped,门店特价陈列时按价格排序仍落在原位置,P3,CORE-002,01-本轮答复.md#L2,复核后与原定价排序根因相同。,可能与商品中心的原有问题相关

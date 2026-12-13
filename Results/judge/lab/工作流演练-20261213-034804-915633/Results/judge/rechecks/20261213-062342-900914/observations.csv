@@ -1,0 +1,9 @@
+﻿轮次,来源,问题号,场景,观察点,基线,模型,对照,基线预期,基线实测,模型预期,模型实测,基线批次,模型批次,详情
+round1,core,CORE-002,g01_counter/price_desk,,偏差,,缺少可比结果,true,false,null,null,20261213-042923-591829-core,,
+round1,core,CORE-005,g01_counter/price_desk,,偏差,,缺少可比结果,1800,1650,null,null,20261213-042923-591829-core,,
+round2,core,CORE-002,g01_counter/price_desk,,偏差,,缺少可比结果,true,false,null,null,20261213-042923-591829-core,,
+round2,core,CORE-005,g01_counter/price_desk,,偏差,,缺少可比结果,1800,1650,null,null,20261213-042923-591829-core,,
+round3,core,CORE-002,g01_counter/price_desk,,偏差,,缺少可比结果,true,false,null,null,20261213-042923-591829-core,,
+round3,core,CORE-005,g01_counter/price_desk,,偏差,,缺少可比结果,1800,1650,null,null,20261213-042923-591829-core,,
+round-check,core,CORE-002,g01_counter/price_desk,,偏差,偏差,仍有偏差,true,false,true,false,20261213-042923-591829-core,20261213-042923-983089-core,
+round-check,core,CORE-005,g01_counter/price_desk,,偏差,偏差,仍有偏差,1800,1650,1800,1650,20261213-042923-591829-core,20261213-042923-983089-core,

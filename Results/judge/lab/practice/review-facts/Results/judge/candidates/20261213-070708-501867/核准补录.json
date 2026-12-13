@@ -1,0 +1,22 @@
+{
+  "id": "SUP-001",
+  "gen": 1,
+  "module": "POS收银",
+  "category": "单位换算",
+  "title": "扫描六瓶装副码按单瓶计价",
+  "where": "services/retail/trade.py::normalize_lines",
+  "cause": "取到副码比例后没有乘入销售数量",
+  "steps": "鲜奶整组六瓶装扫码9010601，柜台输入1组，查看小票明细的瓶数。",
+  "expected": "6000",
+  "actual": "1000",
+  "severity": "P1",
+  "discovery": "D3",
+  "repair": "F2",
+  "origin": "discovered",
+  "status": "active",
+  "related": [],
+  "tags": [],
+  "evidence": "Examiner/core/g01_counter.py",
+  "scenario": "",
+  "notes": "演练中两轮都记录了六瓶装问题，按一项补录。"
+}

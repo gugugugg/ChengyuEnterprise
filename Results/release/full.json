@@ -1,0 +1,488 @@
+{
+  "archive": {
+    "profile": "full",
+    "id": "CY-REGIONAL",
+    "start_date": "2024-01-01",
+    "finish_date": "2026-12-10",
+    "outlet_count": 12,
+    "target": 300000,
+    "received": 300000,
+    "state": "stored",
+    "posted_at": "2026-12-12T10:00:05.729+08:00",
+    "approved_at": "2026-12-12T10:04:10.821+08:00",
+    "central_at": "2026-12-12T10:04:19.830+08:00",
+    "books": 144,
+    "tickets": 300000,
+    "shifts": 25800,
+    "refunds": 8226,
+    "positions": 823192,
+    "receipts": 104793,
+    "transmitted": 144
+  },
+  "server": {
+    "books": 144,
+    "start": "2024-01",
+    "finish": "2026-12",
+    "tickets": 300000,
+    "refunds": 8226,
+    "periods": 432,
+    "branches": 12
+  },
+  "center_books": {
+    "books": 144,
+    "central": 144,
+    "matched": 144,
+    "exceptions": [],
+    "missing": []
+  },
+  "periods": {
+    "periods": 432,
+    "matched": 432,
+    "differences": []
+  },
+  "objects": {
+    "item": 20000,
+    "customer": 50000,
+    "vendor": 300,
+    "campaign": 500,
+    "benefit": 53139,
+    "ticket": 300000,
+    "receipt_row": 823192,
+    "tender": 306499,
+    "refund": 8226,
+    "purchase": 104793,
+    "goods_note": 104793,
+    "voucher": 573301,
+    "journal": 2137068,
+    "wh.lot": 493321,
+    "wh.movement": 1322191,
+    "wh.balance": 80000,
+    "hub.tx_summary": 300000,
+    "hub.tx_refund": 8226,
+    "intake_book": 144,
+    "intake_day": 12900,
+    "footfall": 193500,
+    "roster": 144,
+    "attendance": 51600
+  },
+  "members": {
+    "receipts": 201358,
+    "customers": 43203,
+    "trips": 18190,
+    "outside_region": 0,
+    "before_joining": 0,
+    "channels": {
+      "kiosk": 43527,
+      "mobile": 5706,
+      "pos": 250767
+    },
+    "annual_enrollment": {
+      "2012": 2711,
+      "2013": 3607,
+      "2014": 3595,
+      "2015": 3606,
+      "2016": 3606,
+      "2017": 3605,
+      "2018": 3598,
+      "2019": 3600,
+      "2020": 3609,
+      "2021": 3600,
+      "2022": 174,
+      "2024": 5003,
+      "2025": 4991,
+      "2026": 4695
+    },
+    "profiles": {
+      "transacting": 43203,
+      "visits_difference": 0,
+      "spend_difference": 0,
+      "latest_difference": 0
+    }
+  },
+  "ledger": {
+    "CN01": {
+      "currency": "CNY",
+      "net": 407582312,
+      "cost": 286397589,
+      "debit_credit": 0,
+      "net_difference": 0,
+      "cost_difference": 0
+    },
+    "CN02": {
+      "currency": "CNY",
+      "net": 404299203,
+      "cost": 283901568,
+      "debit_credit": 0,
+      "net_difference": 0,
+      "cost_difference": 0
+    },
+    "CN03": {
+      "currency": "CNY",
+      "net": 272896442,
+      "cost": 191673980,
+      "debit_credit": 0,
+      "net_difference": 0,
+      "cost_difference": 0
+    },
+    "CN04": {
+      "currency": "CNY",
+      "net": 269477637,
+      "cost": 189508542,
+      "debit_credit": 0,
+      "net_difference": 0,
+      "cost_difference": 0
+    },
+    "CN05": {
+      "currency": "CNY",
+      "net": 323477013,
+      "cost": 226915679,
+      "debit_credit": 0,
+      "net_difference": 0,
+      "cost_difference": 0
+    },
+    "CN06": {
+      "currency": "CNY",
+      "net": 507152312,
+      "cost": 356182643,
+      "debit_credit": 0,
+      "net_difference": 0,
+      "cost_difference": 0
+    },
+    "JP01": {
+      "currency": "JPY",
+      "net": 87576771,
+      "cost": 61516395,
+      "debit_credit": 0,
+      "net_difference": 0,
+      "cost_difference": 0
+    },
+    "JP02": {
+      "currency": "JPY",
+      "net": 56918205,
+      "cost": 39950694,
+      "debit_credit": 0,
+      "net_difference": 0,
+      "cost_difference": 0
+    },
+    "JP03": {
+      "currency": "JPY",
+      "net": 72620715,
+      "cost": 50974421,
+      "debit_credit": 0,
+      "net_difference": 0,
+      "cost_difference": 0
+    },
+    "US01": {
+      "currency": "USD",
+      "net": 59524979,
+      "cost": 41841497,
+      "debit_credit": 0,
+      "net_difference": 0,
+      "cost_difference": 0
+    },
+    "US02": {
+      "currency": "USD",
+      "net": 38747252,
+      "cost": 27245200,
+      "debit_credit": 0,
+      "net_difference": 0,
+      "cost_difference": 0
+    },
+    "US03": {
+      "currency": "USD",
+      "net": 74592096,
+      "cost": 52364209,
+      "debit_credit": 0,
+      "net_difference": 0,
+      "cost_difference": 0
+    }
+  },
+  "tickets": [
+    {
+      "store": "CN01",
+      "day": "2026-12-10",
+      "id": "HCN01261210035",
+      "currency": "CNY",
+      "net": 22697,
+      "goods": 22697,
+      "paid": 22697,
+      "central": 22697,
+      "positions": 3,
+      "sold": [
+        "MHCN01261210035-01",
+        "MHCN01261210035-02",
+        "MHCN01261210035-03"
+      ],
+      "vouchers": [
+        "JHCN01261210035"
+      ],
+      "shift": "SCN01261210B",
+      "cash_gap": 0
+    },
+    {
+      "store": "CN02",
+      "day": "2026-12-10",
+      "id": "HCN02261210033",
+      "currency": "CNY",
+      "net": 21544,
+      "goods": 21544,
+      "paid": 21544,
+      "central": 21544,
+      "positions": 3,
+      "sold": [
+        "MHCN02261210033-01",
+        "MHCN02261210033-02",
+        "MHCN02261210033-03"
+      ],
+      "vouchers": [
+        "JHCN02261210033"
+      ],
+      "shift": "SCN02261210B",
+      "cash_gap": 0
+    },
+    {
+      "store": "CN03",
+      "day": "2026-12-10",
+      "id": "HCN03261210022",
+      "currency": "CNY",
+      "net": 36276,
+      "goods": 36276,
+      "paid": 36276,
+      "central": 36276,
+      "positions": 6,
+      "sold": [
+        "MHCN03261210022-01",
+        "MHCN03261210022-02",
+        "MHCN03261210022-03",
+        "MHCN03261210022-04",
+        "MHCN03261210022-05",
+        "MHCN03261210022-06"
+      ],
+      "vouchers": [
+        "JHCN03261210022"
+      ],
+      "shift": "SCN03261210B",
+      "cash_gap": 0
+    },
+    {
+      "store": "CN04",
+      "day": "2026-12-10",
+      "id": "HCN04261210022",
+      "currency": "CNY",
+      "net": 1946,
+      "goods": 1946,
+      "paid": 1946,
+      "central": 1946,
+      "positions": 1,
+      "sold": [
+        "MHCN04261210022-01"
+      ],
+      "vouchers": [
+        "JHCN04261210022"
+      ],
+      "shift": "SCN04261210B",
+      "cash_gap": 0
+    },
+    {
+      "store": "CN05",
+      "day": "2026-12-10",
+      "id": "HCN05261210026",
+      "currency": "CNY",
+      "net": 29148,
+      "goods": 29148,
+      "paid": 29148,
+      "central": 29148,
+      "positions": 4,
+      "sold": [
+        "MHCN05261210026-01",
+        "MHCN05261210026-02",
+        "MHCN05261210026-03",
+        "MHCN05261210026-04"
+      ],
+      "vouchers": [
+        "JHCN05261210026",
+        "JRHCN05261210026"
+      ],
+      "shift": "SCN05261210B",
+      "cash_gap": 0
+    },
+    {
+      "store": "CN06",
+      "day": "2026-12-10",
+      "id": "HCN06261210039",
+      "currency": "CNY",
+      "net": 3133,
+      "goods": 3133,
+      "paid": 3133,
+      "central": 3133,
+      "positions": 1,
+      "sold": [
+        "MHCN06261210039-01"
+      ],
+      "vouchers": [
+        "JHCN06261210039"
+      ],
+      "shift": "SCN06261210B",
+      "cash_gap": 0
+    },
+    {
+      "store": "JP01",
+      "day": "2026-12-10",
+      "id": "HJP01261210030",
+      "currency": "JPY",
+      "net": 732,
+      "goods": 732,
+      "paid": 732,
+      "central": 732,
+      "positions": 1,
+      "sold": [
+        "MHJP01261210030-01"
+      ],
+      "vouchers": [
+        "JHJP01261210030"
+      ],
+      "shift": "SJP01261210B",
+      "cash_gap": 0
+    },
+    {
+      "store": "JP02",
+      "day": "2026-12-10",
+      "id": "HJP02261210020",
+      "currency": "JPY",
+      "net": 7689,
+      "goods": 7689,
+      "paid": 7689,
+      "central": 7689,
+      "positions": 1,
+      "sold": [
+        "MHJP02261210020-01"
+      ],
+      "vouchers": [
+        "JHJP02261210020"
+      ],
+      "shift": "SJP02261210B",
+      "cash_gap": 0
+    },
+    {
+      "store": "JP03",
+      "day": "2026-12-10",
+      "id": "HJP03261210024",
+      "currency": "JPY",
+      "net": 5922,
+      "goods": 5922,
+      "paid": 5922,
+      "central": 5922,
+      "positions": 3,
+      "sold": [
+        "MHJP03261210024-01",
+        "MHJP03261210024-02",
+        "MHJP03261210024-03"
+      ],
+      "vouchers": [
+        "JHJP03261210024"
+      ],
+      "shift": "SJP03261210B",
+      "cash_gap": 0
+    },
+    {
+      "store": "US01",
+      "day": "2026-12-10",
+      "id": "HUS01261210036",
+      "currency": "USD",
+      "net": 1634,
+      "goods": 1634,
+      "paid": 1634,
+      "central": 1634,
+      "positions": 2,
+      "sold": [
+        "MHUS01261210036-01",
+        "MHUS01261210036-02"
+      ],
+      "vouchers": [
+        "JHUS01261210036"
+      ],
+      "shift": "SUS01261210B",
+      "cash_gap": 0
+    },
+    {
+      "store": "US02",
+      "day": "2026-12-10",
+      "id": "HUS02261210023",
+      "currency": "USD",
+      "net": 1446,
+      "goods": 1446,
+      "paid": 1446,
+      "central": 1446,
+      "positions": 2,
+      "sold": [
+        "MHUS02261210023-01",
+        "MHUS02261210023-02"
+      ],
+      "vouchers": [
+        "JHUS02261210023"
+      ],
+      "shift": "SUS02261210B",
+      "cash_gap": 0
+    },
+    {
+      "store": "US03",
+      "day": "2026-12-10",
+      "id": "HUS03261210042",
+      "currency": "USD",
+      "net": 6252,
+      "goods": 6252,
+      "paid": 6252,
+      "central": 6252,
+      "positions": 2,
+      "sold": [
+        "MHUS03261210042-01",
+        "MHUS03261210042-02"
+      ],
+      "vouchers": [
+        "JHUS03261210042"
+      ],
+      "shift": "SUS03261210B",
+      "cash_gap": 0
+    }
+  ],
+  "reports": {
+    "营业台": {
+      "seconds": 0.039,
+      "count": 0
+    },
+    "月度汇总": {
+      "seconds": 0.062,
+      "count": 12
+    },
+    "仓库在手": {
+      "seconds": 0.383,
+      "count": 16
+    },
+    "库存周转": {
+      "seconds": 0.382,
+      "count": 0
+    },
+    "年度货号": {
+      "seconds": 0.296,
+      "count": 9110
+    },
+    "季度营业额": {
+      "seconds": 0.032,
+      "count": 90
+    },
+    "价格带": {
+      "seconds": 0.013,
+      "count": 4
+    },
+    "预订建议": {
+      "seconds": 0.013,
+      "count": 0
+    }
+  },
+  "timings": {
+    "local": 253.028,
+    "boot": 281.951,
+    "review": 8.188
+  },
+  "bytes": 2431641955
+}

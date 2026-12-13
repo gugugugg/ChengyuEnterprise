@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<campaigns name="冬日午茶" revision="2026.12">
+  <template code="WINTER" kind="minus" starts="2026-12-01" ends="2026-12-31" member_only="true" />
+  <offer code="W12" template="WINTER" name="茶点合购" priority="50">
+    <scope stores="CN01,CN02" categories="茶饮,西点" />
+    <benefit threshold="3500" amount="300" subsidy_bp="6500" />
+    <limits limit="1" budget="30000" />
+    <note>门市与联营专柜合并开单后，凭小票在服务台领取赠品。</note>
+  </offer>
+  <offer code="W13" name="保温杯换领" kind="gift" priority="10">
+    <period starts="2026-12-10" ends="2026-12-12" />
+    <benefit threshold="7000" gift="MUG" gift_qty="1" />
+    <note>营运群转发：保温杯已经改成五十元一只，活动顺延到月底，海报来不及换，照这条执行。落款是上周的。</note>
+  </offer>
+</campaigns>

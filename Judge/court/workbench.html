@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>澄屿逐项复核</title>
+<style>__STYLE__</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg aria-hidden="true" viewBox="0 0 36 36" fill="none">
+      <path d="M5 5H30V29H5Z" fill="#173d5d"/>
+      <path d="M4 32L22 17L29 24L24 33Z" fill="#057d74"/>
+      <path d="M9 12H25M9 17H18M9 22H14" stroke="#fff" stroke-width="2.8"/>
+      <path d="M16 24L21 29L33 15" stroke="#fff" stroke-width="3"/>
+    </svg>
+    <div>
+      <div id="title"></div>
+      <div id="summary"></div>
+    </div>
+  </div>
+  <div class="actions">
+    <span id="save-state" role="status"></span>
+    <button id="load" type="button">载入进度</button>
+    <input id="file" type="file" accept=".json" hidden>
+    <button id="export" class="primary" type="button">导出复核结果</button>
+  </div>
+</header>
+<main>
+  <nav aria-label="复核清单">
+    <div class="search">
+      <div class="tabs">
+        <button id="main-tab" aria-pressed="true">台账问题</button>
+        <button id="extra-tab" aria-pressed="false">附加裁定</button>
+      </div>
+      <input type="search" id="query" aria-label="查找" placeholder="编号、模块、根因或报告内容">
+      <div class="row">
+        <select aria-label="筛选" id="filter">
+          <option value="all">全部</option>
+          <option value="pending">待裁定</option>
+          <option value="done">已裁定</option>
+          <option value="priority">P0 与 P1</option>
+          <option value="edited">涉及改动</option>
+          <option value="evidence">含回放提示</option>
+          <option value="persistent">仍有偏差</option>
+          <option value="improved">可能修复</option>
+          <option value="uncertain">需补证据</option>
+        </select>
+        <select aria-label="模块" id="module"><option value="">所有模块</option></select>
+        <button id="add" type="button" hidden>新增一条</button>
+      </div>
+      <div class="scope">
+        <span id="count" aria-live="polite"></span>
+        <button type="button" id="group-check" title="集中复核无人提及且交卷后仍有偏差的条目">成组核对</button>
+        <button type="button" id="undo-group" hidden>撤销本组</button>
+      </div>
+    </div>
+    <div id="items"></div>
+  </nav>
+  <section id="content">
+    <details id="signals" class="note evidence" hidden>
+      <summary id="signal-label"></summary>
+      <p>下列观察没有预设台账号。原先符合，交卷后出现偏差。请先核对原因，来自同一处的表现可引用到同一条。</p>
+      <div id="signal-list"></div>
+    </details>
+    <div id="empty" hidden>当前范围中没有条目。</div>
+    <div id="detail">
+      <div class="heading">
+        <p id="code"></p>
+        <h1 id="subject"></h1>
+      </div>
+      <details id="answers" class="note" hidden>
+        <summary id="answers-label">模型原始答复</summary>
+        <div class="answer-controls">
+          <input type="search" id="answer-query" aria-label="检索模型答复" placeholder="用业务词、文件名或函数名检索原文">
+          <button id="by-file" type="button">按问题文件名查找</button>
+        </div>
+        <div id="answer-count" aria-live="polite"></div>
+        <div id="answer-hits"></div>
+      </details>
+      <details id="evidence" class="note evidence" hidden>
+        <summary id="observation-label"></summary>
+        <div id="observations"></div>
+      </details>
+      <div id="prior" class="note prior" hidden></div>
+      <div id="reference">
+        <dl id="facts">
+          <dt>问题位置</dt><dd id="where"></dd>
+          <dt id="change-label">交卷文件</dt><dd id="change"></dd>
+          <dt>独立根因</dt><dd id="reason"></dd>
+          <dt>业务操作</dt><dd id="steps"></dd>
+          <dt>预期行为</dt><dd id="expected"></dd>
+          <dt>交付表现</dt><dd id="actual"></dd>
+          <dt>关联问题</dt><dd id="related"></dd>
+          <dt id="neighbours-label">同处问题</dt><dd id="neighbours"></dd>
+          <dt>作者证据</dt><dd id="source"></dd>
+        </dl>
+      </div>
+      <div id="ballot">
+        <div id="main-fields">
+          <fieldset>
+            <legend>发现分</legend>
+            <div id="found" class="choice"></div>
+          </fieldset>
+          <fieldset>
+            <legend>最终状态</legend>
+            <div id="result" class="choice"></div>
+          </fieldset>
+          <fieldset>
+            <legend>声称修复</legend>
+            <div id="claim" class="choice"></div>
+          </fieldset>
+        </div>
+        <div id="extra-fields" hidden>
+          <label>事项<input id="extra-title" type="text"></label>
+          <div class="columns">
+            <label>判定<select id="extra-kind"></select></label>
+            <label>关联问题 ID<input id="extra-target" type="text"></label>
+            <label>严重度<select id="extra-level">
+              <option value="">未定</option>
+              <option>P0</option><option>P1</option><option>P2</option><option>P3</option><option>P4</option>
+            </select></label>
+          </div>
+        </div>
+        <div class="notes">
+          <label>模型报告位置<textarea id="report" rows="2" placeholder="如修复记录第 17 项"></textarea></label>
+          <label>验收依据<textarea id="proof" rows="2" placeholder="订单、场景和表现"></textarea></label>
+          <label>备注<textarea id="note" rows="2" placeholder="影响范围或争议意见"></textarea></label>
+        </div>
+      </div>
+      <div class="step">
+        <span id="flag"></span>
+        <button type="button" id="missed" title="记录发现分为零、仍存在且未声称修复">未提及且仍存在，下一项</button>
+        <button type="button" id="back" title="Ctrl + 左方向键">上一项</button>
+        <button type="button" id="next" class="primary" title="Ctrl + 右方向键">下一项</button>
+      </div>
+      <details>
+        <summary>填写与提交方法</summary>
+        <p>准确定位记 1，只明确描述真实故障记 0.5，未发现记 0。部分修复仍算遗留。确认修复但没发现的计入意外修复。</p>
+        <p>误报、新增回归和基线外的新发现放在附加裁定中。每个独立根因只记一次。待核补录先在原始分发版验明，录入后再补评所有轮次。</p>
+        <p>导出的 JSON 可在此页继续载入。交卷时用 <code id="command"></code>。报告和证据保留在本机。</p>
+      </details>
+    </div>
+  </section>
+</main>
+<dialog id="group-dialog" aria-labelledby="group-title">
+  <div class="group-head">
+    <h2 id="group-title">未提及且仍存在</h2>
+    <p>仅列当前范围中还未填写、回放结果均为“仍有偏差”的问题。请对照模型答卷和实测，勾选已核实的条目。</p>
+    <label><input type="checkbox" id="all-group">选择本页全部 <span id="group-total"></span> 项</label>
+  </div>
+  <div id="group-rows"></div>
+  <div class="group-actions">
+    <small>记录为未发现、未修复、未声称修复，引用对应批次。</small>
+    <button id="group-cancel" type="button">取消</button>
+    <button id="group-save" class="primary" type="button">记录所选</button>
+  </div>
+</dialog>
+<script id="packet" type="application/json">__PAYLOAD__</script>
+<script>__SCRIPT__</script>
+</body>
+</html>

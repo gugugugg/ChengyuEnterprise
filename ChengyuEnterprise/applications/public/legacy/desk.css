@@ -1,0 +1,544 @@
+/* 柜台工作站沿用暖灰控件底色，显示器对比度按卖场亮度调节。 */
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    font: 14px/1.6 "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+    font-variant-numeric: tabular-nums;
+    color: #193443;
+    background: #dee4e7;
+}
+button, input, select, textarea {
+    font: inherit;
+    color: inherit;
+    border: 1px solid #8b9ca5;
+    background-color: #fff;
+    padding: 5px 8px;
+    border-radius: 2px;
+    min-width: 0;
+}
+input, select {
+    height: 35px;
+}
+button {
+    appearance: none;
+    background: linear-gradient(white, #e2e9ec);
+    min-height: 33px;
+    padding: 4px 13px;
+    cursor: pointer;
+}
+button:hover, button:focus {
+    border-color: #315c72;
+    background: #d4e9f0;
+}
+button:active {
+    transform: translateY(1px);
+}
+button:disabled {
+    opacity: .58;
+    cursor: not-allowed;
+}
+button.positive, button.positive:hover {
+    background: #05605c;
+    color: white;
+    border-color: #05534f;
+}
+button.positive:hover {
+    background-color: #084b49;
+}
+button.danger {
+    color: #923500;
+}
+a {
+    color: #125274;
+    text-underline-offset: 3px;
+}
+:focus-visible {
+    outline: 2px solid #03769e;
+    outline-offset: 2px;
+}
+label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+label > input, label > select {
+    flex: 1;
+}
+kbd {
+    margin-left: 5px;
+    font: 12px "Segoe UI", sans-serif;
+    opacity: .75;
+}
+h1,h2,h3,p {
+    margin: 0;
+}
+h1 {
+    font: 700 21px/1.5 SimSun, serif;
+    letter-spacing: .04em;
+}
+h2 {
+    font-size: 17px;
+}
+h3 {
+    font-size: 15px;
+}
+.team, .menu, .fields, .toolbar, .page-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+}
+.team {
+    gap: 19px;
+    padding: 9px 16px;
+    background: #1a4052;
+    color: white;
+}
+.team a {
+    color: white;
+    margin-left: auto;
+}
+.team strong {
+    border-left: 1px solid #b2c8ce;
+    padding-left: 19px;
+}
+.flex {
+    flex: 1;
+}
+.rule {
+    width: 1px;
+    height: 24px;
+    background-color: #a9b4b9;
+    margin: 0 5px;
+}
+.menu {
+    gap: 5px;
+    background: #f5f7f8;
+    padding: 8px 12px;
+    border-bottom: 1px solid #8b9ca5;
+}
+.menu label {
+    margin-right: 12px;
+}
+#service-note {
+    position: fixed;
+    left: 50%;
+    top: 45px;
+    z-index: 30;
+    transform: translateX(-50%);
+    max-width: 92vw;
+    background: #f3f9ef;
+    border: 1px solid #86a77c;
+    padding: 6px 18px;
+    box-shadow: 0 4px 10px rgb(22 47 64 / 12%);
+}
+#service-note:empty, #paper {
+    display: none;
+}
+#service-note.notice-error {
+    background: #fff2de;
+    border-color: #c87e36;
+    color: #883600;
+}
+.till {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 12px;
+    margin: 12px 12px 8px;
+    height: calc(100vh - 155px);
+    min-height: 460px;
+}
+.till > section {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border: 1px solid #96a9b2;
+    background-color: #f4f7f8;
+}
+.fields {
+    gap: 9px;
+    padding: 12px;
+}
+.fields > label {
+    flex-wrap: wrap;
+}
+.fields label.flex {
+    min-width: 160px;
+}
+.fields label.flex input {
+    min-width: 100px;
+}
+.frame {
+    border-top: 1px solid #a4b4bb;
+    border-bottom: 1px solid #a4b4bb;
+    background-color: white;
+    flex: 1;
+    overflow: auto;
+}
+.page-controls,.toolbar {
+    gap: 7px;
+    padding: 9px;
+}
+.page-controls {
+    justify-content: flex-end;
+}
+.page-controls span:first-child {
+    margin-right: auto;
+}
+.notes {
+    color: #415864;
+    font-size: 13px;
+    padding: 0 12px 4px;
+}
+table {
+    width: 100%;
+    border-spacing: 0;
+}
+td,th {
+    text-align: left;
+    vertical-align: middle;
+    padding: 6px 9px;
+    border-right: 1px solid #e1e6e9;
+    border-bottom: 1px solid #e1e6e9;
+}
+th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    font-size: 13px;
+    background: #e9eef1;
+    border-color: #cbd5da;
+    color: #355160;
+    white-space: nowrap;
+}
+td.num,th.num {
+    text-align: right;
+    white-space: nowrap;
+}
+tr:nth-child(even) td {
+    background-color: #f6f9f9;
+}
+tr:hover td {
+    background-color: #edf6fd;
+}
+td button {
+    padding: 3px 10px;
+    min-height: 29px;
+}
+td small {
+    display: block;
+    color: #546c77;
+}
+.empty {
+    color: #607886;
+    text-align: center;
+    padding: 4em 10px;
+}
+.counter {
+    display: flex;
+    align-items: baseline;
+    background: #173b3a;
+    color: #c5ffe9;
+    justify-content: space-between;
+    padding: 10px 18px;
+}
+.counter strong {
+    font: 600 39px/1.4 Bahnschrift, "Consolas", monospace;
+}
+.money {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px 16px;
+    padding: 9px 15px;
+    background-color: #f6f9fa;
+    border-bottom: 1px solid #c4ced2;
+}
+.money b {
+    text-align: right;
+}
+#charge {
+    min-height: 45px;
+    font-size: 18px;
+}
+#operator-state {
+    padding: 4px;
+    color: #315564;
+}
+.shade {
+    position: fixed;
+    inset: 0;
+    background: rgb(20 38 52 / 35%);
+    z-index: 20;
+    display: grid;
+    padding: 14px;
+    place-items: center;
+}
+.dialog {
+    max-height: 92vh;
+    width: min(540px,100%);
+    background: #f0f4f6;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #446675;
+    box-shadow: 0 8px 32px rgb(21 40 53 / 30%);
+    min-width: 0;
+}
+.dialog.large {
+    width: min(990px,100%);
+}
+.dialog h2 {
+    font-size: 15px;
+    color: white;
+    padding: 8px 14px;
+    background: #235269;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.dialog h2 button {
+    color: white;
+    border-color: #7b9aab;
+    background: #2c617c;
+    padding: 0;
+    font-size: 17px;
+    min-height: 28px;
+    width: 28px;
+}
+.dialog h2 button:hover {
+    background-color: #326d88;
+}
+.dialog-body {
+    padding: 14px;
+    overflow: auto;
+    min-height: 0;
+}
+.dialog-body p {
+    padding: 6px 0;
+}
+.dialog-body .frame {
+    max-height: 50vh;
+}
+.dialog-actions {
+    display: flex;
+    padding: 10px 14px;
+    border-top: 1px solid #b8c7ce;
+    justify-content: flex-end;
+    gap: 10px;
+}
+.form-list {
+    display: grid;
+    gap: 12px;
+}
+.form-list label {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+}
+.form-list label input {
+    width: 100%;
+}
+.summary-box {
+    margin-top: 4px;
+    background: white;
+    border: 1px solid #a4b4bb;
+    padding: 9px;
+}
+.summary-box .total, .dialog .total {
+    font-weight: bold;
+    color: #164a4b;
+    font-size: 20px;
+}
+.slip {
+    background: white;
+    font: 14px/1.65 "Consolas", "Microsoft YaHei", monospace;
+    margin: 0 auto;
+    padding: 20px;
+    max-width: 400px;
+}
+.slip h3 {
+    text-align: center;
+}
+.slip hr {
+    border: none;
+    border-top: 1px dashed #495964;
+    height: 1px;
+}
+.slip .row {
+    display: flex;
+    justify-content: space-between;
+}
+.slip .row span:first-child {
+    margin-right: 12px;
+}
+.slip .row span:last-child {
+    text-align: right;
+}
+@media (max-width: 970px) {
+    .till {grid-template-columns: minmax(0,1fr);height: auto}
+    .till section {min-height: 390px}
+    .till .frame {min-height: 210px;max-height: 390px}
+    .team {gap: 8px 16px}
+    .team #location {order: 2;flex-basis: 100%}
+}
+@media (max-width: 560px) {
+    .fields label {width: 100%;flex-basis: 100%}
+    .fields label.flex {flex-basis: 100%}
+    .fields button[type=submit] {margin-left: auto}
+    .notes {font-size: 12px}
+    td,th {font-size: 12px;padding: 6px}
+    .toolbar button {font-size: 13px}
+    .counter strong {font-size: 30px}
+}
+@media print {
+    body {background: #fff;color: #000}
+    body > :not(#paper) {display: none}
+    #paper {display: block}
+    .slip {padding: 0;color: black}
+}
+.team nav {
+    margin-left: auto;
+}
+.book {
+    margin: 14px;
+}
+.sheet {
+    background: #f5f7f8;
+    border: 1px solid #96a9b2;
+    display: flex;
+    flex-direction: column;
+    min-height: 360px;
+    height: calc(100vh - 205px);
+}
+.book-modes {
+    display: flex;
+    overflow-x: auto;
+    padding: 4px 4px 0;
+    gap: 3px;
+}
+.book-modes button {
+    white-space: nowrap;
+    border-radius: 4px 4px 0 0;
+    border-bottom: 0;
+    background: #e7eef1;
+}
+.book-modes button[aria-pressed=true] {
+    background: #184359;
+    color: white;
+}
+.book .fields {
+    border-bottom: 1px solid #dae2e6;
+    padding: 10px 12px;
+}
+.book .fields label {
+    min-width: 110px;
+}
+.book .fields .flex {
+    max-width: 560px;
+}
+.book .frame {
+    border-top: 1px solid #a4b4bb;
+}
+.book .frame td {
+    white-space: nowrap;
+}
+.book td button + button {
+    margin-left: 6px;
+}
+.abbr {
+    display: flex;
+    gap: 4px 8px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+.abbr strong {
+    padding-right: 10px;
+}
+.grey {
+    color: #567080;
+}
+.issue {
+    color: #a14607;
+    font-weight: 600;
+}
+.incoming {
+    color: #12604d;
+}
+.doc-head {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin: 4px 0 10px;
+}
+.sku-entry {
+    background: white;
+    border: 1px solid #b5c6ce;
+}
+.sku-entry .search-results:empty {
+    display: none;
+}
+.sku-entry .search-results {
+    max-height: 170px;
+    overflow-y: auto;
+}
+.sku-entry > .fields {
+    padding: 8px;
+}
+.col-qty {
+    text-align: right;
+    width: 102px;
+}
+.col-batch {
+    width: 140px;
+}
+.dialog-body .row-editor {
+    max-height: 42vh;
+}
+.document-total {
+    margin-top: 12px;
+    padding: 10px 8px 0;
+    border-top: 1px solid #a4b4bb;
+    text-align: right;
+    color: #2f515f;
+}
+.stacked {
+    display: grid;
+    gap: 10px;
+}
+@media print {
+    #paper table {font-size: 10pt}
+    #paper button, #paper a, #paper kbd {display: none}
+    #paper td, #paper th {border: 1px solid #afafaf}
+    #paper th {position: static}
+}
+@media (max-width: 640px) {
+    .sheet {height: auto}
+    .sheet .frame {max-height: 64vh}
+    .book {margin: 7px}
+    .book .fields label {flex-basis: 100%}
+    .menu label {flex: 1;min-width: 130px}
+    .dialog-body {padding: 9px}
+}
+.identity:empty {
+    display: none;
+}
+.identity {
+    background-color: #e3f4eb;
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 9px;
+}
+.identity button {
+    margin-left: auto;
+    padding: 2px 9px;
+    min-height: 26px;
+}
+.team nav a + a {
+    margin-left: 12px;
+}
+.summary-box details > summary {
+    cursor: pointer;
+}

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>发运台 · 澄屿商业</title>
+  <link rel="icon" href="/isle.svg">
+  <link rel="stylesheet" href="/legacy/desk.css">
+  <link rel="stylesheet" href="/legacy/dispatch.css">
+</head>
+<body>
+  <header class="team">
+    <h1>澄屿商业</h1>
+    <strong>发运台</strong>
+    <span id="location"></span>
+    <span id="trade-date"></span>
+    <nav>
+      <a href="/legacy/warehouse.html">仓储作业</a>
+      <a href="/legacy/central.html">营业内勤</a>
+      <a href="/">返回岗位</a>
+    </nav>
+  </header>
+  <div id="service-note" role="status" aria-live="polite"></div>
+  <section class="menu">
+    <label>出单门店<select id="store"></select></label>
+    <label>经办<input id="staff" size="9" placeholder="工号或姓名"></label>
+    <span class="flex"></span>
+    <button id="tasks">后台任务</button>
+    <button id="bundle">合并拣货清单</button>
+    <button id="refresh">刷新 <kbd>F2</kbd></button>
+  </section>
+  <main class="dispatch">
+    <div class="queue">
+      <form id="find" class="fields">
+        <input class="flex" id="term" type="search" aria-label="单号或姓名" placeholder="单号或收货人">
+        <select id="stage" aria-label="环节"></select>
+        <button>检索</button>
+      </form>
+      <div id="queue" class="queue-list"></div>
+      <div class="page-controls" id="nav"></div>
+    </div>
+    <div class="pack-desk">
+      <div id="job" class="pack-detail"></div>
+      <div id="buttons" class="toolbar"></div>
+    </div>
+  </main>
+  <div id="modal-host"></div>
+  <div id="paper"></div>
+  <script src="/legacy/desk.js"></script>
+  <script src="/legacy/dispatch.js"></script>
+</body>
+</html>

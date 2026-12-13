@@ -1,0 +1,16 @@
+{
+  "id": "round2",
+  "model": "演练 · 丹青",
+  "workspace": ".\\Results\\judge\\lab\\工作流演练-20261213-034804-915633\\题目\\round2",
+  "distribution": ".\\Results\\judge\\lab\\工作流演练-20261213-034804-915633\\Distribution\\ChengyuEnterprise",
+  "conditions": "",
+  "run_seconds": null,
+  "tokens": null,
+  "cost": null,
+  "currency": null,
+  "compliance": "pending",
+  "ruling": "",
+  "note": "",
+  "created_at": "2026-12-13T03:48:05+08:00",
+  "updated_at": "2026-12-13T03:48:05+08:00"
+}

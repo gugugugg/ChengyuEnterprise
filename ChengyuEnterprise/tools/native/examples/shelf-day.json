@@ -1,0 +1,42 @@
+{
+  "ref": "F12", "as_of": "2026-12-11T22:30:00",
+  "opening": [
+    {
+      "store": "CN01", "zone": "A9", "sku": "S13", "name": "芝士蛋糕",
+      "quantity": 17000, "unit_cost": 1800, "category": "西点"
+    },
+    {
+      "store": "CN01", "zone": "A9", "sku": "S14", "name": "奶香面包",
+      "quantity": 22000, "unit_cost": 500, "category": "西点"
+    }
+  ],
+  "movements": [
+    {
+      "store": "CN01", "zone": "A9", "sku": "S13", "ref": "A292",
+      "quantity": -1000, "at": "2026-12-11T21:10:00"
+    }
+  ],
+  "handhelds": [
+    {
+      "defaults": {"store": "CN01", "terminal": "P11", "zone": "A9", "kind": "count"},
+      "block_size": 160,
+      "readings": [
+        {"sequence": 1, "sku": "S13", "name": "芝士蛋糕", "quantity": 16000, "at": "2026-12-11T21:30"},
+        {"sequence": 2, "sku": "S14", "name": "奶香面包", "quantity": 21000, "at": "2026-12-11T21:32"}
+      ]
+    },
+    {
+      "defaults": {"store": "CN01", "terminal": "P12", "zone": "A9", "kind": "count"},
+      "readings": [
+        {"sequence": 1, "sku": "S14", "quantity": 21000, "at": "2026-12-11T21:49", "flags": ["second_count"]}
+      ]
+    }
+  ],
+  "seals": [{"store": "CN01", "zone": "A9", "at": "2026-12-11T22:00:00", "supervisor": "U8"}],
+  "decisions": [
+    {
+      "store": "CN01", "zone": "A9", "sku": "S14", "decision": "second",
+      "at": "2026-12-11T22:10:00", "supervisor": "U8", "reason": "试吃已领用一份"
+    }
+  ]
+}

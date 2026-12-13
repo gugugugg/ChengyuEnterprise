@@ -1,0 +1,117 @@
+{
+  "reference": "CD1209",
+  "through": "2026-12-09",
+  "operator": "何主管",
+  "approve": true,
+  "branches": [
+    {"previous": "东巷", "store": "CN01", "office": "一区", "owner": "郑店长"},
+    {"previous": "花堤", "store": "CN02", "office": "一区", "owner": "苏店长"}
+  ],
+  "links": [
+    {
+      "ref": "X-17", "previous": "17", "caption": "咖啡及外带", "branch": "东巷",
+      "aliases": ["茶饮档"], "current_rates": true, "fiscal": "饮品",
+      "targets": [
+        {"counter": "茶水", "share": 6500, "cost_share": 7200, "seller": "M019", "contract": "F01"},
+        {"counter": "烘焙", "share": 3500, "cost_share": 2800, "seller": "M019", "contract": "F01"}
+      ]
+    },
+    {
+      "ref": "X-25", "previous": "25", "caption": "文创廊", "current_rates": true,
+      "aliases": ["文创店"], "fiscal": "工艺品",
+      "targets": [{"counter": "工艺", "contract": "C02", "seller": "M021"}]
+    },
+    {
+      "ref": "H-17", "previous": "17", "caption": "花堤午茶", "branch": "花堤",
+      "current_rates": true, "targets": [{"counter": "茶水", "contract": "F01", "seller": "M019"}]
+    }
+  ],
+  "folders": [
+    {
+      "machine": "DX-01", "reference": "D001", "day": "2026-12-05", "operator": "郑店长",
+      "documents": [
+        {
+          "ref": "X1203", "source": {
+            "store": "东巷", "business_day": "2026-12-03",
+            "rows": [
+              {"code": "17", "sales": 67100, "refunds": 2100, "tickets": 46, "cost": 26000, "commission_bp": 1320, "hold_bp": 1000},
+              {"code": "25", "sales": 7000, "refunds": 0, "tickets": 3, "cost": 3400, "commission_bp": 1100, "hold_bp": 500}
+            ]
+          }
+        },
+        {
+          "ref": "X1204", "source": {
+            "store": "东巷", "business_day": "2026-12-04",
+            "rows": [
+              {"code": "茶饮档", "sales": 53500, "refunds": 0, "tickets": 38, "cost": 21400, "commission_bp": 1320, "hold_bp": 1000}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "machine": "HQ-02", "reference": "H001", "day": "2026-12-06", "operator": "苏店长",
+      "documents": [
+        {
+          "ref": "H1204", "station": "hub", "source": {
+            "store": "花堤", "business_day": "2026-12-04", "edition": "current",
+            "rows": [
+              {"code": "17", "sales": 32100, "refunds": 100, "cost": 13800, "tickets": 22, "commission_bp": 1500, "hold_bp": 1000}
+            ]
+          }
+        },
+        {
+          "ref": "H1205", "station": "hub", "status": 11, "source": {
+            "store": "花堤", "business_day": "2026-12-05", "edition": "current",
+            "rows": [
+              {"code": "文创店", "sales": 15600, "cost": 6800, "tickets": 6, "commission_bp": 1100, "hold_bp": 500}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "machine": "DX-01", "reference": "D002", "day": "2026-12-07", "operator": "郑店长",
+      "documents": [
+        {
+          "ref": "X1204A", "original": "X1204", "step": "replace", "revision": 2,
+          "source": {
+            "store": "东巷", "business_day": "2026-12-04",
+            "rows": [
+              {"code": "茶饮档", "sales": 53500, "refunds": 1500, "tickets": 38, "cost": 20800, "commission_bp": 1320, "hold_bp": 1000}
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {"operator": "何主管", "day": "2026-12-07", "ref": "H1205", "action": "release", "note": "补到签收联"},
+    {"operator": "何主管", "day": "2026-12-07", "ref": "H1205", "action": "approve", "note": "收入台账"}
+  ],
+  "controls": [
+    {"store": "东巷", "day": "2026-12-03", "reference": "SX03", "net": 72000, "tickets": 49, "signed": "郑店长"},
+    {"store": "东巷", "day": "2026-12-04", "reference": "SX04", "net": 52000, "tickets": 38, "signed": "郑店长"},
+    {"store": "花堤", "day": "2026-12-04", "reference": "SH04", "net": 32000, "tickets": 22, "signed": "苏店长"},
+    {"store": "花堤", "day": "2026-12-05", "reference": "SH05", "net": 15600, "tickets": 6, "signed": "苏店长"}
+  ],
+  "commitments": [
+    {"store": "东巷", "manager": "郑店长", "first": "2026-12-03", "through": "2026-12-05", "terms": 2},
+    {"store": "花堤", "manager": "苏店长", "first": "2026-12-04", "through": "2026-12-05", "terms": 2}
+  ],
+  "merchant": {
+    "as_of": "2026-12-09",
+    "sellers": [
+      {"seller": "M019", "title": "澄屿小满茶食店", "accounts": {"CNY": "茶食结算户"}},
+      {"seller": "M021", "title": "丰砚手作铺", "accounts": {"CNY": "丰砚结算户"}}
+    ],
+    "agreements": [
+      {"ref": "T12", "seller": "M019", "counter": "茶水", "start": "2026-12-01", "plan": "F01"},
+      {"ref": "R12", "seller": "M019", "counter": "烘焙", "start": "2026-12-01", "plan": "F01"},
+      {"ref": "G12", "seller": "M021", "counter": "工艺", "start": "2026-12-01", "plan": "C02"}
+    ],
+    "paid": [
+      {"ref": "DX-12", "day": "2026-12-06", "seller": "M019", "store": "CN01", "counter": "茶水", "amount": 18000}
+    ]
+  }
+}

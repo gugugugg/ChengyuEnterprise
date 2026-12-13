@@ -1,0 +1,14 @@
+{
+  "round": null,
+  "reference": true,
+  "source": "core",
+  "label": "",
+  "start": "2026-12-13T04:29:23+08:00",
+  "original": ".\\Results\\judge\\lab\\工作流演练-20261213-034804-915633\\同题复核.jsonl",
+  "end": "2026-12-13T04:29:23+08:00",
+  "counts": {
+    "fail": 6
+  },
+  "unique_issues": 6,
+  "observations": 6
+}

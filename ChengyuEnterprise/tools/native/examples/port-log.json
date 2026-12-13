@@ -1,0 +1,17 @@
+{
+  "capacity": 2,
+  "events": [
+    {"action": "reserve", "ticket": "T021", "channel": "总台", "at": 0, "ttl": 180},
+    {"action": "reserve", "ticket": "T022", "channel": "分店", "at": 2, "ttl": 90},
+    {"action": "send", "ticket": "T021", "worker": "A1", "at": 6},
+    {"action": "wait", "ticket": "T021", "at": 7},
+    {"action": "send", "ticket": "T022", "worker": "A2", "at": 8},
+    {"action": "complete", "ticket": "T022", "at": 10, "result": 1800},
+    {"action": "post", "ticket": "T022", "at": 11},
+    {"action": "release", "ticket": "T022", "at": 12},
+    {"action": "notify", "ticket": "T021", "at": 26},
+    {"action": "complete", "ticket": "T021", "at": 32, "result": 3600},
+    {"action": "post", "ticket": "T021", "at": 33},
+    {"action": "release", "ticket": "T021", "at": 34}
+  ]
+}

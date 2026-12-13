@@ -1,0 +1,171 @@
+CREATE TABLE IF NOT EXISTS dock_lane (
+    warehouse_id TEXT NOT NULL,
+    code TEXT NOT NULL,
+    name TEXT NOT NULL,
+    area TEXT NOT NULL,
+    trailer_max INTEGER,
+    opens INTEGER,
+    closes INTEGER,
+    cleanup INTEGER,
+    lift INTEGER,
+    crew TEXT,
+    status TEXT NOT NULL,
+    PRIMARY KEY(warehouse_id,code)
+);
+CREATE TABLE IF NOT EXISTS lane_closure (
+    id TEXT PRIMARY KEY,
+    warehouse_id TEXT NOT NULL,
+    bay TEXT NOT NULL,
+    day TEXT NOT NULL,
+    starts INTEGER,
+    ends INTEGER,
+    reason TEXT,
+    agent TEXT,
+    state TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS receiving_visit (
+    id TEXT PRIMARY KEY,
+    warehouse_id TEXT NOT NULL,
+    day TEXT NOT NULL,
+    area TEXT NOT NULL,
+    supplier TEXT,
+    sender TEXT,
+    carrier TEXT,
+    trailer INTEGER,
+    plate TEXT,
+    driver TEXT,
+    waybill TEXT,
+    earliest INTEGER,
+    latest INTEGER,
+    duration INTEGER,
+    lift INTEGER,
+    urgency INTEGER,
+    bay TEXT,
+    appointment INTEGER,
+    planned_end INTEGER,
+    release_at INTEGER,
+    stage TEXT NOT NULL,
+    booked INTEGER NOT NULL DEFAULT 0,
+    gate_in TEXT,
+    work_start TEXT,
+    work_finish TEXT,
+    gate_out TEXT,
+    handling_fee INTEGER DEFAULT 0,
+    agent TEXT NOT NULL,
+    created TEXT NOT NULL,
+    notes TEXT,
+    modified TEXT,
+    sequence INTEGER
+);
+CREATE INDEX IF NOT EXISTS dock_queue ON receiving_visit(warehouse_id,day,stage);
+CREATE TABLE IF NOT EXISTS receiving_load (
+    visit TEXT REFERENCES receiving_visit(id),
+    sequence INTEGER NOT NULL,
+    purchase TEXT NOT NULL,
+    position INTEGER NOT NULL,
+    sku TEXT NOT NULL,
+    quantity INTEGER NOT NULL,
+    batch TEXT,
+    manufactured TEXT,
+    expiry TEXT,
+    inspection INTEGER,
+    accepted_milli INTEGER,
+    rejected_milli INTEGER,
+    water INTEGER,
+    temperature INTEGER,
+    grade TEXT,
+    memo TEXT,
+    receipt TEXT,
+    PRIMARY KEY(visit,sequence)
+);
+CREATE INDEX IF NOT EXISTS load_by_order ON receiving_load(purchase,sku);
+CREATE TABLE IF NOT EXISTS receiving_change (
+    seq INTEGER PRIMARY KEY AUTOINCREMENT,
+    visit TEXT NOT NULL,
+    stage TEXT NOT NULL,
+    stamp TEXT NOT NULL,
+    operator TEXT,
+    reason TEXT,
+    changes TEXT
+);
+CREATE TABLE IF NOT EXISTS carton_profile (
+    sku TEXT PRIMARY KEY,
+    name TEXT,
+    gross INTEGER NOT NULL,
+    length INTEGER NOT NULL,
+    width INTEGER NOT NULL,
+    height INTEGER NOT NULL,
+    per_case INTEGER NOT NULL,
+    max_stack INTEGER,
+    above_max INTEGER,
+    upright INTEGER,
+    rotate INTEGER,
+    family TEXT,
+    dedicated INTEGER,
+    pick_face INTEGER,
+    temp_low INTEGER,
+    temp_high INTEGER,
+    area TEXT,
+    updated TEXT,
+    operator TEXT
+);
+CREATE TABLE IF NOT EXISTS storage_policy (
+    warehouse_id TEXT NOT NULL,
+    code TEXT NOT NULL,
+    depth INTEGER,
+    width INTEGER,
+    height INTEGER,
+    max_load INTEGER,
+    route INTEGER,
+    fixed TEXT,
+    allowed TEXT,
+    block_mixing INTEGER,
+    low INTEGER,
+    high INTEGER,
+    updated TEXT,
+    PRIMARY KEY(warehouse_id,code)
+);
+CREATE TABLE IF NOT EXISTS inbound_putaway (
+    visit TEXT REFERENCES receiving_visit(id),
+    line INTEGER,
+    piece INTEGER,
+    warehouse_id TEXT,
+    sku TEXT,
+    batch TEXT,
+    bay TEXT,
+    cartons INTEGER,
+    qty_milli INTEGER,
+    weight INTEGER,
+    volume INTEGER,
+    status TEXT NOT NULL,
+    route INTEGER,
+    operator TEXT,
+    recorded TEXT,
+    last_change TEXT,
+    PRIMARY KEY(visit,line,piece)
+);
+CREATE INDEX IF NOT EXISTS proposed_space ON inbound_putaway(warehouse_id,status,bay);
+CREATE TABLE IF NOT EXISTS dock_invoice (
+    id TEXT PRIMARY KEY,
+    warehouse_id TEXT,
+    visit TEXT,
+    carrier TEXT,
+    day TEXT,
+    currency TEXT,
+    fee TEXT,
+    amount INTEGER,
+    created TEXT,
+    operator TEXT,
+    status TEXT,
+    reference TEXT
+);
+CREATE TABLE IF NOT EXISTS dock_payment (
+    fee TEXT PRIMARY KEY,
+    expense TEXT NOT NULL,
+    visit TEXT NOT NULL,
+    carrier TEXT NOT NULL,
+    bill_date TEXT,
+    submitted TEXT NOT NULL,
+    applicant TEXT NOT NULL,
+    amount INTEGER NOT NULL
+);

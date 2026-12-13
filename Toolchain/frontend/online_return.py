@@ -1,0 +1,30 @@
+import os
+os.environ.setdefault('WORKSTATION','http://127.0.0.1:17615')
+from journey import *
+
+with visit('/#/pos/pickup?id=WOCN0126121200002') as p:
+ d=dlg(p).last
+ control(d,'受理售后').click()
+ d.get_by_role('checkbox').first.check()
+ d.get_by_role('combobox',name='退回方式').select_option('pickup')
+ field(d,'回程取件地址').fill('西环路 38 号')
+ field(d,'申请原因').fill('送错规格')
+ control(d,'提交申请').click()
+ control(d,'同意退货').click()
+ d.locator('textarea').fill('已核对')
+ control(d,'同意退货').click()
+ control(d,'登记运单').click()
+ control(d,'登记运单').click()
+ control(d,'揽收').click()
+ control(d,'确认揽收').click()
+ control(d,'退回验收').click()
+ control(d,'确认验收').click()
+ control(d,'办理退款').wait_for()
+ print(d.inner_text()[-320:])
+ shot(p,'aftercare-inspected')
+ if not body(p,'shift'): post(p,'shift/open',dict(operator='林舒',opening=20000))
+ control(d,'办理退款').click()
+ control(d,'确认原路退款').click()
+ control(d,'打印退款联').wait_for()
+ print(d.inner_text()[-260:])
+ shot(p,'aftercare-credited')

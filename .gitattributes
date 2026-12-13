@@ -1,0 +1,6 @@
+* -text
+*.png binary
+*.a binary
+ChengyuEnterprise/foundation/vendor/** linguist-vendored
+Results/** linguist-generated
+LICENSES/** linguist-vendored

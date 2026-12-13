@@ -1,0 +1,128 @@
+{
+  "reference": "西区 · 12 月第二周午茶档",
+  "current": {"since": "2026-12-11", "through": "2026-12-12"},
+  "previous": {"since": "2026-12-09", "through": "2026-12-10"},
+  "outlets": [
+    {"store": "CN01", "name": "青禾路", "area": 22, "region": "西区", "district": "江湾"},
+    {"store": "CN02", "name": "白露桥", "area": 16, "region": "西区", "district": "西城"}
+  ],
+  "articles": [
+    {"sku": "C50", "name": "金桂乌龙", "category": "茶饮", "department": "餐饮", "supplier": "N18", "unit_cost": 700},
+    {"sku": "S13", "name": "芝士蛋糕", "category": "西点", "department": "餐饮", "supplier": "A51", "unit_cost": 1800},
+    {"sku": "T49", "name": "帆布袋", "category": "布艺", "department": "文创", "supplier": "SG", "unit_cost": 680}
+  ],
+  "documents": [
+    {
+      "ticket": "A901", "store": "CN01", "register": "D2", "operator": "方筱筠", "at": "2026-12-09T13:31:00",
+      "lines": [{"sku": "C50", "net": 4400, "qty_milli": 2000}, {"sku": "S13", "net": 4800}]
+    },
+    {
+      "ticket": "A532", "store": "CN02", "register": "A1", "operator": "薛小琪", "at": "2026-12-09T14:11:00",
+      "lines": [{"sku": "C50", "net": 2200}, {"sku": "T49", "net": 2000}]
+    },
+    {
+      "ticket": "A908", "store": "CN01", "register": "D2", "operator": "方筱筠", "at": "2026-12-10T13:22:00",
+      "lines": [{"sku": "S13", "net": 4800}, {"sku": "T49", "net": 2000}]
+    },
+    {
+      "ticket": "A539", "store": "CN02", "register": "A1", "operator": "薛小琪", "at": "2026-12-10T14:48:00",
+      "lines": [{"sku": "C50", "net": 6000, "qty_milli": 3000}, {"sku": "S13", "net": 4800}]
+    },
+    {
+      "ticket": "A910", "store": "CN01", "register": "D2", "operator": "方筱筠",
+      "at": "2026-12-11T13:10:00", "member": "V180", "tier": "银卡", "promotion": "冬日午茶",
+      "lines": [
+        {"sku": "C50", "qty_milli": 2000, "gross": 4400, "net": 3946},
+        {"sku": "S13", "gross": 4800, "net": 4520}
+      ]
+    },
+    {
+      "ticket": "A911", "store": "CN01", "register": "D2", "operator": "方筱筠", "at": "2026-12-11T14:15:00",
+      "lines": [{"sku": "C50", "net": 2200}, {"sku": "T49", "net": 2000}]
+    },
+    {
+      "ticket": "A560", "store": "CN02", "register": "A1", "operator": "薛小琪", "at": "2026-12-11T14:46:00",
+      "lines": [{"sku": "S13", "net": 4800}, {"sku": "C50", "net": 2200}, {"sku": "T49", "net": 2000}]
+    },
+    {
+      "ticket": "R103", "action": "refund", "original": "A910", "store": "CN01", "register": "D2",
+      "operator": "陈越", "member": "V180", "tier": "银卡", "at": "2026-12-12T13:05:00",
+      "lines": [{"sku": "C50", "net": 1973}]
+    },
+    {
+      "ticket": "A912", "store": "CN01", "register": "D2", "operator": "陈越", "at": "2026-12-12T13:18:00",
+      "lines": [{"sku": "S13", "net": 4800}, {"sku": "C50", "net": 2200}]
+    },
+    {
+      "ticket": "A561", "store": "CN02", "register": "A1", "operator": "薛小琪", "at": "2026-12-12T13:35:00",
+      "lines": [{"sku": "S13", "qty_milli": 2000, "gross": 9600, "net": 9000}, {"sku": "C50", "net": 2200}]
+    },
+    {
+      "ticket": "A562", "store": "CN02", "register": "A1", "operator": "薛小琪", "at": "2026-12-12T14:35:00",
+      "lines": [{"sku": "T49", "net": 2000}]
+    }
+  ],
+  "calendar": [
+    {"store": "CN01", "region": "西区", "area": 22, "manager": "徐颖", "opens": "13:00", "closes": "15:00"},
+    {"store": "CN02", "region": "西区", "area": 16, "manager": "小陶", "opens": "13:00", "closes": "15:00"}
+  ],
+  "changes": [
+    {"action": "promote", "day": "2026-12-12", "uplift_bp": 2500, "reason": "周末合购"}
+  ],
+  "targets": [
+    {"ref": "W2", "metric": "net", "amount": 40000, "region": "西区", "method": "area"},
+    {"ref": "M2", "metric": "margin", "amount": 22000, "region": "西区", "method": "calendar"}
+  ],
+  "traffic": {
+    "meters": [
+      {"store": "CN01", "entrance": "中庭", "style": "period"},
+      {"store": "CN02", "entrance": "西廊", "style": "period"}
+    ],
+    "readings": [
+      {"store": "CN01", "entrance": "中庭", "at": "2026-12-11T13:59", "incoming": 6, "staff": 1},
+      {"store": "CN01", "entrance": "中庭", "at": "2026-12-11T14:59", "incoming": 7},
+      {"store": "CN02", "entrance": "西廊", "at": "2026-12-11T13:59", "incoming": 3},
+      {"store": "CN02", "entrance": "西廊", "at": "2026-12-11T14:59", "incoming": 5},
+      {"store": "CN01", "entrance": "中庭", "at": "2026-12-12T13:59", "incoming": 5},
+      {"store": "CN01", "entrance": "中庭", "at": "2026-12-12T14:59", "incoming": 2},
+      {"store": "CN02", "entrance": "西廊", "at": "2026-12-12T13:59", "incoming": 8},
+      {"store": "CN02", "entrance": "西廊", "at": "2026-12-12T14:59", "incoming": 3}
+    ],
+    "attendance": [
+      {"store": "CN01", "clerk": "方筱筠", "start": "2026-12-11T13:00", "end": "2026-12-11T15:00", "hourly": 2300},
+      {"store": "CN01", "clerk": "陈越", "start": "2026-12-12T13:00", "end": "2026-12-12T15:00", "hourly": 2300},
+      {"store": "CN02", "clerk": "薛小琪", "start": "2026-12-11T13:00", "end": "2026-12-11T15:00", "hourly": 2500},
+      {"store": "CN02", "clerk": "薛小琪", "start": "2026-12-12T13:00", "end": "2026-12-12T15:00", "hourly": 2500}
+    ],
+    "staffing": {"service_seconds": 420, "conversion_bp": 3000, "hourly": 2450}
+  },
+  "stock": {
+    "assortment": [
+      {"store": "CN01", "sku": "C50", "name": "金桂乌龙", "price": 2200},
+      {"store": "CN01", "sku": "S13", "name": "芝士蛋糕", "price": 4800},
+      {"store": "CN01", "sku": "T49", "name": "帆布袋", "price": 2000},
+      {"store": "CN02", "sku": "C50", "name": "金桂乌龙", "price": 2200},
+      {"store": "CN02", "sku": "S13", "name": "芝士蛋糕", "price": 4800, "terms": {"lead_days": 1, "review_days": 3, "pack_size": 3000}},
+      {"store": "CN02", "sku": "T49", "name": "帆布袋", "price": 2000}
+    ],
+    "opening": [
+      {"store": "CN01", "sku": "C50", "batch": "C101", "received": "2026-12-10", "on_hand": 12000, "unit_cost": 700, "expires": "2026-12-25"},
+      {"store": "CN01", "sku": "S13", "batch": "S801", "received": "2026-12-10", "on_hand": 8000, "unit_cost": 1800, "expires": "2026-12-14"},
+      {"store": "CN01", "sku": "T49", "batch": "T110", "received": "2026-11-11", "on_hand": 8000, "unit_cost": 680},
+      {"store": "CN02", "sku": "C50", "batch": "C102", "received": "2026-12-10", "on_hand": 8000, "unit_cost": 700, "expires": "2026-12-25"},
+      {"store": "CN02", "sku": "S13", "batch": "S803", "received": "2026-12-10", "on_hand": 6000, "unit_cost": 1800, "expires": "2026-12-14"},
+      {"store": "CN02", "sku": "T49", "batch": "T120", "received": "2026-11-27", "on_hand": 3000, "unit_cost": 680}
+    ],
+    "changes": [
+      {"store": "CN01", "sku": "C50", "ref": "JH304", "kind": "arrival", "day": "2026-12-12",
+       "batch": "C108", "quantity": 10000, "unit_cost": 750, "expires": "2026-12-28"}
+    ],
+    "markdown": {
+      "bands": [
+        {"days": 14, "discount_bp": 0, "label": "原价"},
+        {"days": 5, "discount_bp": 1500, "uplift_bp": 7000, "label": "午市八五折"},
+        {"days": 3, "discount_bp": 3000, "uplift_bp": 12000, "label": "收市七折"}
+      ]
+    }
+  }
+}

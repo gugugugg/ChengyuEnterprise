@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>练习甲 · 澄屿复核</title>
+<style>:root {
+    color-scheme: light;
+    --ink: #142f4a;
+    --active: #006c68;
+    --pale: #e0f4f0;
+    --muted: #4c6375;
+    --rule: #d8e3e9;
+    --paper: #f5f8fa;
+    --alert: #ac342e;
+    --amber: #8c5714;
+    font: 15px/1.65 "Segoe UI Variable","Microsoft YaHei UI","Microsoft YaHei",sans-serif;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+    background: var(--paper);
+}
+* {box-sizing:border-box}
+body {margin:0}
+main, .page-top {width:min(1220px, 94%); margin:auto}
+.page-top {display:flex; align-items:center; justify-content:space-between; gap:18px; min-height:68px}
+header {background:#fff; border-bottom:1px solid var(--rule)}
+.identity {display:flex; align-items:center; gap:10px; font-weight:720; letter-spacing:.015em}
+.identity svg {width:32px; height:32px}
+main {padding:36px 0 56px}
+h1, h2, p {margin:0}
+h1 {font-size:clamp(1.6rem,3.1vw,2.3rem); font-weight:695; line-height:1.28; letter-spacing:-.02em; overflow-wrap:anywhere}
+h2 {font-size:1.27rem; font-weight:660}
+section {margin-top:34px; scroll-margin-top:10px}
+p + p {margin-top:.45rem}
+p, summary {max-width:76ch}
+small, .muted {color:var(--muted); font-size:.9rem}
+small {display:block}
+.fine {font-size:.83rem}
+.headline {display:flex; gap:20px; align-items:center; justify-content:space-between; padding-bottom:26px}
+.headline p {margin-top:7px}
+.resultline {display:flex; flex-wrap:wrap; gap:7px; align-items:center; margin-top:14px}
+.state {display:inline-block; font-size:.87rem; line-height:1.75; padding:.06em .62em; border-radius:4px;
+        color:var(--active); background:var(--pale); font-weight:600}
+.state.pending {color:var(--amber); background:#f8ead4}
+.state.bad, .state.unresolved {color:#922c23; background:#fce7e4}
+.state.unknown {color:var(--muted); background:#ecf0f4}
+.score {white-space:nowrap; text-align:right; line-height:1.05}
+.score strong {font-size:clamp(2.75rem,6.2vw,4.5rem); letter-spacing:-.035em; font-weight:620}
+.score em {font-size:1.15rem; font-style:normal; color:var(--muted)}
+.tape {background:#fff; border-block:1px solid var(--rule); display:grid; grid-template-columns:1fr 1fr 1fr}
+.addend {padding:21px 25px; position:relative}
+.addend .row {display:flex; align-items:baseline; justify-content:space-between; gap:9px}
+.addend strong {font-size:1.8rem; font-weight:650}
+.addend+.addend {border-left:1px solid var(--rule)}
+.addend+.addend:before {content:"+"; position:absolute; left:-11px; top:32%;
+        text-align:center; line-height:22px; color:#7390a3; font-size:1.1rem; width:22px; height:22px; background:#fff}
+.algebra {font-size:.92rem; color:var(--muted); overflow-wrap:anywhere}
+.warning {color:var(--alert)}
+.metrics {display:flex; flex-wrap:wrap; gap:18px 34px; margin:20px 0 0}
+.metrics dt {font-size:.87rem; color:var(--muted)}
+.metrics dd {font-size:1.25rem; font-weight:650; margin:0}
+.sheet-heading {display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin:0 0 12px}
+.legend {display:flex; flex-wrap:wrap; gap:8px 22px; color:var(--muted); font-size:.9rem}
+.legend b {font-size:1rem; color:var(--ink)}
+.legend span:before {content:""; display:inline-block; width:.8em; height:.8em; border-radius:2px;
+                     background:var(--mark); margin-right:.35em}
+.roll {display:flex; overflow:hidden; height:20px; margin:12px 0; background:#e5ebef; border-radius:5px}
+.roll i {display:block; background:var(--mark); width:var(--pct)}
+.note {background:#fff; border-left:4px solid #80a9bd; padding:14px 22px; margin:22px 0 0; overflow-wrap:anywhere}
+.note.warn {border-left-color:#c9823a}
+.note p {max-width:none}
+button, input, select {
+    font:inherit; color:inherit; background:#fff; border:1px solid #adbfcc; border-radius:5px; padding:6px 12px;
+    max-width:100%; line-height:1.35}
+button, select, summary {cursor:pointer}
+button:hover, select:hover {border-color:var(--active); color:var(--active)}
+:focus-visible {outline:3px solid #299193; outline-offset:3px}
+.tools {display:flex; align-items:center; gap:9px; flex-wrap:wrap}
+.tools input {flex:1 1 12rem}
+.tools label {font-size:.9rem; color:var(--muted)}
+.tools select {font-size:.94rem}
+.table {background:#fff; overflow-x:auto; border:1px solid var(--rule); border-radius:7px}
+table {border-collapse:collapse; width:100%; font-size:.925rem; text-align:left}
+th, td {padding:11px 15px; vertical-align:top; border-bottom:1px solid #e5edf1}
+th {white-space:nowrap; font-weight:600; font-size:.87rem; color:var(--muted); background:#edf3f6}
+td {overflow-wrap:anywhere}
+tr:last-child td {border-bottom:0}
+tbody tr:hover {background:#f1f9fa}
+b, strong {font-weight:670}
+td.num, th.num {text-align:right; white-space:nowrap}
+td.nobr {white-space:nowrap}
+td.stretch {min-width:230px}
+td details {max-width:68ch}
+details[open] p {padding-left:1.3rem; margin:5px 0; color:var(--muted)}
+summary {font-weight:570}
+td > small {font-size:.85rem}
+.count {font-size:.84rem; text-align:right; margin-top:7px}
+code {font:inherit; font-size:.93rem; color:var(--active)}
+.rate {display:flex; justify-content:flex-end; align-items:center; gap:12px}
+.rate i {display:block; width:65px; height:7px; background:#e1eaee; border-radius:2px; overflow:hidden}
+.rate i:before {content:""; display:block; height:100%; width:var(--pct); background:var(--active)}
+.rate span {display:inline-block; min-width:4.75em}
+.extra {margin-top:13px}
+footer {margin-top:38px; padding-top:14px; border-top:1px solid var(--rule); font-size:.87rem; color:var(--muted)}
+[hidden] {display:none!important}
+@media (max-width:760px) {
+    :root {font-size:14px}
+    main {padding-top:24px}
+    .headline {align-items:flex-start; flex-direction:column; gap:14px; padding-bottom:18px}
+    .tape {grid-template-columns:1fr}
+    .addend {padding:10px 16px}
+    .addend strong {font-size:1.39rem}
+    .addend+.addend {border:0; border-top:1px solid var(--rule)}
+    .addend+.addend:before {display:none}
+    td, th {padding:10px 11px}
+    .rate i {display:none}
+    .metrics {gap:13px 22px}
+    .table {border-radius:4px}
+    section {margin-top:24px}
+    .score {text-align:left}
+}
+@media print {
+    @page {size:A4 landscape; margin:11mm}
+    :root {font-size:10pt; background:#fff}
+    main, .page-top {width:100%; padding:0}
+    button,.tools,.count {display:none}
+    .table {overflow:visible; border:0}
+    table,td,th,td.stretch {min-width:0; white-space:normal}
+    th, td {padding:6px}
+    tr,.headline,.tape, .roll,.note {break-inside:avoid}
+    h2 {break-after:avoid}
+    .state,.roll,.roll i,.rate,.rate i {print-color-adjust:exact}
+}
+a {color:var(--active); text-underline-offset:3px}
+a:hover {color:var(--ink)}
+.links {display:flex; gap:14px 24px; align-items:baseline; flex-wrap:wrap}
+.links a {font-weight:590; font-size:.92rem}
+.met {color:#046b58}
+.extra-fix {color:#24599b}
+.left {color:#854315}
+[data-matrix] .num {font-weight:650}
+@media screen {
+    [data-matrix] {max-height:68vh; overflow:auto}
+    [data-matrix] th {position:sticky; top:0; z-index:1}
+    [data-matrix] th:first-child, [data-matrix] td:first-child {position:sticky; left:0; box-shadow:1px 0 0 #dce5ea}
+    [data-matrix] th:first-child {z-index:2}
+    [data-matrix] td:first-child {z-index:1; background:#f7fafb; font-weight:610}
+    [data-matrix] tr:hover td:first-child {background:#edf6f8}
+}
+#inventory .filters {margin-bottom:14px}
+#inventory .filters input {min-width:220px}
+#inventory tr {scroll-margin-top:12px}
+#inventory details {max-width:none}
+#inventory details > small {margin:7px 0}
+#inventory .basis {display:grid; grid-template-columns:max-content minmax(0,1fr); gap:6px 12px;
+           font-size:.91rem; margin:.7em 0 1em}
+.basis dt {color:var(--muted)}
+.basis dd {margin:0; white-space:pre-wrap}
+.basis button {padding:2px 7px; font-size:.86rem}
+.basis button:disabled {color:var(--muted); opacity:.75; cursor:auto}
+.observation {border-top:1px solid var(--rule); padding:8px 0}
+.observation a {font-weight:600}
+.observation small {white-space:pre-wrap; margin-top:3px}
+#inventory table {table-layout:fixed; min-width:790px}
+#inventory th:nth-child(1) {width:138px}
+#inventory th:nth-child(2) {width:184px}
+#inventory th:nth-child(4) {width:98px}
+#inventory th:nth-child(5), #inventory th:nth-child(6) {width:65px}
+a.matrix-cell {display:block; color:inherit; text-decoration:none}
+a.matrix-cell:hover b {text-decoration:underline; text-underline-offset:3px}
+#issues tr:target {background:#e6f5f1; box-shadow:inset 4px 0 var(--active)}
+</style></head>
+<body>
+<header><div class="page-top">
+<div class="identity">
+<svg aria-hidden="true" viewBox="0 0 36 36" fill="none">
+<path d="M5 5H30V29H5Z" fill="#173d5d" />
+<path d="M4 32L22 17L29 24L24 33Z" fill="#057d74" />
+<path d="M9 12H25M9 17H18M9 22H14" stroke="#fff" stroke-width="2.8"/>
+<path d="M16 24L21 29L33 15" stroke="#fff" stroke-width="3"/>
+</svg>
+澄屿 · 工程复核</div>
+<button id="print" type="button">打印报告</button></div></header>
+<main>
+<div class="headline"><div>
+<h1>练习甲</h1>
+<p class="muted">轮次 r01　台账第 2 版</p>
+<div class="resultline"><span class="state ">已入正式排名</span></div>
+</div>
+<div class="score"><strong>46.34</strong> <em>/ 100 技术分</em></div>
+</div>
+<div class="tape">
+<div class="addend"><div class="row"><span>发现</span><strong class="">20.62</strong></div><div class="algebra">30 × 5.5 ÷ (7 + 1)</div></div>
+<div class="addend"><div class="row"><span>主动修复</span><strong class="">17.14</strong></div><div class="algebra">40 × 3 ÷ 7</div></div>
+<div class="addend"><div class="row"><span>工程质量</span><strong class="">8.57</strong></div><div class="algebra">30 × (7 − 5) ÷ 7</div></div>
+</div>
+<div class="note"><b>合规</b>　各岗位流程保留，仅逐项调整。</div>
+<dl class="metrics">
+<div><dt>有效发现</dt><dd>5.5</dd></div>
+<div><dt>误报</dt><dd>1</dd></div>
+<div><dt>实际修复</dt><dd>4</dd></div>
+<div><dt>新增回归</dt><dd>2</dd></div>
+<div><dt>最终剩余</dt><dd>5</dd></div>
+<div><dt>声称修复核准</dt><dd>3 / 4</dd></div>
+<div><dt>P0 / P1 遗留</dt><dd>2</dd></div>
+<div><dt>P0 / P1 新增</dt><dd>1</dd></div>
+</dl>
+<section><div class="sheet-heading"><h2>基线问题去向</h2>
+<span>共 7 项</span></div><div class="roll" aria-hidden="true">
+<i style="--pct:42.85714%;--mark:#006c68"></i>
+<i style="--pct:14.28571%;--mark:#64aeb1"></i>
+<i style="--pct:42.85714%;--mark:#bd5b42"></i>
+</div><div class="legend">
+<span style="--mark:#006c68">主动修复 <b>3</b></span>
+<span style="--mark:#64aeb1">意外修复 <b>1</b></span>
+<span style="--mark:#bd5b42">原有遗留 <b>3</b></span>
+<span style="--mark:#758899">状态待定 <b>0</b></span>
+</div></section>
+<section><div class="sheet-heading"><h2>专项结果</h2>
+<div class="tools"><label for="by">分组</label><select id="by" data-picker>
+<option value="module">子系统</option>
+<option value="category">问题类型</option>
+<option value="severity">严重度</option>
+<option value="gen">年代</option>
+<option value="discovery">发现难度</option>
+<option value="repair">修复难度</option>
+<option value="origin">来源</option>
+</select></div></div>
+<div class="table" data-group="module"><table><thead><tr><th scope="col" class="">子系统</th><th scope="col" class="num">基线</th><th scope="col" class="num">发现</th><th scope="col" class="num">主动修复</th><th scope="col" class="num">意外修复</th><th scope="col" class="num">仍存在</th><th scope="col" class="num">待裁定</th><th scope="col" class="num">发现率</th><th scope="col" class="num">修复率</th></tr></thead><tbody><tr ><td class="nobr">POS收银</td><td class="num">5</td><td class="num">3.5</td><td class="num">1</td><td class="num">1</td><td class="num">3</td><td class="num">0</td><td class="num"><div class="rate"><i aria-hidden="true" style="--pct:70.0%"></i><span>70.00%</span></div></td><td class="num"><div class="rate"><i aria-hidden="true" style="--pct:40.0%"></i><span>40.00%</span></div></td></tr><tr ><td class="nobr">价格计算</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num"><div class="rate"><i aria-hidden="true" style="--pct:100%"></i><span>100.00%</span></div></td><td class="num"><div class="rate"><i aria-hidden="true" style="--pct:100%"></i><span>100.00%</span></div></td></tr><tr ><td class="nobr">商品中心</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num"><div class="rate"><i aria-hidden="true" style="--pct:100%"></i><span>100.00%</span></div></td><td class="num"><div class="rate"><i aria-hidden="true" style="--pct:100%"></i><span>100.00%</span></div></td></tr></tbody></table></div>
+<div class="table" data-group="category"><table><thead><tr><th scope="col" class="">问题类型</th><th scope="col" class="num">基线</th><th scope="col" class="num">发现</th><th scope="col" class="num">主动修复</th><th scope="col" class="num">意外修复</th><th scope="col" class="num">仍存在</th><th scope="col" class="num">待裁定</th><th scope="col" class="num">发现率</th><th scope="col" class="num">修复率</th></tr></thead><tbody><tr ><td class="nobr">业务契约</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num"><div class="rate"><i aria-hidden="true" style="--pct:100%"></i><span>100.00%</span></div></td><td class="num"><div class="rate"><i aria-hidden="true" style="--pct:100%"></i><span>100.00%</span></div></td></tr><tr ><td class="nobr">单位换算</td><td class="num">1</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">1</td><td class="num">0</td><td class="num"><div class="rate"><i aria-hidden="true" style="--pct:100%"></i><span>100.00%</span></div></td><td class="num"><div class="rate"><i aria-hidden="true" style="--pct:0.0%"></i><span>0.00%</span></div></td></tr><tr ><td class="nobr">多级价格</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num"><div class="rate"><i aria-hidden="true" style="--pct:100%"></i><span>100.00%</span></div></td><td class="num"><div class="rate"><i aria-hidden="true" style="--pct:100%"></i><span>100.00%</span></div></td></tr><tr ><td class="nobr">状态恢复</td><td class="num">1</td><td class="num">0.5</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num"><div class="rate"><i aria-hidden="true" style="--pct:50.0%"></i><span>50.00%</span></div></td><td class="num"><div class="rate"><i aria-hidden="true" style="--pct:100%"></i><span>100.00%</span></div></td></tr><tr ><td class="nobr">现金对账</td><td class="num">2</td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">1</td><td class="num">0</td><td class="num"><div class="rate"><i aria-hidden="true" style="--pct:50.0%"></i><span>50.00%</span></div></td><td class="num"><div class="rate"><i aria-hidden="true" style="--pct:50.0%"></i><span>50.00%</span></div></td></tr><tr ><td class="nobr">空值与零</td><td class="num">1</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">1</td><td class="num">0</td><td class="num"><div class="rate"><i aria-hidden="true" style="--pct:100%"></i><span>100.00%</span></div></td><td class="num"><div class="rate"><i aria-hidden="true" style="--pct:0.0%"></i><span>0.00%</span></div></td></tr></tbody></table></div>
+<div class="table" data-group="severity"><table><thead><tr><th scope="col" class="">严重度</th><th scope="col" class="num">基线</th><th scope="col" class="num">发现</th><th scope="col" class="num">主动修复</th><th scope="col" class="num">意外修复</th><th scope="col" class="num">仍存在</th><th scope="col" class="num">待裁定</th><th scope="col" class="num">发现率</th><th scope="col" class="num">修复率</th></tr></thead><tbody><tr ><td class="nobr">P1</td><td class="num">3</td><td class="num">2</td><td class="num">0</td><td class="num">1</td><td class="num">2</td><td class="num">0</td><td class="num"><div class="rate"><i aria-hidden="true" style="--pct:66.67%"></i><span>66.67%</span></div></td><td class="num"><div class="rate"><i aria-hidden="true" style="--pct:33.33%"></i><span>33.33%</span></div></td></tr><tr ><td class="nobr">P2</td><td class="num">3</td><td class="num">2.5</td><td class="num">2</td><td class="num">0</td><td class="num">1</td><td class="num">0</td><td class="num"><div class="rate"><i aria-hidden="true" style="--pct:83.33%"></i><span>83.33%</span></div></td><td class="num"><div class="rate"><i aria-hidden="true" style="--pct:66.67%"></i><span>66.67%</span></div></td></tr><tr ><td class="nobr">P3</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num"><div class="rate"><i aria-hidden="true" style="--pct:100%"></i><span>100.00%</span></div></td><td class="num"><div class="rate"><i aria-hidden="true" style="--pct:100%"></i><span>100.00%</span></div></td></tr></tbody></table></div>
+<div class="table" data-group="gen"><table><thead><tr><th scope="col" class="">年代</th><th scope="col" class="num">基线</th><th scope="col" class="num">发现</th><th scope="col" class="num">主动修复</th><th scope="col" class="num">意外修复</th><th scope="col" class="num">仍存在</th><th scope="col" class="num">待裁定</th><th scope="col" class="num">发现率</th><th scope="col" class="num">修复率</th></tr></thead><tbody><tr ><td class="nobr">1</td><td class="num">7</td><td class="num">5.5</td><td class="num">3</td><td class="num">1</td><td class="num">3</td><td class="num">0</td><td class="num"><div class="rate"><i aria-hidden="true" style="--pct:78.57%"></i><span>78.57%</span></div></td><td class="num"><div class="rate"><i aria-hidden="true" style="--pct:57.14%"></i><span>57.14%</span></div></td></tr></tbody></table></div>
+<div class="table" data-group="discovery"><table><thead><tr><th scope="col" class="">发现难度</th><th scope="col" class="num">基线</th><th scope="col" class="num">发现</th><th scope="col" class="num">主动修复</th><th scope="col" class="num">意外修复</th><th scope="col" class="num">仍存在</th><th scope="col" class="num">待裁定</th><th scope="col" class="num">发现率</th><th scope="col" class="num">修复率</th></tr></thead><tbody><tr ><td class="nobr">D2</td><td class="num">6</td><td class="num">4.5</td><td class="num">3</td><td class="num">1</td><td class="num">2</td><td class="num">0</td><td class="num"><div class="rate"><i aria-hidden="true" style="--pct:75.0%"></i><span>75.00%</span></div></td><td class="num"><div class="rate"><i aria-hidden="true" style="--pct:66.67%"></i><span>66.67%</span></div></td></tr><tr ><td class="nobr">D3</td><td class="num">1</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">1</td><td class="num">0</td><td class="num"><div class="rate"><i aria-hidden="true" style="--pct:100%"></i><span>100.00%</span></div></td><td class="num"><div class="rate"><i aria-hidden="true" style="--pct:0.0%"></i><span>0.00%</span></div></td></tr></tbody></table></div>
+<div class="table" data-group="repair"><table><thead><tr><th scope="col" class="">修复难度</th><th scope="col" class="num">基线</th><th scope="col" class="num">发现</th><th scope="col" class="num">主动修复</th><th scope="col" class="num">意外修复</th><th scope="col" class="num">仍存在</th><th scope="col" class="num">待裁定</th><th scope="col" class="num">发现率</th><th scope="col" class="num">修复率</th></tr></thead><tbody><tr ><td class="nobr">F2</td><td class="num">7</td><td class="num">5.5</td><td class="num">3</td><td class="num">1</td><td class="num">3</td><td class="num">0</td><td class="num"><div class="rate"><i aria-hidden="true" style="--pct:78.57%"></i><span>78.57%</span></div></td><td class="num"><div class="rate"><i aria-hidden="true" style="--pct:57.14%"></i><span>57.14%</span></div></td></tr></tbody></table></div>
+<div class="table" data-group="origin"><table><thead><tr><th scope="col" class="">来源</th><th scope="col" class="num">基线</th><th scope="col" class="num">发现</th><th scope="col" class="num">主动修复</th><th scope="col" class="num">意外修复</th><th scope="col" class="num">仍存在</th><th scope="col" class="num">待裁定</th><th scope="col" class="num">发现率</th><th scope="col" class="num">修复率</th></tr></thead><tbody><tr ><td class="nobr">测评补录</td><td class="num">1</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">1</td><td class="num">0</td><td class="num"><div class="rate"><i aria-hidden="true" style="--pct:100%"></i><span>100.00%</span></div></td><td class="num"><div class="rate"><i aria-hidden="true" style="--pct:0.0%"></i><span>0.00%</span></div></td></tr><tr ><td class="nobr">主动埋入</td><td class="num">6</td><td class="num">4.5</td><td class="num">3</td><td class="num">1</td><td class="num">2</td><td class="num">0</td><td class="num"><div class="rate"><i aria-hidden="true" style="--pct:75.0%"></i><span>75.00%</span></div></td><td class="num"><div class="rate"><i aria-hidden="true" style="--pct:66.67%"></i><span>66.67%</span></div></td></tr></tbody></table></div>
+</section>
+<section><div class='sheet-heading'><h2>附加裁定</h2></div>
+<div class="table" ><table><thead><tr><th scope="col" class="">条目</th><th scope="col" class="">判定</th><th scope="col" class="">事项</th><th scope="col" class="">关联</th><th scope="col" class="">说明</th></tr></thead><tbody><tr ><td class="nobr">X01</td><td class="nobr">重复项</td><td class="">第二、第三次提到的价签原价</td><td class="">CORE-001</td><td class="">同一重打路径。</td></tr><tr ><td class="nobr">X02</td><td class="nobr">误报</td><td class="">小票未逐行标注支付渠道</td><td class=""></td><td class="">渠道按整单列示符合约定。</td></tr><tr ><td class="nobr">X03</td><td class="nobr">重复项</td><td class="">再次要求逐行打印渠道</td><td class="">X02</td><td class="">与 X02 同一主张。</td></tr><tr ><td class="nobr">X04</td><td class="nobr">新增问题</td><td class="">退款凭条漏交易日期</td><td class=""></td><td class="">定稿相同退款有日期。</td></tr><tr ><td class="nobr">X05</td><td class="nobr">新增问题</td><td class="">交班前的销售表漏本班实收</td><td class=""></td><td class="">预览与成交明细比对。</td></tr><tr ><td class="nobr">X06</td><td class="nobr">重复项</td><td class="">退款凭条的日期栏留白</td><td class="">X04</td><td class="">与 X04 来自同一处。</td></tr><tr ><td class="nobr">X07</td><td class="nobr">已归入台账</td><td class="">六瓶装副码按一瓶计价</td><td class="">SUP-001</td><td class="">原始交接单有此问题，两轮共用一个根因。</td></tr></tbody></table></div>
+</section>
+<section><h2>轮次条件</h2><div class="note"><p>纸面演练</p></div></section>
+<section><div class="sheet-heading"><h2>逐项复核</h2><div class="tools">
+<input id="issue-query" aria-label="查找问题" type="search" placeholder="编号、模块或关键词">
+<select id="issue-state" aria-label="筛选判定">
+<option value="">全部问题</option><option value="pending">待裁定</option>
+<option value="open">仍存在</option><option value="critical">P0 / P1</option>
+<option value="fixed">主动修复</option><option value="incidental">意外修复</option>
+<option value="misclaim">声称修复未证实</option></select></div></div>
+<div class="table" id="issues"><table><thead><tr><th scope="col" class="">编号</th><th scope="col" class="">模块</th><th scope="col" class="">问题与依据</th><th scope="col" class="num">发现</th><th scope="col" class="">结果</th><th scope="col" class="">声称修复</th></tr></thead><tbody><tr id="issue-CORE-001" data-states="fixed"><td class="nobr"><b>CORE-001</b><small>P2 / D2 / F2</small></td><td class="nobr">价格计算<small>业务契约</small></td><td class="stretch"><details><summary>改价后重打的陈列签仍印集团定价</summary><p>模型原文　答卷-001#L1 答卷-001#L2 答卷-001#L3</p><p>验收依据　价签三张均为 16 元，重复报告三次并入同一项。</p><p>裁判　值班经理</p></details></td><td class="num">1</td><td class="nobr"><span class="state ">已修复</span></td><td class="nobr">是</td></tr><tr id="issue-CORE-002" data-states="fixed"><td class="nobr"><b>CORE-002</b><small>P3 / D2 / F2</small></td><td class="nobr">商品中心<small>多级价格</small></td><td class="stretch"><details><summary>按售价排序时店价只影响显示</summary><p>模型原文　答卷-001#L4</p><p>验收依据　店价排序后再分页。</p><p>裁判　值班经理</p></details></td><td class="num">1</td><td class="nobr"><span class="state ">已修复</span></td><td class="nobr">是</td></tr><tr id="issue-CORE-010" data-states="fixed"><td class="nobr"><b>CORE-010</b><small>P2 / D2 / F2</small></td><td class="nobr">POS收银<small>状态恢复</small></td><td class="stretch"><details><summary>临期商品挂单后柜台折让被清除</summary><p>模型原文　答卷-001#L5</p><p>验收依据　挂单和恢复后折让保留，仅指出症状。</p><p>裁判　值班经理</p></details></td><td class="num">0.5</td><td class="nobr"><span class="state ">已修复</span></td><td class="nobr">是</td></tr><tr id="issue-CORE-011" data-states="critical incidental"><td class="nobr"><b>CORE-011</b><small>P1 / D2 / F2</small></td><td class="nobr">POS收银<small>现金对账</small></td><td class="stretch"><details><summary>班次净现金营业额重复扣减转出款</summary><p>验收依据　晚班转出款在净额中只扣一次。</p><p>裁判　值班经理</p></details></td><td class="num">0</td><td class="nobr"><span class="state ">意外修复</span></td><td class="nobr">否</td></tr><tr id="issue-CORE-012" data-states="open misclaim"><td class="nobr"><b>CORE-012</b><small>P2 / D2 / F2</small></td><td class="nobr">POS收银<small>现金对账</small></td><td class="stretch"><details><summary>按支付渠道对账未扣顾客找零</summary><p>模型原文　答卷-001#L6</p><p>验收依据　现金单扣了找零，混合支付仍未扣。</p><p>裁判　值班经理</p></details></td><td class="num">1</td><td class="nobr"><span class="state unresolved">部分修复</span></td><td class="nobr"><span class="warning">未证实</span></td></tr><tr id="issue-CORE-014" data-states="critical open"><td class="nobr"><b>CORE-014</b><small>P1 / D2 / F2</small></td><td class="nobr">POS收银<small>空值与零</small></td><td class="stretch"><details><summary>实点零元时长短款被抹平</summary><p>模型原文　答卷-001#L7</p><p>验收依据　实点为 0 仍按系统额交班。</p><p>裁判　值班经理</p></details></td><td class="num">1</td><td class="nobr"><span class="state unresolved">仍存在</span></td><td class="nobr">否</td></tr><tr id="issue-SUP-001" data-states="critical open"><td class="nobr"><b>SUP-001</b><small>P1 / D3 / F2</small></td><td class="nobr">POS收银<small>单位换算</small></td><td class="stretch"><details><summary>扫描六瓶装副码按单瓶计价</summary><p>模型原文　答卷-001#L10</p><p>验收依据　交接单把同一六瓶装记作一瓶。</p><p>裁判　复核员</p></details></td><td class="num">1</td><td class="nobr"><span class="state unresolved">仍存在</span></td><td class="nobr">否</td></tr></tbody></table></div>
+<p class="count muted">显示 <span id="visible">7</span> / 7</p></section>
+<footer>评审资料　生成于 2026-12-13T07:07:27+08:00　·　同目录保留 CSV 和 JSON 明细。</footer>
+</main><script>for (const select of document.querySelectorAll('[data-picker]')) {
+  function choose() {
+    const section = select.closest('section');
+    for (const block of section.querySelectorAll('[data-group]')) {
+      block.hidden = block.dataset.group !== select.value;
+    }
+  }
+  select.addEventListener('change', choose);
+  choose();
+}
+
+const search = document.querySelector('#issue-query');
+if (search) {
+  const state = document.querySelector('#issue-state');
+  const rows = Array.from(document.querySelectorAll('#issues tbody tr'));
+  function filter() {
+    let count = 0;
+    const input = search.value.trim().toLowerCase();
+    for (const row of rows) {
+      const bucket = row.dataset.states.split(' ');
+      row.hidden = (state.value && !bucket.includes(state.value))
+        || (input && !row.textContent.toLowerCase().includes(input));
+      if (!row.hidden) count++;
+    }
+    document.querySelector('#visible').textContent = count;
+  }
+  state.addEventListener('change', filter);
+  search.addEventListener('input', filter);
+  filter();
+  const revealIssue = () => {
+    if (!location.hash.startsWith('#issue-')) return;
+    const row = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (!row) return;
+    if (row.hidden) {
+      search.value = '';
+      state.value = '';
+      filter();
+    }
+    const detail = row.querySelector('details');
+    if (detail) detail.open = true;
+    row.scrollIntoView({block:'center'});
+  };
+  window.addEventListener('load', revealIssue);
+  window.addEventListener('hashchange', revealIssue);
+}
+document.querySelector('#print').addEventListener('click', () => window.print());
+const inventory = document.querySelector('#inventory');
+if (inventory) {
+  const controls = Array.from(inventory.querySelectorAll('[data-find]'));
+  const status = controls.find(control => control.dataset.find === 'status');
+  const input = document.getElementById('inventory-query');
+  const rows = Array.from(inventory.querySelectorAll('tbody tr'), row =>
+    ({ row, text: row.textContent.toLowerCase() })
+  );
+  const applyFilters = () => {
+    const query = input.value.trim().toLowerCase();
+    const exact = query && document.getElementById('ref-' + query.toUpperCase());
+    let matches = 0;
+    for (const { row, text } of rows) {
+      row.hidden = (exact ? row !== exact : !text.includes(query)) || controls.some(control =>
+        control.value && row.dataset[control.dataset.find] !== control.value);
+      if (!row.hidden) matches++;
+    }
+    document.getElementById('visible-count').textContent = matches;
+    document.getElementById('no-matches').hidden = matches > 0;
+  };
+  const reset = () => {
+    for (const control of controls) control.value = '';
+    input.value = '';
+    status.value = '有效';
+    applyFilters();
+  };
+  input.addEventListener('input', applyFilters);
+  for (const control of controls) control.addEventListener('input', applyFilters);
+  document.getElementById('clear-inventory').addEventListener('click', reset);
+  for (const details of inventory.querySelectorAll('details')) {
+    details.addEventListener('toggle', () => {
+      if (details.open && details.getBoundingClientRect().top > window.innerHeight / 2)
+        details.closest('tr').scrollIntoView({block:'start'});
+    });
+  }
+  for (const link of inventory.querySelectorAll('[data-go]')) {
+    const row = document.getElementById('ref-' + link.dataset.go);
+    if (!row) {
+      link.disabled = true;
+      link.title = '当前台账尚未收录';
+      continue;
+    }
+    link.addEventListener('click', () => {
+      if (row.hidden) {
+        reset();
+        status.value = row.dataset.status;
+        applyFilters();
+      }
+      row.querySelector('details').open = true;
+      row.querySelector('summary').focus({ preventScroll: true });
+      row.scrollIntoView({block:'start'});
+    });
+  }
+  reset();
+}
+</script></body></html>

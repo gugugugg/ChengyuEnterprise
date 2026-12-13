@@ -1,0 +1,44 @@
+.settlement-book {
+    display: grid;
+    grid-template-columns: minmax(0, 1.75fr) minmax(355px, 1fr);
+    min-height: 530px;
+    height: calc(100vh - 140px);
+    gap: 16px;
+    margin: 16px;
+}
+.settlement-book > section {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    border: 1px solid #90a7b5;
+    background: white;
+}
+.binding {
+    background: #d9e7eb;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.binding h2 {
+    font-weight: 600;
+    font-size: 16px;
+}
+.ledger-totals {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 12px;
+    background: #e7f0ef;
+    border-top: 1px solid #bad0d4;
+}
+.ledger-totals .major {
+    font-weight: bold;
+    font-size: 18px;
+}
+.ledger-totals:empty {display: none}
+@media (max-width: 950px) {
+    .settlement-book {grid-template-columns: 1fr;height: auto}
+    .settlement-book .frame {min-height: 250px; max-height: 57vh}
+}

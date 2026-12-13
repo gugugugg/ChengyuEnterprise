@@ -1,0 +1,81 @@
+{
+  "created": "2026-12-13T07:08:28+08:00",
+  "catalog": {
+    "revision": 2,
+    "issues": 7,
+    "active": 7,
+    "pending": 0,
+    "retired": 0,
+    "active_by": {
+      "origin": {
+        "discovered": 1,
+        "seeded": 6
+      },
+      "_source": {
+        "core": 6,
+        "judge": 1
+      },
+      "gen": {
+        "1": 7
+      },
+      "module": {
+        "POS收银": 5,
+        "价格计算": 1,
+        "商品中心": 1
+      },
+      "category": {
+        "业务契约": 1,
+        "单位换算": 1,
+        "多级价格": 1,
+        "状态恢复": 1,
+        "现金对账": 2,
+        "空值与零": 1
+      },
+      "severity": {
+        "P1": 3,
+        "P2": 3,
+        "P3": 1
+      },
+      "discovery": {
+        "D2": 6,
+        "D3": 1
+      },
+      "repair": {
+        "F2": 7
+      }
+    },
+    "unresolved_links": []
+  },
+  "rounds": [
+    {
+      "round": "r01",
+      "model": "练习甲",
+      "catalog": 2,
+      "state": "正式",
+      "pending": 0,
+      "N": 7,
+      "D": 5.5,
+      "M": 1,
+      "F": 3,
+      "U": 1,
+      "A": 2,
+      "R": 5,
+      "score": 46.34
+    },
+    {
+      "round": "r02",
+      "model": "练习乙",
+      "catalog": 2,
+      "state": "违规",
+      "pending": 0,
+      "N": 7,
+      "D": 7,
+      "M": 0,
+      "F": 7,
+      "U": 0,
+      "A": 0,
+      "R": 0,
+      "score": 100.0
+    }
+  ]
+}

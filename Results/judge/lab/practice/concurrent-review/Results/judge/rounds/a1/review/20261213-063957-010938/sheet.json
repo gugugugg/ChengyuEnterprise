@@ -1,0 +1,16 @@
+{
+  "round": "a1",
+  "revision": 1,
+  "items": 2,
+  "pending": false,
+  "module": "",
+  "targets": [
+    "CORE-002",
+    "CORE-009"
+  ],
+  "blind": true,
+  "start": {
+    "reviews": {},
+    "extras": {}
+  }
+}

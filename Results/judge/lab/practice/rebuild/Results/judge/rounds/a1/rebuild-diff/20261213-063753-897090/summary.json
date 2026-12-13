@@ -1,0 +1,23 @@
+{
+  "round": "a1",
+  "created": "2026-12-13T06:37:53+08:00",
+  "counts": {
+    "偏差变符合": 1,
+    "符合变偏差": 1
+  },
+  "before": {
+    "name": "20261213-063753-866680-native",
+    "type": "evidence",
+    "batches": [
+      "20261213-063753-866680-native"
+    ]
+  },
+  "after": {
+    "name": "20261213-063753-872133-native",
+    "type": "evidence",
+    "batches": [
+      "20261213-063753-872133-native"
+    ]
+  },
+  "builds": {}
+}

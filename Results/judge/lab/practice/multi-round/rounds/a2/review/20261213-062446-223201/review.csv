@@ -1,0 +1,3 @@
+﻿round,id,edition,发现分,最终状态,声称修复,报告位置,验收依据,备注,说明,模块,严重度,根因,位置,场景,正确行为,原有行为,关联问题,同处问题,作者证据,回放提示,上次裁定
+a2,NATIVE-001,1,,,,,,,净重标签在柜台重复扣盒重,设备管理,P1,净重和毛重两种格式落入同一扣皮分支。秤端已为 21 标签扣皮。,foundation/register/weigh.c::cy_price_scale,20 克盒装一份青提，秤上 270 克，每千克 4680 分，打印 21 秤码后在同一台扫描。,"{""grams"": 250, ""amount"": 1170}","{""grams"": 230, ""amount"": 1076}",,,python Examiner/native/replay.py --id NATIVE-001,仍有偏差 1,
+a2,NATIVE-002,1,,,,,,,定额称重标签扫回金额与已印金额不符,价格计算,P2,22 标签反推整克后又按重量计价，未保留熟食柜已经核定的金额。,foundation/register/weigh.c::cy_price_scale + foundation/counter.py::Catalogue.quote,熟食柜按顾客预算打出整 10 元标签，现价每千克 46.80 元。以标签金额销售，反推克数只用于出库。,1000,1002,,,python Examiner/native/replay.py --id NATIVE-002,仍有偏差 1,

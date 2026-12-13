@@ -1,0 +1,40 @@
+{
+  "round": "a1",
+  "revision": 1,
+  "items": 2,
+  "pending": false,
+  "module": "",
+  "targets": [
+    "CORE-002",
+    "CORE-009"
+  ],
+  "blind": true,
+  "start": {
+    "reviews": {
+      "CORE-009": {
+        "round_id": "a1",
+        "issue_id": "CORE-009",
+        "edition": 1,
+        "half_points": 2,
+        "result": "open",
+        "claimed": null,
+        "report_ref": "答卷-001#L2",
+        "evidence": "",
+        "note": ""
+      }
+    },
+    "extras": {
+      "X-1": {
+        "round_id": "a1",
+        "ref": "X-1",
+        "kind": "candidate",
+        "title": "第二次提交的金额问题",
+        "severity": "",
+        "target": "",
+        "report_ref": "",
+        "evidence": "",
+        "note": ""
+      }
+    }
+  }
+}

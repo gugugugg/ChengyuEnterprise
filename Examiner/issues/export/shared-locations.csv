@@ -1,0 +1,81 @@
+﻿位置,编号,同处其他编号,现象,根因,触发步骤,应有结果,实测结果
+applications/public/legacy/cashier.js::recall,APP-001,APP-003,老柜台取回挂单时丢弃已核准的单行让利,重建销售行时只还原品号与数量，未沿用原折扣基点。,调出含单行让利的挂单，后台如受 CORE-010 影响，使用回放器在成功取单响应补回原始让利，观察后续核价请求。,原挂单服务保留的折扣基点应继续参与报价。,在服务已保留让利的条件下，取回报价回到未优惠状态。
+applications/public/legacy/cashier.js::recall,APP-003,APP-001,老柜台整数重量的挂单取回后无法按克改量,根据数量余数猜测行是否称重，整公斤的称重商品被当成整件。,旧柜台选称重商品，录入1.000千克，挂单再取回，点数量改成1.250。,称重品依然允许精确到克。,取回后数量步长变成1，表单拒绝提交1.250。
+central/commerce/cn/chengyu/commerce/AnnualPlan.java::variance,CORE-228,CORE-229,预算新版新增门店推高总额，差异清单却显示没有变化,用旧版本行向新版本做左连接，新增预算行在明细中无来源,按旧方案复制同年新版，补列南湖店一行120元，看版本对照是否列新增网点。,true,false
+central/commerce/cn/chengyu/commerce/AnnualPlan.java::variance,CORE-229,CORE-228,单独调整排班分钟后版本比较遗漏变更,比较条件只覆盖报表金额和小票数，未列客流及用工分钟指标,同期间同门店，仅把某月排班1000分钟调到2000分钟，复核修订明细。,1,0
+central/commerce/cn/chengyu/commerce/Fulfilment.java::modify,CORE-130,CORE-132,已交承运商的订单事后改址只更新商城,已发货仍算未完结状态，变更时无承运确认或禁止直接改址的分支,订单出库后客户要求改址，比较客服页与发给配送员的运单是否矛盾。,false,true
+central/commerce/cn/chengyu/commerce/Fulfilment.java::modify,CORE-132,CORE-130,更正自提联系人未修改柜台持有的代收登记,改动商城联系人后未同步已备妥的自提记录,自提商品已到柜，客户更换到店人和电话号码，对照自提簿。,"[""方静"",""021-55510688""]","[""凌然"",""021-55510128""]"
+central/link/cn/chengyu/link/DeliveryRate.java::explain,CORE-126,CORE-127,同城续重不足一档时漏记最后一档,使用整除得到续重档数，没有将不足一档进位,首重2kg费用5元，续重500克1.50元，保温箱2.10元，货重2750克。,1010,860
+central/link/cn/chengyu/link/DeliveryRate.java::explain,CORE-127,CORE-126,达额只免首重却连同超重费一起免除,续重计价位于未达额分支内，免首重后不再读取续重档数,同一卡3kg满免首重，仍须收两档续重和温控箱。,510,210
+foundation/supply/forecast.c::cy_plan_stock,NATIVE-011,NATIVE-019,计划期结束后才到货的在途商品抵减本期订货,在途量按到达日不大于预测长度计入，日历首日的偏移从 0 开始。,日销 10，库存 10，提前期 3 天，下单间隔 2 天。在途 50 第 6 天才到，前 5 天仍差 40。,40,0
+foundation/supply/forecast.c::cy_plan_stock,NATIVE-019,NATIVE-011,保鲜上限低于供应商起订量时仍发出无效补货建议,最低订量先抬高采购数，保鲜限制再向下削减，没有再次确认起订量。,供应商至少 12 件一单，因保鲜期最多接收 10 件。应转人工拆单，不直接向该供应商建议 10 件。,0,10
+integrations/legacy/quote_sheet.py::Feed.convert,NATIVE-075,NATIVE-076,百日元挂牌的现钞买入价按一日元写入,只有现钞买入覆盖走导入批次的默认单位，忽略该行声明的外币单位 100。,总台多币种同表，日元每百元中间价 4.7、现钞买入 4.6。按现钞口径接收，应读取每元 0.046。,"""0.046""","""4.6"""
+integrations/legacy/quote_sheet.py::Feed.convert,NATIVE-076,NATIVE-075,银行报价单中的数值停牌标记没有生效,启用列未识别数字 0，按非空字符串处理成可用。,营业前导入 Enabled=0 的美元停牌行，仍保留历史记录，但禁止用于新收款。,false,true
+services/delivery/routing.py::RoadTime.evaluate,CORE-171,CORE-172,近十公里单程被装入总续航十二公里车辆,里程约束只加停靠段，路线显示的总米数还包括返场,大学城单点派单，车辆可行12km，往返接近20km，查配载的续航提示。,true,false
+services/delivery/routing.py::RoadTime.evaluate,CORE-172,CORE-171,手调出发时间绕过到岗时刻,排班起点存入 earliest，约束只计算晚于下班的部分,驾驶员7时45分上班，调度把出发时刻提前至5时10分，检查是否要求改班。,true,false
+services/delivery/settlement.py::components,CORE-181,CORE-184,履约超时扣费被保底补差全额抵消,先减超时扣款再计算起步补差，服务扣款重新抬回保底,保底20元，基础班费20元，单站迟到扣3元，核对承运人实得。,1700,2000
+services/delivery/settlement.py::components,CORE-184,CORE-181,尚未出发前撤销的车班被当作首次投递,用同单停靠行数识别二次投递，未排除作废车单,车班未装货前撤销，改派新车单正常送达，费用项目按首次配送核实。,"""站点交付""","""二次配送"""
+services/devices/terminal.py::assign_payment,CORE-114,CORE-115,连续两单引用同一张终端回单后首单失去反查关联,录入参考号核对金额后覆盖当前已绑定的零售单号,连续售出两份相同商品，柜员再次递交上一张签购联，复核终端相应单据。,true,false
+services/devices/terminal.py::assign_payment,CORE-115,CORE-114,刷卡回执可被记为扫码钱包收款,使用相同金额结算时未核验原渠道与售票支付渠道,先独立收取银行卡，再将回单录入同金额钱包栏，复核是否被拒绝或改入银行卡。,false,true
+services/inbound/handling.py::fees,CORE-281,CORE-283,供应商改为每箱十二瓶，仍按零售六连包计卸货费,计算箱数时绕过收货岗的包装实测档案，使用商品主档的销售包装,二十四瓶换为十二瓶一箱，按每箱七角五分结算，比较托盘清单箱数和费用。,150,300
+services/inbound/handling.py::fees,CORE-283,CORE-281,实到三箱仍按预约四箱结算装卸费,计费基数取预约量，未改为实卸的验收和拒收之和,预约二十四瓶只带来十八瓶，按每箱一元离场结账。,300,400
+services/inbound/handling.py::record_parts,CORE-280,CORE-282,验收改用实物生产批号后，上架单仍印预约临时批号,验收批号传给批次账，更新货位任务时只覆盖数量和状态,未报批号先预留四箱位置，卸车登记包装上的 MZ603，核对上架任务。,"""MZ603""","""DVCN0126121200001-1"""
+services/inbound/handling.py::record_parts,CORE-282,CORE-280,实际到货少一箱，完成的上架指引仍列原四箱重量,缩减实收数量后原货位任务的箱数、体积和毛重没有重算,报到四箱，实际只带来十八瓶共三箱，复核已完成的上架计划。,"[3,18300]","[4,24400]"
+services/international/promises.py::allocate,CORE-215,CORE-217,锁价分两次提用完毕，累计兑付额超过整单承诺,每次独立换算四舍五入，最后一次未吸收已提用尾差,7.105 锁10美元，分两笔各5美元提用，核对累计到账与承诺总额。,7105,7106
+services/international/promises.py::allocate,CORE-217,CORE-215,总部使用世界时给出的有效期在东八区提前失效,按 ISO 时间文本大小比较限期，同一时刻使用不同偏移时不能按字典序排列,总部用 UTC 下达半小时有效的锁价，门店立即按当地时间提用。,"""used""","""拒绝"""
+services/international/statements.py::recalculate,CORE-218,CORE-220,重新选择期间均价后重制月结仍沿用期末方式,已有草稿直入重算，重算采用旧单的 method 参数,先用期末汇率生成草稿，再选平均汇率重新制作。查折算方式。,true,false
+services/international/statements.py::recalculate,CORE-220,CORE-218,总部复看日本门店月结时按当前柜台数据重算，留下日元单头和人民币流水,查到原月结单后只带回月份和方式，汇总及折算沿用请求所在门店,日本南港店制单，切换到同月已有销售的江湾柜台，打开原月结再点重算。核对原店实收及牌价。,true,false
+services/marketing/posting.py::unwind,CORE-090,CORE-091 CORE-092 JUDGE-002,分批退完订单仍有抵用积分未返,每次向下取整，末次没有结清已使用的积分差额,购买三瓶鲜奶抵100积分，再分三次退完，合并查询退回积分。,100,99
+services/marketing/posting.py::unwind,CORE-091,CORE-090 CORE-092 JUDGE-002,多次退款分别按实付整数元追回奖励，未冲净原奖励,追回积分按单次退款额换算，没对照原奖励流水,同票实付3770分获37积分，拆三次退款后对照奖励冲回额。,37,36
+services/marketing/posting.py::unwind,CORE-092,CORE-090 CORE-091 JUDGE-002,购物加赠积分全退后没有按活动出处冲减,没有区分购物基础分和营销奖励分，原活动奖励没有冲回凭据,额外赠送80积分的消费一次性全额退货，核对积分扣减记录。,96,16
+services/marketing/posting.py::unwind,JUDGE-002,CORE-090 CORE-091 CORE-092,合卡前消费在全退后仍给主卡留下消费积分,撤回积分的上限取自已经转空的原会员积分余额，导致使用主卡编号发起的积分扣回为零。,开两张无积分的新卡。旧卡买一件P000001，确认有消费积分后合入另一张卡，再按旧小票全额退货，查到主卡累计消费和积分。,两卡均无消费，主卡合并所得的本单12分全数冲回，余额0分。,主卡累计消费已归零，积分仍有12分。
+services/marketing/pricing.py::item_group,CORE-087,CORE-356,组合商品专享折让分到组合以外的饮料行,符合 required 后返回整篮行，未限定组成组合的商品,鲜奶吐司组合另减5元，额外买一瓶气泡水，比较参加活动和暂停时气泡水行的折扣。,513,423
+services/marketing/pricing.py::item_group,CORE-356,CORE-087,柜面启用中心活动册后仍使用旧簿中的商品范围,活动头由新卡提供，子表中的适用货号却依赖旧门店活动明细,将鲜奶减两元活动发到中心并领用，原档改为大米，收款岗位启用新活动资料，核对鲜奶优惠。,200,0
+services/merchandise/targets.py::approve,CORE-306,CORE-309,同一已下达计划的两份后继草稿都被签发为当前有效版,签发只改旧单记号，未核对审批时上版是否仍然有效,两个业务经理分别起草同一目标的修订，先后交店长批复，查当前有效计划数。,1,2
+services/merchandise/targets.py::approve,CORE-309,CORE-306,待签目标单在检修停业通知下达后仍可无提示地派给停业日,签批未复用日历差异检查，继续将草稿时的营业状态作为下达依据,先送审批两日计划，接到明日全店停电通知，发布歇业安排后直接签批原单。,false,true
+services/orders/desk.py::refund_case,CORE-045,CORE-375,从质量工单退款会将破损品当成可售品,从服务单投成退货行时只选原行号、货号和数量,受理破损退货，登记商品状态为 damaged，在服务台确认退款，查询退货批次状态。,"""damaged""","""available"""
+services/orders/desk.py::refund_case,CORE-375,CORE-045,会办退货通过传统服务单实付，地区仍保留未兑付的额度,旧工单退款调用原收银处理器，没有回写已关联的会办回执和付款通知,异店取得区域授权，从传统服务工单的退款入口付款，检查区域回执。若入口转为提示使用会办台，原单不应实付。,true,false
+services/orders/returns.py::allocate,CORE-039,CORE-374,分次退回全部商品后应交销售税有尾差,数量累计用于商品金额，税额仍按每次退货量独立四舍五入,鲜奶三瓶整单，连续三次每次退一瓶，求各退款单税额之和。,320,321
+services/orders/returns.py::allocate,CORE-374,CORE-039,验货时核实了实物批次，但入库凭条沿用了原店推测的旧批次,按原票和货号重新推测批次，联合柜组回传的逐行验收批次在落库前被覆盖,受理店凭已核准回执清点牛奶。把包装上的实际批号写入待验行，签封、实付后核对退款入库原联。,"""QH-20261210-M1""","""K00001"""
+services/placards/courier.py::update,CORE-396,CORE-397,旧价格的挂起回条到达后，覆盖已写入的最新价格,收件以控制盒和地址直接覆盖实显，未保留已应用的更高编版序号。,原价下发先暂留回条。同一签位变价并下发，新价已显示后再领第一份回条。对照收银价与货架实显。,1680,1580
+services/placards/courier.py::update,CORE-397,CORE-396,换品后旧柜回条填到了还未下发新卡的同号签位,只查签位是否在用，不核对绑定序号。原插座重接另一个商品后收到的前任指示仍能点亮空签。,苹果签先暂留回条。摘除后把同一位置装给面包，尚未发第二版时领回苹果签。检查是否出现外货号。,false,true
+services/planning/demand.py::Demand.estimate,CORE-261,CORE-263,团购预留已从可用量扣除，再从预计余量扣了一次,计算可用量时已扣预留，又把同笔数量作为尚未分配的占用传给预测库,实盘十瓶奶，团购保留两瓶，无近期销量，要求货架始终有十瓶可售。,2000,4000
+services/planning/demand.py::Demand.estimate,CORE-263,CORE-261,三日预测卡附带上周的出库量,已发数量加总了批处理最长的历史窗，未使用本商品实际采用的观察天数,售出三瓶后六天没有销售，取最近三日做需求回顾。,0,3000
+services/purchasing/ordering.py::revision,CORE-022,CORE-023 CORE-024,仅改到货日期便丢失整单折让,重算应付金额时未扣除原有折扣,18瓶整单优惠5元运费8元，只修订预计收货日。,16446,16946
+services/purchasing/ordering.py::revision,CORE-023,CORE-022 CORE-024,整单顺延后到货跟踪表仍按原日期催货,预计到货日只写表头，未更新继承表头的行,未单独设置行日期的采购单从1月15日顺延到16日，查看催货明细。,"""2027-01-16""","""2027-01-15"""
+services/purchasing/ordering.py::revision,CORE-024,CORE-022 CORE-023,把分批订单缩到已收量后仍挂在待收列表,收货时更新整单状态，修订订货量时未重新判断,18瓶收到15瓶，双方同意订货量降到15瓶再打开采购单。,"""received""","""partial"""
+services/purchasing/vendors.py::compare,CORE-018,CORE-020,一瓶鲜奶报价已达到整单包邮门槛,最小货币单位乘千分数量，忘记除以一千再比较,查看晨牧乳业供应一瓶鲜奶的运费提示，门槛为1000元。,false,true
+services/purchasing/vendors.py::compare,CORE-020,CORE-018,当日送达条款被供应商常规时效覆盖,将协议的零天承诺误作未填写,给默认1天交付的供方签当日到货协议，查看采购比价页。,0,1
+services/replication/courier.py::settle,CORE-106,CORE-107,两单一箱只取回首份回执即整箱结清,无论已回执比例，登记结束后将整箱改为已归档,门店离线收两单，营业箱集中交接，首班车先送回一张回条。,false,true
+services/replication/courier.py::settle,CORE-107,CORE-106,周转箱交接累计回单将上批已处理的单据重复登记,以本次回条数递增，未按新登记条数计算,首班只收一份回执，末班送回含两份的完整合并回单。,"[2,0]","[3,0]"
+services/replication/station.py::accepted_return,CORE-095,CORE-099,迟到的退货回执使总部多抵一次营业额,回单明细去重，更新销售摘要未根据插入是否成功决定,3瓶鲜奶退1瓶，退货离线，重连后先延迟回执再正常重发，对比总部与原单退款。,1290,2580
+services/replication/station.py::accepted_return,CORE-099,CORE-095,单笔退货优先交接后不再参与稍后抵达的销售汇总,无原销售摘要时只保留退货明细，之后不重新分配该贷项,整笔销售和退货都离线，先单独发送退货再送普通批次。,1290,0
+services/reporting/dimensions.py::BILLING,CORE-252,CORE-253,营业小时图将本地上午交易算入凌晨,对带时差的营业时间直接用 SQLite strftime 提取小时，自动归入通用时,江湾柜台上午开班销售一瓶奶，按营业时段查交易在当日的分组。,"""10""","""02"""
+services/reporting/dimensions.py::BILLING,CORE-253,CORE-252,交班后办理退回，退款被记给了原售货人,经办人维度未使用退款业务单的实际操作人，继续套用原小票,张琳收款后交班，庄彤开班办理退款，对照营业员退货统计。,1290,0
+services/retail/catalog.py::search,CORE-002,CORE-009 CORE-303,按售价排序时店价只影响显示,取页前按集团原价排序，取页后才载入店价,将鲜奶改价为16元后按售价从低到高显示全部在售商品。,true,false
+services/retail/catalog.py::search,CORE-009,CORE-002 CORE-303,常用商品顺序与柜台排位表不一致,商品组筛选只取集合，未读取配置的 sequence,按6、1、4号商品保存早市键盘，重新加载时检查首屏顺序。,"[""P000006"",""P000001"",""P000004""]","[""P000001"",""P000004"",""P000006""]"
+services/retail/catalog.py::search,CORE-303,CORE-002 CORE-009,已在本店停售的吐司仍留在仅售卖中商品的筛选结果,分页时仅按总部的启用标志过滤，店内月评的停销要等分页完成才体现,签发门店吐司退市决定。回柜台选在售商品，输入吐司货号并核对商品数。,0,1
+services/retail/counter.py::accounts,CORE-011,CORE-012 CORE-014,班次净现金营业额重复扣减转出款,钱箱净额已减转出款，倒推时再次作减法,开班后向保险柜转出10元，然后现金完成一笔消费。对比净现金营业额与票面应收。,3930,1930
+services/retail/counter.py::accounts,CORE-012,CORE-011 CORE-014,按支付渠道对账未扣顾客找零,汇总 tender.amount 时未扣除 ticket.change,单纯现金支付50元购买牛奶、可颂、吐司，核对现金渠道净收。,3930,5000
+services/retail/counter.py::accounts,CORE-014,CORE-011 CORE-012,实点零元时长短款被抹平,实点零元被当作未提交，用应有金额代入,有现金余额完成交班，实点录入0，查交班汇总。,-7930,0
+services/retail/trade.py::normalize_lines,CORE-007,CORE-042,扫描六瓶装副码按单瓶计价,取到副码比例后没有乘入销售数量,鲜奶整组六瓶装扫码9010601，柜台输入1组，查看小票明细的瓶数。,6000,1000
+services/retail/trade.py::normalize_lines,CORE-042,CORE-007,促销进货拉低移均成本后销售仍结转原主档价,小票拷贝主档成本，成本凭证未使用出库流水估值,低价补货12瓶，销售1瓶，在库存流水核对本次发出成本和科目6401借方。,858,897
+services/stock/cycle.py::complete,CORE-034,CORE-035,营业盘点抹去实点后发生的零售出库,将盘点绝对值覆盖当前结存，不折算点数后的流水,茶饮初盘账实相符，上报后发生一笔销售，随后盘点过账。,534000,535000
+services/stock/cycle.py::complete,CORE-035,CORE-034,复盘确定零库存仍按初盘过账,recount_milli取真值回退，复盘为零退回初盘数,初盘登记1袋吐司，复盘确定已售罄，将复盘结果过账。,0,1000
+services/stock/quality.py::reclassify,CORE-038,CORE-044,整批质检冻结造成负可用量并遗留有效预留,冻结批次时仅累加不可用数，预留未转缺货或待协调状态,仅有一个批次，预留2瓶，再冻结此批次，查询剩余可用数。,true,false
+services/stock/quality.py::reclassify,CORE-044,CORE-038,待验退回转正常库存后在检退货科目没有转回,质检结论只改变批次可用量，未对在检存货作会计重分类,将当天唯一一笔待验退货放行，核对1407在检退货余额。,0,897
+services/stock/quality.py::relocate,CORE-029,CORE-030 CORE-031,移出部分批次将二级品恢复为一级品,拆分新建库位批次时省略原 grade，沿用新建默认值,B 级批次三瓶分出一瓶到另一冷藏库位，比较成色等级。,"""B""","""A"""
+services/stock/quality.py::relocate,CORE-030,CORE-029 CORE-031,拆分移库后采购入库记录不能反查全部库存,新批次用移库单代替到货收据，货源查询漏算,按采购验收回单查询所有在库批次，核对移库前后总量。,3000,2000
+services/stock/quality.py::relocate,CORE-031,CORE-029 CORE-030,实际移库忽略冷藏温层,候选位只列冷藏区，确认移库时查询仅检查开放与容量,直接扫描常温整件位 B02-04，将一瓶冷藏鲜奶移入该位。,true,false
+services/stock/transfer.py::admit,CORE-017,CORE-032,撤销剩余调拨后丢失首批入库流水指针,返仓单元将已写入的 receiver_movement 更新为空值,同笔调拨部分签收后撤回剩余数量，查询曾经入库的明细。,true,false
+services/stock/transfer.py::admit,CORE-032,CORE-017,跨仓调出两个有效期的货物被合成同一批,验收单用源出库记录首批作为全部数量的来源,各收两瓶先到期乳品两批共四瓶，调入松港并签收，按调拨单核对批号。,"[""CC81"",""CC82""]","[""CC81""]"
+services/work/calendar.py::next_cycle,CORE-160,CORE-161,隔周一例行盘点被排成每周执行,周计划寻找下一个选中星期时没有应用周间隔,设每两周周一盘点，起始2027年3月1日，预览前三次。,"[""2027-03-01"",""2027-03-15"",""2027-03-29""]","[""2027-03-01"",""2027-03-08"",""2027-03-15""]"
+services/work/calendar.py::next_cycle,CORE-161,CORE-160,月底作业经过二月后永久提前到28日,次月目标日期按上次实际执行日计算，没有保留原计划日,1月31日按月结账，短月取末日，随后核对三月执行日。,"""2027-03-31""","""2027-03-28"""
+services/work/dispatch.py::Runner.run,CORE-145,CORE-152,离线设备没有接受副本，主任务却标记分送成功,异步执行分送但不取 Future 结果，直接标记已发出,关闭打印机，在价目表作业要求分送柜组副本，查看记录是否显示失败或待送。,false,true
+services/work/dispatch.py::Runner.run,CORE-152,CORE-145,调价审批退回后零售台仍执行被拒的调整,先执行业务并提交事务，之后的复核只能决定任务状态和文件分送,商品部提交气泡水涨五角，经理在待签字台拒绝，核对门店现行价。,650,700
+services/work/interchange.py::receive,CORE-166,CORE-167,抄表顺序倒排后前项编号在下一行时丢失,登记作业同时查找已读部分的前项，没有在表尾补全向前引用,班组表按倒序导出，第二份作业在前，依赖的第一份在后，交接后核对。,1,0
+services/work/interchange.py::receive,CORE-167,CORE-166,异地交接台领取松港作业后错误查江湾营业额,预览保留报送店号，实际转任务时直接沿用交接员当前会话,在江湾工作台代收松港门店的营业快报指令，检查任务的营业网点。,"""CN02""","""CN01"""
+services/work/ranking.py::board,CORE-148,CORE-150,紧急查仓依赖的低优先级供价单一直排在普通快报后,只向原生排序传每张单自身优先级，依赖链不继承最高等待优先级,1级制表前置于9级紧急查仓，中间再送5级普通日报，按一台机一个名额派发。,"[""done"",""queued""]","[""queued"",""done""]"
+services/work/ranking.py::board,CORE-150,CORE-148,长期排队的夜班任务每次刷新估时就丢失等待资历,等待起点使用最近一次改动而非进入队列时间，刷新和周期补录会从零计算,补发早晨七时的1级营业日记，十时收到7级临时导出，重估队列后检查首位任务。,"""daybook""","""order_export"""
+tools/club/cardlink.py::read_list,CORE-066,CORE-067,读入门店旧卡清单丢失补位零,将卡号作为 long 整数规整,将原卡号0007的旧发卡名单交给柜面交换站做预览。,"""0007""","""7"""
+tools/club/cardlink.py::read_list,CORE-067,CORE-066,旧卡余额从元转分时向下少记一分,Python 2 将浮点金额直接乘100转整数,源清单卡面余额1.15元，核对预览汇总。,115,114

@@ -1,0 +1,22 @@
+{
+  "id": "SUP-002",
+  "gen": "",
+  "module": "",
+  "category": "",
+  "title": "六瓶装副码按一瓶计价",
+  "where": "",
+  "cause": "",
+  "steps": "",
+  "expected": "",
+  "actual": "",
+  "severity": "P1",
+  "discovery": "",
+  "repair": "",
+  "origin": "discovered",
+  "status": "pending",
+  "related": [],
+  "tags": [],
+  "evidence": "按副码结算时仅计一瓶。",
+  "scenario": "",
+  "notes": "来自 r02 / X07，报告位置 答卷-002#L7"
+}

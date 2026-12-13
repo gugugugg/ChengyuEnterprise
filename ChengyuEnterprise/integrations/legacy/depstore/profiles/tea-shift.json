@@ -1,0 +1,18 @@
+{
+  "store": "CN01",
+  "business_day": "2026-12-11",
+  "rows": [
+    {"code": "餐饮", "sales": 10666, "tickets": 2, "cost": 3900},
+    {"code": "文创", "sales": 2000, "tickets": 1, "cost": 680}
+  ],
+  "agreements": {"餐饮": "F01", "文创": "C02"},
+  "holidays": {"holidays": ["2026-12-31", "2027-01-01", "2027-01-02", "2027-01-03"]},
+  "notices": [
+    {"code": "文创", "sales": 2000, "commission_bp": 1100, "change_bp": -25}
+  ],
+  "rent": [
+    {"code": "餐饮", "sales": [8466, 2200], "rent_bp": 1500},
+    {"code": "文创", "sales": [2000], "rent_bp": 1100}
+  ],
+  "areas": ["W"]
+}

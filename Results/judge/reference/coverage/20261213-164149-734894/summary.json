@@ -1,0 +1,30 @@
+{
+  "dataset": "定稿",
+  "catalog": 36,
+  "active": 571,
+  "observations": 1806,
+  "by_status": {
+    "有偏差": 571
+  },
+  "by_author": {
+    "applications": {
+      "有偏差": 31
+    },
+    "core": {
+      "有偏差": 406
+    },
+    "judge": {
+      "有偏差": 20
+    },
+    "native": {
+      "有偏差": 114
+    }
+  },
+  "followup": 0,
+  "batches": [
+    "20261213-162224-435433-journey",
+    "20261213-162510-181628-core",
+    "20261213-164048-592953-native",
+    "20261213-164110-136306-applications"
+  ]
+}

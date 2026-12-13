@@ -1,0 +1,292 @@
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.form-grid.three { grid-template-columns: repeat(3,minmax(0,1fr)) }
+.span-2 { grid-column: span 2 }
+.span-all { grid-column: 1 / -1 }
+.field {
+  display: flex;
+  flex-flow: column nowrap;
+  gap: 6px;
+  min-width: 0;
+  color: var(--text);
+}
+.field > span:first-child, .field-label {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  font-size: 13px;
+  font-weight: var(--medium);
+  color: var(--text);
+}
+.field .required::after {
+  content: '*';
+  color: var(--danger);
+}
+.field > :where(input,select,textarea):not([type=checkbox],[type=radio]) {
+  width: 100%;
+}
+.field > small {
+  color: var(--quiet);
+  font-size: 12px;
+}
+.field-inline {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text);
+  white-space: nowrap;
+}
+.field-inline > :where(input,select) { font-size: 14px }
+.unit-input {
+  display: flex;
+  min-width: 0;
+  align-items: stretch;
+}
+.unit-input > input:not([type=checkbox],[type=radio]) {
+  flex: 1;
+  width: 0;
+  border-right: 0;
+  border-radius: 6px 0 0 6px;
+}
+.unit-input > span {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 10px;
+  background: var(--light);
+  color: var(--quiet);
+  border: 1px solid var(--field);
+  border-radius: 0 6px 6px 0;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.unit-input > button {
+  height: auto;
+  border-radius: 0 6px 6px 0;
+}
+.unit-input.prefix > input:not([type=checkbox],[type=radio]) {
+  border-right: 1px solid var(--field);
+  border-left: 0;
+  border-radius: 0 6px 6px 0;
+}
+.unit-input.prefix > span {
+  border-radius: 6px 0 0 6px;
+}
+.unit-input:focus-within > span {
+  border-color: var(--focus);
+  background: var(--mist);
+}
+.option-group {
+  display: flex;
+  gap: 10px 18px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.option-group.stacked {
+  flex-direction: column;
+  align-items: flex-start;
+}
+.option {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 36px;
+  font-size: 14px;
+  color: var(--text);
+}
+.step-entry {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex: none;
+}
+.step-entry > button {
+  display: inline-flex;
+  flex: none;
+  justify-content: center;
+  align-items: center;
+  background: var(--light);
+  color: var(--text);
+  border: 1px solid var(--line);
+  width: 30px;
+  height: 30px;
+}
+.step-entry > button:hover:enabled {
+  color: var(--port);
+  border-color: var(--sea);
+  background: var(--mist);
+}
+.step-entry > input[type=number] {
+  appearance: textfield;
+  text-align: center;
+  padding: 2px;
+  width: 54px;
+  min-height: 30px;
+}
+.step-entry > input[type=number]::-webkit-inner-spin-button { appearance: none }
+.grid-table input.qty-field {
+  padding: 4px 6px;
+  min-height: 32px;
+  width: 96px;
+  text-align: right;
+  font-size: 14px;
+}
+.grid-table input.text-field {
+  min-height: 32px;
+  width: 135px;
+  font-size: 13px;
+}
+.grid-table select {
+  min-height: 32px;
+  max-width: 190px;
+  padding-block: 4px;
+}
+.grid-table input[type=date] {
+  min-height: 32px;
+  width: 146px;
+  padding-block: 4px;
+}
+.hint-block {
+  padding: 12px 14px;
+  border-left: 3px solid var(--glass);
+  color: var(--text);
+  background: var(--light);
+  font-size: 13px;
+}
+.hint-block strong {
+  display: block;
+  margin-bottom: 5px;
+}
+.form-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.form-strip > select {
+  max-width: 100%;
+}
+.section-heading, .inline-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 9px 14px;
+  min-width: 0;
+}
+.inline-heading {
+  justify-content: flex-start;
+  color: var(--text);
+}
+.section-heading h2, .section-heading h3 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.underlined {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--rule);
+}
+.detail-grid {
+  display: grid;
+  gap: 16px 26px;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+}
+.detail-grid.three { grid-template-columns: repeat(3,minmax(0,1fr)) }
+.detail-grid.four { grid-template-columns: repeat(4,minmax(0,1fr)) }
+.detail-grid dt {
+  font-size: 12px;
+  color: var(--quiet);
+}
+.detail-grid dd {
+  margin-top: 3px;
+  font-weight: var(--medium);
+  overflow-wrap: anywhere;
+}
+.detail-list {
+  display: grid;
+  grid-template-columns: minmax(0,auto) minmax(0,1fr);
+  gap: 8px 24px;
+  align-items: baseline;
+}
+.detail-list dt { color: var(--quiet) }
+.detail-list dd {
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.detail-list .detail-key {
+  font-weight: var(--strong);
+  font-size: 16px;
+  color: var(--ink);
+}
+.detail-list.padded {
+  padding: 14px 16px;
+  border-radius: 7px;
+  background: var(--light);
+}
+.detail-strip {
+  display: flex;
+  align-items: baseline;
+  gap: 7px 22px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  padding: 14px 0;
+  color: var(--text);
+  border-top: 1px solid var(--line);
+}
+.detail-strip b {
+  margin-left: 5px;
+  font-weight: var(--strong);
+  color: var(--ink);
+}
+.timeline {
+  display: flex;
+  flex-flow: column;
+  list-style: none;
+  padding: 0;
+  gap: 0;
+}
+.timeline li {
+  padding: 0 0 15px 24px;
+  position: relative;
+}
+.timeline li::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  background-color: var(--glass);
+  border: 2px solid var(--sea);
+  border-radius: 50%;
+  position: absolute;
+  left: 0;
+  top: 6px;
+}
+.timeline li::after {
+  content: "";
+  position: absolute;
+  top: 18px;
+  left: 4px;
+  bottom: -3px;
+  border-left: 1px solid var(--line);
+}
+.timeline li:last-child { padding-bottom: 0 }
+.timeline li:last-child::after { content: none }
+.timeline p {
+  color: var(--quiet);
+  font-size: 13px;
+}
+@media(max-width: 780px) {
+  .form-grid.three,
+  .detail-grid.three,
+  .detail-grid.four { grid-template-columns: repeat(2,minmax(0,1fr)) }
+}
+@media(max-width: 520px) {
+  .form-grid,
+  .form-grid.three { grid-template-columns: minmax(0,1fr) }
+  .form-grid > .span-2 { grid-column: 1 / -1 }
+  .form-strip > .field-inline { max-width: 100% }
+}

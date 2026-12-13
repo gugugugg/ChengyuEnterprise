@@ -1,0 +1,39 @@
+{
+  "receiving": {
+    "items": [
+      {"sku":"P000018", "unit":"袋", "package":12000, "require_batch":true, "min_life_days":90},
+      {"sku":"P000011", "unit":"瓶", "package":10000, "require_certificate":true}
+    ],
+    "orders": [
+      {"ref":"WH01-20261214-001-001", "sku":"P000018", "ordered":48000, "unit_cost":359, "expected":"2026-12-16", "tax_bp":900},
+      {"ref":"WH01-20261214-002-001", "sku":"P000011", "ordered":20000, "unit_cost":368, "expected":"2026-12-16"}
+    ],
+    "deliveries": [
+      {
+        "supplier": "星坪食品", "ticket":"XM104", "at":"2026-12-16",
+        "lines": [
+          {"purchase":"WH01-20261214-001-001", "batch":"M08", "expires":"2027-09-30", "cases":4}
+        ]
+      },
+      {
+        "supplier":"花间日化", "ticket":"BD009", "at":"2026-12-16",
+        "lines": [
+          {"purchase":"WH01-20261214-002-001", "batch":"A11", "cases":2}
+        ]
+      }
+    ],
+    "reviews": [
+      {"ref":"BD009/1", "at":"2026-12-17", "inspector":"韩女士", "accept":true}
+    ],
+    "finish": ["WH01-20261214-001-001", "WH01-20261214-002-001"]
+  },
+  "logistics": {
+    "WH01-20261214-001-001": {"warehouse":"WH01", "supplier":"星坪食品", "weight_g":26400, "cases":4},
+    "WH01-20261214-002-001": {"warehouse":"WH01", "supplier":"花间日化", "weight_g":11000, "cases":2}
+  },
+  "expenses": [
+    {"number":"L13", "basis":"weight", "amount":2500},
+    {"number":"M301", "basis":"cases", "amount":900, "capitalized":false}
+  ],
+  "tax_credit": true
+}

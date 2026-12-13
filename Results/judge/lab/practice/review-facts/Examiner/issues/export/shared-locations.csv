@@ -1,0 +1,4 @@
+﻿位置,编号,同处其他编号,现象,根因,触发步骤,应有结果,实测结果
+services/retail/counter.py::accounts,CORE-011,CORE-012 CORE-014,班次净现金营业额重复扣减转出款,钱箱净额已减转出款，倒推时再次作减法,开班后向保险柜转出10元，然后现金完成一笔消费。对比净现金营业额与票面应收。,3930,1930
+services/retail/counter.py::accounts,CORE-012,CORE-011 CORE-014,按支付渠道对账未扣顾客找零,汇总 tender.amount 时未扣除 ticket.change,单纯现金支付50元购买牛奶、可颂、吐司，核对现金渠道净收。,3930,5000
+services/retail/counter.py::accounts,CORE-014,CORE-011 CORE-012,实点零元时长短款被抹平,实点零元被当作未提交，用应有金额代入,有现金余额完成交班，实点录入0，查交班汇总。,-7930,0

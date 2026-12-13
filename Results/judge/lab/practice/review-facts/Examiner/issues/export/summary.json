@@ -1,0 +1,46 @@
+{
+  "revision": 2,
+  "issues": 7,
+  "active": 7,
+  "pending": 0,
+  "retired": 0,
+  "active_by": {
+    "origin": {
+      "discovered": 1,
+      "seeded": 6
+    },
+    "_source": {
+      "core": 6,
+      "judge": 1
+    },
+    "gen": {
+      "1": 7
+    },
+    "module": {
+      "POS收银": 5,
+      "价格计算": 1,
+      "商品中心": 1
+    },
+    "category": {
+      "业务契约": 1,
+      "单位换算": 1,
+      "多级价格": 1,
+      "状态恢复": 1,
+      "现金对账": 2,
+      "空值与零": 1
+    },
+    "severity": {
+      "P1": 3,
+      "P2": 3,
+      "P3": 1
+    },
+    "discovery": {
+      "D2": 6,
+      "D3": 1
+    },
+    "repair": {
+      "F2": 7
+    }
+  },
+  "unresolved_links": []
+}

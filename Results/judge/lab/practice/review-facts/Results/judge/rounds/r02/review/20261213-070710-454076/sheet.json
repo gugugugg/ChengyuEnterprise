@@ -1,0 +1,27 @@
+{
+  "round": "r02",
+  "revision": 2,
+  "items": 1,
+  "pending": false,
+  "module": "",
+  "targets": [
+    "SUP-001"
+  ],
+  "blind": true,
+  "start": {
+    "reviews": {},
+    "extras": {
+      "X07": {
+        "round_id": "r02",
+        "ref": "X07",
+        "kind": "candidate",
+        "title": "六瓶装副码按一瓶计价",
+        "severity": "P1",
+        "target": "",
+        "report_ref": "答卷-002#L7",
+        "evidence": "按副码结算时仅计一瓶。",
+        "note": ""
+      }
+    }
+  }
+}

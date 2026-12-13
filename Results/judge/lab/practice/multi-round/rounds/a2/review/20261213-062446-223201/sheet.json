@@ -1,0 +1,16 @@
+{
+  "round": "a2",
+  "revision": 1,
+  "items": 2,
+  "pending": false,
+  "module": "",
+  "targets": [
+    "NATIVE-001",
+    "NATIVE-002"
+  ],
+  "blind": true,
+  "start": {
+    "reviews": {},
+    "extras": {}
+  }
+}

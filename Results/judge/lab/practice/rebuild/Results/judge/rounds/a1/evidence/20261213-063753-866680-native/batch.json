@@ -1,0 +1,14 @@
+{
+  "round": "a1",
+  "reference": false,
+  "source": "native",
+  "label": "现存交付件",
+  "start": "2026-12-13T06:37:53+08:00",
+  "end": "2026-12-13T06:37:53+08:00",
+  "counts": {
+    "fail": 1,
+    "pass": 1
+  },
+  "unique_issues": 2,
+  "observations": 2
+}

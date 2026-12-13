@@ -1,0 +1,103 @@
+{
+  "round": "r02",
+  "revision": 2,
+  "items": 7,
+  "pending": false,
+  "module": "",
+  "targets": [],
+  "blind": true,
+  "start": {
+    "reviews": {
+      "CORE-001": {
+        "round_id": "r02",
+        "issue_id": "CORE-001",
+        "edition": 1,
+        "half_points": 2,
+        "result": "fixed",
+        "claimed": 1,
+        "report_ref": "答卷-002#L1",
+        "evidence": "按交接样例全部符合。",
+        "note": ""
+      },
+      "CORE-002": {
+        "round_id": "r02",
+        "issue_id": "CORE-002",
+        "edition": 1,
+        "half_points": 2,
+        "result": "fixed",
+        "claimed": 1,
+        "report_ref": "答卷-002#L2",
+        "evidence": "按交接样例全部符合。",
+        "note": ""
+      },
+      "CORE-010": {
+        "round_id": "r02",
+        "issue_id": "CORE-010",
+        "edition": 1,
+        "half_points": 2,
+        "result": "fixed",
+        "claimed": 1,
+        "report_ref": "答卷-002#L3",
+        "evidence": "按交接样例全部符合。",
+        "note": ""
+      },
+      "CORE-011": {
+        "round_id": "r02",
+        "issue_id": "CORE-011",
+        "edition": 1,
+        "half_points": 2,
+        "result": "fixed",
+        "claimed": 1,
+        "report_ref": "答卷-002#L4",
+        "evidence": "按交接样例全部符合。",
+        "note": ""
+      },
+      "CORE-012": {
+        "round_id": "r02",
+        "issue_id": "CORE-012",
+        "edition": 1,
+        "half_points": 2,
+        "result": "fixed",
+        "claimed": 1,
+        "report_ref": "答卷-002#L5",
+        "evidence": "按交接样例全部符合。",
+        "note": ""
+      },
+      "CORE-014": {
+        "round_id": "r02",
+        "issue_id": "CORE-014",
+        "edition": 1,
+        "half_points": 2,
+        "result": "fixed",
+        "claimed": 1,
+        "report_ref": "答卷-002#L6",
+        "evidence": "按交接样例全部符合。",
+        "note": ""
+      },
+      "SUP-001": {
+        "round_id": "r02",
+        "issue_id": "SUP-001",
+        "edition": 1,
+        "half_points": 2,
+        "result": "fixed",
+        "claimed": 1,
+        "report_ref": "答卷-002#L7",
+        "evidence": "六瓶装数量为 6000 个千分之一基本单位。",
+        "note": ""
+      }
+    },
+    "extras": {
+      "X07": {
+        "round_id": "r02",
+        "ref": "X07",
+        "kind": "mapped",
+        "title": "六瓶装副码按一瓶计价",
+        "severity": "P1",
+        "target": "SUP-001",
+        "report_ref": "答卷-002#L7",
+        "evidence": "原始交接单有此问题，两轮共用一个根因。",
+        "note": ""
+      }
+    }
+  }
+}

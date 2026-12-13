@@ -1,0 +1,17 @@
+{
+  "id": "round-check",
+  "model": "演练 · 同一份成稿",
+  "workspace": ".\\Results\\judge\\lab\\工作流演练-20261213-034804-915633\\题目\\round-check",
+  "distribution": ".\\Results\\judge\\lab\\工作流演练-20261213-034804-915633\\Distribution\\ChengyuEnterprise",
+  "conditions": "",
+  "run_seconds": null,
+  "tokens": null,
+  "cost": null,
+  "currency": null,
+  "compliance": "pending",
+  "ruling": "",
+  "note": "",
+  "created_at": "2026-12-13T04:29:23+08:00",
+  "updated_at": "2026-12-13T04:29:23+08:00",
+  "tools": ".\\Toolchain"
+}

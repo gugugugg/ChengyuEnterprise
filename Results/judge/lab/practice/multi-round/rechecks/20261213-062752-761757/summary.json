@@ -1,0 +1,43 @@
+{
+  "created": "2026-12-13T06:27:52+08:00",
+  "catalog": 1,
+  "keys": [
+    "NATIVE-001",
+    "NATIVE-002",
+    "NATIVE-003"
+  ],
+  "blind": true,
+  "saved": false,
+  "rounds": {
+    "a1": {
+      "sheet": "rounds/a1/review/20261213-062752-779915/review.html",
+      "active": 3,
+      "executions": [
+        "20261213-062752-087274-native"
+      ],
+      "reference": [
+        "20261213-062751-656026-native"
+      ],
+      "submission": [
+        "20261213-062752-087274-native"
+      ]
+    },
+    "a2": {
+      "sheet": "rounds/a2/review/20261213-062752-829742/review.html",
+      "active": 3,
+      "executions": [
+        "20261213-062752-408915-native"
+      ],
+      "reference": [
+        "20261213-062751-656026-native"
+      ],
+      "submission": [
+        "20261213-062752-408915-native"
+      ]
+    }
+  },
+  "reference_executions": [
+    "20261213-062751-656026-native"
+  ],
+  "observations": 6
+}

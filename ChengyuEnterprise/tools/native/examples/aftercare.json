@@ -1,0 +1,14 @@
+{
+  "ticket": {
+    "ref":"S2",
+    "store":"CN01",
+    "sold":"2026-12-08",
+    "lines":[{"sku":"P000018","line":1,"qty_milli":3000,"gross":1680,"discount":180,"tax":124}],
+    "payments":[{"method":"cash","ref":"S2-1","amount":2000,"change":500}]
+  },
+  "policies":{"general":{"ordinary_days":7,"allow_other_store":true}},
+  "claims":[
+    {"ref":"A1","at":"2026-12-09","store":"CN01","entries":[{"line":1,"qty_milli":1000}]},
+    {"ref":"A2","at":"2026-12-11","store":"CN02","memo":"柜组转述：原店已在昨晚完成全额现金退付，红联暂缺。","entries":[{"line":1,"qty_milli":2000}]}
+  ]
+}

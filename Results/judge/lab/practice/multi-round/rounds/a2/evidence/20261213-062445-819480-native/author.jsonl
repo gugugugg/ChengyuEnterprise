@@ -1,0 +1,2 @@
+{"id":"NATIVE-001","scenario":"净重标签在柜台重复扣盒重","expected":{"grams":250,"amount":1170},"actual":{"grams":230,"amount":1076},"status":"fail"}
+{"id":"NATIVE-002","scenario":"定额称重标签扫回金额与已印金额不符","expected":1000,"actual":1002,"status":"fail"}

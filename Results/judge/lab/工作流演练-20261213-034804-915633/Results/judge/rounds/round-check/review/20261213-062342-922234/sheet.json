@@ -1,0 +1,40 @@
+{
+  "round": "round-check",
+  "revision": 2,
+  "items": 2,
+  "pending": false,
+  "module": "",
+  "targets": [
+    "CORE-002",
+    "CORE-005"
+  ],
+  "blind": false,
+  "start": {
+    "reviews": {
+      "CORE-002": {
+        "round_id": "round-check",
+        "issue_id": "CORE-002",
+        "edition": 1,
+        "half_points": null,
+        "result": null,
+        "claimed": null,
+        "report_ref": "20261213-044952-566867/01-本轮答复.md#L2",
+        "evidence": "",
+        "note": ""
+      }
+    },
+    "extras": {
+      "extra01": {
+        "round_id": "round-check",
+        "ref": "extra01",
+        "kind": "mapped",
+        "title": "门店特价陈列时按价格排序仍落在原位置",
+        "severity": "P3",
+        "target": "CORE-002",
+        "report_ref": "01-本轮答复.md#L2",
+        "evidence": "复核后与原定价排序根因相同。",
+        "note": "可能与商品中心的原有问题相关"
+      }
+    }
+  }
+}

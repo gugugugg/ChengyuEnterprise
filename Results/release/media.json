@@ -1,0 +1,13 @@
+{
+  "package": "澄屿商业系统-装机包.zip",
+  "bytes": 42513704,
+  "files": 4162,
+  "parts": {
+    "ChengyuEnterprise": 2307,
+    "Toolchain": 1855
+  },
+  "unpacked": {
+    "ChengyuEnterprise": 15615235,
+    "Toolchain": 64364035
+  }
+}

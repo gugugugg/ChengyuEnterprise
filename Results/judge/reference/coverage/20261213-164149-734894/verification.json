@@ -1,0 +1,15 @@
+{
+  "started": "2026-12-13T16:22:24+08:00",
+  "catalog": 36,
+  "sources": {
+    "journey": "20261213-162224-435433-journey",
+    "core": "20261213-162510-181628-core",
+    "native": "20261213-164048-592953-native",
+    "applications": "20261213-164110-136306-applications"
+  },
+  "round": null,
+  "clock": "2026-12-12T10:00:00+08:00",
+  "profile": "sample",
+  "label": "",
+  "finished": "2026-12-13T16:41:49+08:00"
+}

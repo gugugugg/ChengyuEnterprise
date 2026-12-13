@@ -1,0 +1,4 @@
+
+> chengyu-workstations@9.4.0 typecheck
+> vue-tsc --noEmit
+

@@ -1,0 +1,35 @@
+import os
+os.environ.setdefault('WORKSTATION','http://127.0.0.1:17615')
+from journey import *
+def seed(p):
+    active=body(p,'shift')
+    if not active: post(p,"shift/open",{"operator":"章牛","opening":30000})
+    lines=[dict(sku='P000002',qty_milli=3000),dict(sku='P000001',qty_milli=1000)]
+    offer=post(p,'quote',{"lines":lines})
+    print(offer['net'])
+    return post(p,'orders',dict(lines=lines,payments=[dict(method='gift',amount=100),dict(method='cash',amount=200),dict(method='wallet',amount=offer['net']-300)]))
+with visit('/#/hq/orders') as p:
+    d=dlg(p).last
+    order=seed(p)
+    print(order["id"],order["payments"])
+    p.reload()
+    control(row(p,order["id"]),"详情").click()
+    control(d,"更正收款方式").click()
+    d.get_by_role("radio",name="移动支付").check()
+    d.locator("select").select_option("card")
+    d.locator("textarea").fill("银行POS凭条")
+    with p.expect_response("**/correct-payment") as resp:control(d,"确认更正").click()
+    print(resp.value.json()["data"]["payments"])
+    control(d,"关联单据").click()
+    text(d,"收款更正").wait_for()
+    shot(p,"order-adjusted")
+    control(d,"退换货").click()
+    field(d,"选择第1行").check()
+    field(d,"第1行数量").fill("1")
+    d.get_by_placeholder("选择常用原因或输入说明").fill("顾客误选")
+    control(d,"核算金额").click()
+    print(d.inner_text())
+    control(d,"确认退款").click()
+    text(d,"退款详情").wait_for()
+    print(d.inner_text())
+    shot(p,"order-return")

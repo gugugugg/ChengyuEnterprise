@@ -1,0 +1,4 @@
+﻿ref,kind,title,severity,target,report_ref,evidence,note
+x01,false,本案兼容行为保留,,,,,
+x02,new,价牌错误,P2,,,,
+x03,new,报表小计,P1,,,,

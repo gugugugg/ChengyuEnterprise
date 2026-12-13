@@ -1,0 +1,87 @@
+{
+  "reference": "AP1218",
+  "as_of": "2026-12-18",
+  "calendar": {"holidays": ["2027-01-01"]},
+  "sellers": [
+    {
+      "seller": "M019", "title": "澄屿小满茶食店", "short_name": "小满茶食",
+      "accounts": {"CNY": "茶食结算户"}, "office": "东巷一楼", "contact": "金店长"
+    },
+    {
+      "seller": "M021", "title": "丰砚手作铺", "accounts": {"CNY": "丰砚结算户"},
+      "payment_minimum": 1000, "office": "东巷文创廊", "contact": "万会计"
+    }
+  ],
+  "agreements": [
+    {
+      "ref": "Q426", "seller": "M019", "counter": "餐饮", "plan": "F01",
+      "start": "2026-10-01", "end": "2026-12-31", "label": "秋冬茶柜",
+      "monthly_fee": 1600, "minimum_sales": 60000, "top_up_bp": 1200, "billing_group": "茶柜"
+    },
+    {
+      "ref": "Q127", "seller": "M019", "counter": "餐饮", "plan": "F01",
+      "start": "2027-01-01", "end": "2027-03-31", "label": "春茶专柜"
+    },
+    {
+      "ref": "F102", "seller": "M021", "counter": "文创", "plan": "C02",
+      "start": "2026-10-01", "end": "2026-12-31", "label": "手作空间"
+    }
+  ],
+  "opening": [
+    {
+      "ref": "J1031", "seller": "M021", "store": "CN01", "counter": "文创",
+      "issued": "2026-10-31", "due": "2026-11-09", "amount": 10500,
+      "contract": "F102", "source": "F1031", "carried": 7200
+    }
+  ],
+  "sheets": [
+    {
+      "ref": "S1130", "business_day": "2026-11-30", "store": "CN01", "edition": "current",
+      "posted_by": "林会计", "filed": "2026-12-01",
+      "invoices": {"餐饮": "X1130", "文创": "F1130"},
+      "rows": [
+        {"code": "餐饮", "sales": 53200, "refunds": 800, "commission_bp": 1500, "hold_bp": 1000, "tickets": 31},
+        {"code": "文创", "sales": 48700, "refunds": 0, "commission_bp": 1100, "hold_bp": 500, "tickets": 14}
+      ]
+    },
+    {
+      "ref": "S1211", "business_day": "2026-12-11", "store": "CN01", "edition": "classic",
+      "invoices": {"餐饮": "X1211", "文创": "F1211"},
+      "rows": [
+        {"code": "餐饮", "sales": 10666, "refunds": 0, "commission_bp": 1500, "hold_bp": 1000, "tickets": 7},
+        {"code": "文创", "sales": 2200, "refunds": 200, "commission_bp": 1100, "hold_bp": 500, "tickets": 2}
+      ]
+    }
+  ],
+  "concessions": [
+    {"seller": "M019", "month": "2026-11", "billing_group": "茶柜", "amount": 300}
+  ],
+  "changes": [
+    {"ref": "T1", "seller": "M021", "amount": -1200, "issued": "2026-12-02", "reason": "文创廊灯箱费"},
+    {"ref": "T2", "seller": "M019", "amount": 800, "issued": "2026-12-19", "reason": "商场开业补贴"}
+  ],
+  "disputes": [
+    {"number": "Y-33", "order": "S1130-002-G", "opened": "2026-12-07", "reason": "定制品等待客户签收", "amount": 3600}
+  ],
+  "payments": [
+    {"ref": "Z119", "seller": "M019", "at": "2026-12-08", "amount": 30000, "target": "S1130-001-G"}
+  ],
+  "channels": [
+    {"bank": "东街", "account": "联营户", "currency": "CNY", "available": 48000, "reserve": 1000, "fixed": 20},
+    {"bank": "西堤", "account": "备用户", "currency": "CNY", "available": 17600, "fixed": 50, "delay": 1}
+  ],
+  "confirmation": {
+    "through": "2026-12-22",
+    "receipts": [
+      {"receipt": "D0001", "ref": "AP1218-0001", "day": "2026-12-18", "amount": 2100, "fee": 20},
+      {"receipt": "D0002", "ref": "AP1218-0002", "day": "2026-12-18", "amount": 7874, "fee": 20},
+      {"receipt": "D0003", "ref": "AP1218-0003", "day": "2026-12-18", "amount": 36966, "fee": 20},
+      {"receipt": "X0601", "ref": "AP1218-0004", "day": "2026-12-21", "amount": 610, "fee": 50},
+      {"receipt": "X0602", "ref": "AP1218-0005", "day": "2026-12-21", "amount": 8159, "fee": 50},
+      {"receipt": "X0603", "ref": "AP1218-0006", "day": "2026-12-21", "action": "accepted"},
+      {"receipt": "X0622", "ref": "AP1218-0004", "day": "2026-12-22", "amount": 610,
+       "original": "X0601", "action": "returned", "reason": "请将同笔购货改为一笔转账"}
+    ]
+  },
+  "statement_form": {"copies": ["商户联"], "show_source": true}
+}

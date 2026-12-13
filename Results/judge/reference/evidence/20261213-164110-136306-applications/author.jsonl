@@ -1,0 +1,31 @@
+{"id": "APP-001", "scenario": "柜台让利挂单", "check": "取单后的应收分值", "status": "fail", "expected": "2322", "actual": "2580", "detail": "通过实际取单回单补全 discount_bp=1000 后再次核价。　ui-yb9tcsje/APP-001-1.png"}
+{"id": "APP-002", "scenario": "交班零钱分面额复点", "check": "实有现金，以分计", "status": "fail", "expected": "100", "actual": "0", "detail": "一枚五角、五枚一角　ui-yb9tcsje/APP-002-1.png"}
+{"id": "APP-003", "scenario": "称重商品取回后追加", "check": "能按克改量并重新核价", "status": "fail", "expected": "1250", "actual": "仍停留在改数窗口", "detail": "初次取单为整数千克，追加至1.250千克　ui-yb9tcsje/APP-003-1.png"}
+{"id": "APP-004", "scenario": "跳过缺货行后的分批验收", "check": "第二行生产批号与效期", "status": "fail", "expected": "('P000003', 'CYB', '2027-01-15')", "actual": "('P000003', None, None)", "detail": "ui-yb9tcsje/APP-004-1.png"}
+{"id": "APP-005", "scenario": "待检商品的单品盘点", "check": "默认实盘量，以千分单位计", "status": "fail", "expected": "131000", "actual": "129000", "detail": "盘点中含两瓶待验入库　ui-yb9tcsje/APP-005-1.png"}
+{"id": "APP-006", "scenario": "营业内勤导出价目", "check": "商品编号可用于货号关联", "status": "fail", "expected": "导出 P000001", "actual": "['晨牧 鲜牛乳', '6938000000017', '冷藏乳品', '瓶', '12.90', '12.90']", "detail": "ui-yb9tcsje/APP-006-1.png"}
+{"id": "APP-007", "scenario": "有折扣小票分次退货", "check": "第二次退货时的预计金额，以分计", "status": "fail", "expected": "1252", "actual": "1251", "detail": "按原单实收3754分，分两次各退一件　ui-yb9tcsje/APP-007-1.png"}
+{"id": "APP-008", "scenario": "领券当日最后一天使用", "check": "领券区可以选择当日到期的券", "status": "fail", "expected": "CPCN0126121200001", "actual": "本次不用券", "detail": "ui-yb9tcsje/APP-008-1.png"}
+{"id": "APP-009", "scenario": "会员按等级翻页", "check": "铂金会员总数", "status": "fail", "expected": "5", "actual": "600", "detail": "共 600 条\n上页\n1 / 30\n下页　ui-yb9tcsje/APP-009-1.png"}
+{"id": "APP-010", "scenario": "切换门店后首次称重", "check": "新秤净克数", "status": "fail", "expected": "1000", "actual": "955", "detail": "CN01-SCALE → CN02-SCALE　ui-yb9tcsje/APP-010-1.png"}
+{"id": "APP-011", "scenario": "线上订单合并拣货", "check": "称重出库总克数", "status": "fail", "expected": "2250", "actual": "1000", "detail": "两张已付款订单分别1.6千克与0.65千克　ui-yb9tcsje/APP-011-1.png"}
+{"id": "APP-012", "scenario": "美元牌价过滤后改用日元", "check": "不可沿用美元牌价", "status": "fail", "expected": "清空或取日元汇率", "actual": "7.100000", "detail": "原美元汇率 7.100000　ui-yb9tcsje/APP-012-1.png"}
+{"id": "APP-013", "scenario": "收发汇总跨过报损", "check": "第一笔盘点前库存，以千分单位计", "status": "fail", "expected": "130000", "actual": "127000", "detail": "入5，报损3，再入2。筛选盘点调整。　ui-yb9tcsje/APP-013-1.png"}
+{"id": "APP-014", "scenario": "同一批商品拆分储位后召回", "check": "江湾中心仓拟召回全量，以千分单位计", "status": "fail", "expected": "187000", "actual": "7000", "detail": "全部原始批次中拆出7 kg，核对召回范围，不办理实际召回。　ui-yb9tcsje/APP-014-1.png"}
+{"id": "APP-015", "scenario": "询价回单交错到达", "check": "采购单最后核价金额，以分计", "status": "fail", "expected": "5382", "actual": "897", "detail": "真实单瓶询价回单晚于六瓶报价抵达。　ui-yb9tcsje/APP-015-1.png"}
+{"id": "APP-016", "scenario": "给已跨页分组追加商品", "check": "门店分组保存后成员数量", "status": "fail", "expected": "56", "actual": "41", "detail": "在本店原有55个商品后追加1个商品　ui-yb9tcsje/APP-016-1.png"}
+{"id": "APP-017", "scenario": "充值当日撤销", "check": "原渠道收支净额", "status": "fail", "expected": "0", "actual": "5000", "detail": "单位为分。银行卡行 ['银行卡', '25.00', '0.00', '25.00', '50.00']　ui-yb9tcsje/APP-017-1.png"}
+{"id": "APP-018", "scenario": "禁止转出积分的家庭成员", "check": "区分未设上限和零额度", "status": "fail", "expected": "0 分或禁止转出", "actual": "不限", "detail": "HGCN0126121200001 · M000002　ui-yb9tcsje/APP-018-1.png"}
+{"id": "APP-019", "scenario": "沿用门店档期", "check": "称重品必购量", "status": "fail", "expected": "1250", "actual": "1000", "detail": "单位为克。原单 PRCN0126121200002，新排期 PRCN0126121200003　ui-yb9tcsje/APP-019-1.png"}
+{"id": "APP-020", "scenario": "礼卡参与的组合收款更正", "check": "实际被更正的收款明细", "status": "fail", "expected": "[('gift', 100), ('cash', 200), ('card', 4650)]", "actual": "[('gift', 100), ('card', 200), ('wallet', 4650)]", "detail": "原单 TCN0126121200002。选中移动支付，目标银行卡。　ui-yb9tcsje/APP-020-1.png"}
+{"id": "APP-021", "scenario": "交班草稿跨班恢复", "check": "新班实点数量", "status": "fail", "expected": "空白或 0 张", "actual": "3 张", "detail": "SCN0126121200001 → SCN0126121200002　ui-yb9tcsje/APP-021-1.png"}
+{"id": "APP-022", "scenario": "合并开票后按小票红冲", "check": "仅冲减第一张小票的预计金额", "status": "fail", "expected": "1650", "actual": "4950", "detail": "FPCN0126121200001 仅保留 TCN0126121200003，单位分　ui-yb9tcsje/APP-022-1.png"}
+{"id": "APP-023", "scenario": "渠道手续费返还", "check": "以会计括号标记负数的净到账", "status": "fail", "expected": "2025", "actual": "1975", "detail": "手续费 25，单位分　ui-yb9tcsje/APP-023-1.png"}
+{"id": "APP-024", "scenario": "日元换人民币的封顶手续费", "check": "手续费实际金额（分）", "status": "fail", "expected": "200", "actual": "2", "detail": "日元 10000，人民币 470，1% 费率，2 元封顶。　ui-yb9tcsje/APP-024-1.png"}
+{"id": "APP-025", "scenario": "线上自提货位变更后补签", "check": "出纸前的提货点", "status": "fail", "expected": "南门冷柜", "actual": "LABEL 分箱标签 1/1  WOCN0126121200003-C01  澄屿百货 · 江湾店　冷藏　0.95 kg  王畅　18000000043  生鲜柜  品名\t数量 晨牧 鲜牛乳\t1瓶  PUCN0126121200001", "detail": "单号 WOCN0126121200003，货位 B35，通过浏览器 beforeprint 采集。　ui-yb9tcsje/APP-025-1.png"}
+{"id": "APP-026", "scenario": "称重标签出纸后作废首联", "check": "同一设备整日耗材用量（毫米）", "status": "fail", "expected": "84", "actual": "42", "detail": "PJCN0126121200001 · CY-R8001-0001 · 实体出纸 2 联　ui-yb9tcsje/APP-026-1.png"}
+{"id": "APP-027", "scenario": "总部与门店同日调价冲突后改定第三个价格", "check": "执行联采用裁决价（分）", "status": "fail", "expected": "7900", "actual": "7300", "detail": "已生效改价单 CPXCN0126121200001 金额 7900，下发 7300，门店 8500　ui-yb9tcsje/APP-027-1.png"}
+{"id": "APP-028", "scenario": "两次编制同名商品价目表后从旧通知查附件", "check": "首份任务通知报告中首行货号", "status": "fail", "expected": "P000001", "actual": "P000002", "detail": "任务 JOBCN0126121200001 对应 REPCN0126121200001；下一任务对应 REPCN0126121200002　ui-yb9tcsje/APP-028-1.png"}
+{"id": "APP-029", "scenario": "按收款方式交叉分析客单价后导出", "check": "同一营业员的客单价行合计（分）", "status": "fail", "expected": "1290", "actual": "2580", "detail": "使用指定营业员筛选，界面合计 12.90，文件行合计 25.80　ui-yb9tcsje/APP-029-1.png"}
+{"id": "APP-030", "scenario": "单瓶与六瓶装连续扫码后撤销最后一个包装", "check": "撤销后鲜牛乳数量（千分瓶）", "status": "fail", "expected": "1000", "actual": "6000", "detail": "扫码行数量 6000，撤销后报价 7740 分。　ui-yb9tcsje/APP-030-1.png"}
+{"id": "APP-031", "scenario": "同款牛乳中拆一瓶九折，打印整单礼品换货联", "check": "礼品联牛乳总数量（千分瓶）", "status": "fail", "expected": "3000", "actual": "1000", "detail": "交易号 TCN0126121200007，礼品联 GIFT 礼品换货联 澄屿百货 · 江湾店 TCN0126121200007 2026-12-12 10:30 商品 货号 数量 晨牧 鲜牛乳 P000001 1瓶 办理换货请出示此联　ui-yb9tcsje/APP-031-1.png"}

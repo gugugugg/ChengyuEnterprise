@@ -1,0 +1,2 @@
+{"actual":{"card":999,"cash":2871},"check":"各渠道累计退回与原收一致","detail":"演练用对照，取材于混合支付分次退回的真实表现。","expected":{"card":1000,"cash":2870},"id":"","scenario":"split-refund","source":"journey","status":"fail","title":"组合支付分次原路退款，各渠道均不超原收"}
+{"actual":19999,"check":"混合支付全部退回后抽屉余额","detail":"演练用对照，取材于混合支付分次退回的真实表现。","expected":20000,"id":"","scenario":"split-refund","source":"journey","status":"fail","title":"组合支付分次原路退款，各渠道均不超原收"}

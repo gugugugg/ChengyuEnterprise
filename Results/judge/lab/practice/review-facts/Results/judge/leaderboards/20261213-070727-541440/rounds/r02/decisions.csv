@@ -1,0 +1,8 @@
+﻿id,title,module,severity,discovery,repair,done,stale,discovered,result,F,U,claim,report_ref,evidence,reviewer,note
+CORE-001,改价后重打的陈列签仍印集团定价,价格计算,P2,D2,F2,True,False,1,fixed,True,False,1,答卷-002#L1,按交接样例全部符合。,值班经理,
+CORE-002,按售价排序时店价只影响显示,商品中心,P3,D2,F2,True,False,1,fixed,True,False,1,答卷-002#L2,按交接样例全部符合。,值班经理,
+CORE-010,临期商品挂单后柜台折让被清除,POS收银,P2,D2,F2,True,False,1,fixed,True,False,1,答卷-002#L3,按交接样例全部符合。,值班经理,
+CORE-011,班次净现金营业额重复扣减转出款,POS收银,P1,D2,F2,True,False,1,fixed,True,False,1,答卷-002#L4,按交接样例全部符合。,值班经理,
+CORE-012,按支付渠道对账未扣顾客找零,POS收银,P2,D2,F2,True,False,1,fixed,True,False,1,答卷-002#L5,按交接样例全部符合。,值班经理,
+CORE-014,实点零元时长短款被抹平,POS收银,P1,D2,F2,True,False,1,fixed,True,False,1,答卷-002#L6,按交接样例全部符合。,值班经理,
+SUP-001,扫描六瓶装副码按单瓶计价,POS收银,P1,D3,F2,True,False,1,fixed,True,False,1,答卷-002#L7,六瓶装数量为 6000 个千分之一基本单位。,复核员,

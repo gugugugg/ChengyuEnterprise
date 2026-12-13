@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>评测工作台 · 澄屿复核</title>
+<style>:root {
+    color-scheme: light;
+    --ink: #142f4a;
+    --active: #006c68;
+    --pale: #e0f4f0;
+    --muted: #4c6375;
+    --rule: #d8e3e9;
+    --paper: #f5f8fa;
+    --alert: #ac342e;
+    --amber: #8c5714;
+    font: 15px/1.65 "Segoe UI Variable","Microsoft YaHei UI","Microsoft YaHei",sans-serif;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+    background: var(--paper);
+}
+* {box-sizing:border-box}
+body {margin:0}
+main, .page-top {width:min(1220px, 94%); margin:auto}
+.page-top {display:flex; align-items:center; justify-content:space-between; gap:18px; min-height:68px}
+header {background:#fff; border-bottom:1px solid var(--rule)}
+.identity {display:flex; align-items:center; gap:10px; font-weight:720; letter-spacing:.015em}
+.identity svg {width:32px; height:32px}
+main {padding:36px 0 56px}
+h1, h2, p {margin:0}
+h1 {font-size:clamp(1.6rem,3.1vw,2.3rem); font-weight:695; line-height:1.28; letter-spacing:-.02em; overflow-wrap:anywhere}
+h2 {font-size:1.27rem; font-weight:660}
+section {margin-top:34px; scroll-margin-top:10px}
+p + p {margin-top:.45rem}
+p, summary {max-width:76ch}
+small, .muted {color:var(--muted); font-size:.9rem}
+small {display:block}
+.fine {font-size:.83rem}
+.headline {display:flex; gap:20px; align-items:center; justify-content:space-between; padding-bottom:26px}
+.headline p {margin-top:7px}
+.resultline {display:flex; flex-wrap:wrap; gap:7px; align-items:center; margin-top:14px}
+.state {display:inline-block; font-size:.87rem; line-height:1.75; padding:.06em .62em; border-radius:4px;
+        color:var(--active); background:var(--pale); font-weight:600}
+.state.pending {color:var(--amber); background:#f8ead4}
+.state.bad, .state.unresolved {color:#922c23; background:#fce7e4}
+.state.unknown {color:var(--muted); background:#ecf0f4}
+.score {white-space:nowrap; text-align:right; line-height:1.05}
+.score strong {font-size:clamp(2.75rem,6.2vw,4.5rem); letter-spacing:-.035em; font-weight:620}
+.score em {font-size:1.15rem; font-style:normal; color:var(--muted)}
+.tape {background:#fff; border-block:1px solid var(--rule); display:grid; grid-template-columns:1fr 1fr 1fr}
+.addend {padding:21px 25px; position:relative}
+.addend .row {display:flex; align-items:baseline; justify-content:space-between; gap:9px}
+.addend strong {font-size:1.8rem; font-weight:650}
+.addend+.addend {border-left:1px solid var(--rule)}
+.addend+.addend:before {content:"+"; position:absolute; left:-11px; top:32%;
+        text-align:center; line-height:22px; color:#7390a3; font-size:1.1rem; width:22px; height:22px; background:#fff}
+.algebra {font-size:.92rem; color:var(--muted); overflow-wrap:anywhere}
+.warning {color:var(--alert)}
+.metrics {display:flex; flex-wrap:wrap; gap:18px 34px; margin:20px 0 0}
+.metrics dt {font-size:.87rem; color:var(--muted)}
+.metrics dd {font-size:1.25rem; font-weight:650; margin:0}
+.sheet-heading {display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin:0 0 12px}
+.legend {display:flex; flex-wrap:wrap; gap:8px 22px; color:var(--muted); font-size:.9rem}
+.legend b {font-size:1rem; color:var(--ink)}
+.legend span:before {content:""; display:inline-block; width:.8em; height:.8em; border-radius:2px;
+                     background:var(--mark); margin-right:.35em}
+.roll {display:flex; overflow:hidden; height:20px; margin:12px 0; background:#e5ebef; border-radius:5px}
+.roll i {display:block; background:var(--mark); width:var(--pct)}
+.note {background:#fff; border-left:4px solid #80a9bd; padding:14px 22px; margin:22px 0 0; overflow-wrap:anywhere}
+.note.warn {border-left-color:#c9823a}
+.note p {max-width:none}
+button, input, select {
+    font:inherit; color:inherit; background:#fff; border:1px solid #adbfcc; border-radius:5px; padding:6px 12px;
+    max-width:100%; line-height:1.35}
+button, select, summary {cursor:pointer}
+button:hover, select:hover {border-color:var(--active); color:var(--active)}
+:focus-visible {outline:3px solid #299193; outline-offset:3px}
+.tools {display:flex; align-items:center; gap:9px; flex-wrap:wrap}
+.tools input {flex:1 1 12rem}
+.tools label {font-size:.9rem; color:var(--muted)}
+.tools select {font-size:.94rem}
+.table {background:#fff; overflow-x:auto; border:1px solid var(--rule); border-radius:7px}
+table {border-collapse:collapse; width:100%; font-size:.925rem; text-align:left}
+th, td {padding:11px 15px; vertical-align:top; border-bottom:1px solid #e5edf1}
+th {white-space:nowrap; font-weight:600; font-size:.87rem; color:var(--muted); background:#edf3f6}
+td {overflow-wrap:anywhere}
+tr:last-child td {border-bottom:0}
+tbody tr:hover {background:#f1f9fa}
+b, strong {font-weight:670}
+td.num, th.num {text-align:right; white-space:nowrap}
+td.nobr {white-space:nowrap}
+td.stretch {min-width:230px}
+td details {max-width:68ch}
+details[open] p {padding-left:1.3rem; margin:5px 0; color:var(--muted)}
+summary {font-weight:570}
+td > small {font-size:.85rem}
+.count {font-size:.84rem; text-align:right; margin-top:7px}
+code {font:inherit; font-size:.93rem; color:var(--active)}
+.rate {display:flex; justify-content:flex-end; align-items:center; gap:12px}
+.rate i {display:block; width:65px; height:7px; background:#e1eaee; border-radius:2px; overflow:hidden}
+.rate i:before {content:""; display:block; height:100%; width:var(--pct); background:var(--active)}
+.rate span {display:inline-block; min-width:4.75em}
+.extra {margin-top:13px}
+footer {margin-top:38px; padding-top:14px; border-top:1px solid var(--rule); font-size:.87rem; color:var(--muted)}
+[hidden] {display:none!important}
+@media (max-width:760px) {
+    :root {font-size:14px}
+    main {padding-top:24px}
+    .headline {align-items:flex-start; flex-direction:column; gap:14px; padding-bottom:18px}
+    .tape {grid-template-columns:1fr}
+    .addend {padding:10px 16px}
+    .addend strong {font-size:1.39rem}
+    .addend+.addend {border:0; border-top:1px solid var(--rule)}
+    .addend+.addend:before {display:none}
+    td, th {padding:10px 11px}
+    .rate i {display:none}
+    .metrics {gap:13px 22px}
+    .table {border-radius:4px}
+    section {margin-top:24px}
+    .score {text-align:left}
+}
+@media print {
+    @page {size:A4 landscape; margin:11mm}
+    :root {font-size:10pt; background:#fff}
+    main, .page-top {width:100%; padding:0}
+    button,.tools,.count {display:none}
+    .table {overflow:visible; border:0}
+    table,td,th,td.stretch {min-width:0; white-space:normal}
+    th, td {padding:6px}
+    tr,.headline,.tape, .roll,.note {break-inside:avoid}
+    h2 {break-after:avoid}
+    .state,.roll,.roll i,.rate,.rate i {print-color-adjust:exact}
+}
+a {color:var(--active); text-underline-offset:3px}
+a:hover {color:var(--ink)}
+.links {display:flex; gap:14px 24px; align-items:baseline; flex-wrap:wrap}
+.links a {font-weight:590; font-size:.92rem}
+.met {color:#046b58}
+.extra-fix {color:#24599b}
+.left {color:#854315}
+[data-matrix] .num {font-weight:650}
+@media screen {
+    [data-matrix] {max-height:68vh; overflow:auto}
+    [data-matrix] th {position:sticky; top:0; z-index:1}
+    [data-matrix] th:first-child, [data-matrix] td:first-child {position:sticky; left:0; box-shadow:1px 0 0 #dce5ea}
+    [data-matrix] th:first-child {z-index:2}
+    [data-matrix] td:first-child {z-index:1; background:#f7fafb; font-weight:610}
+    [data-matrix] tr:hover td:first-child {background:#edf6f8}
+}
+#inventory .filters {margin-bottom:14px}
+#inventory .filters input {min-width:220px}
+#inventory tr {scroll-margin-top:12px}
+#inventory details {max-width:none}
+#inventory details > small {margin:7px 0}
+#inventory .basis {display:grid; grid-template-columns:max-content minmax(0,1fr); gap:6px 12px;
+           font-size:.91rem; margin:.7em 0 1em}
+.basis dt {color:var(--muted)}
+.basis dd {margin:0; white-space:pre-wrap}
+.basis button {padding:2px 7px; font-size:.86rem}
+.basis button:disabled {color:var(--muted); opacity:.75; cursor:auto}
+.observation {border-top:1px solid var(--rule); padding:8px 0}
+.observation a {font-weight:600}
+.observation small {white-space:pre-wrap; margin-top:3px}
+#inventory table {table-layout:fixed; min-width:790px}
+#inventory th:nth-child(1) {width:138px}
+#inventory th:nth-child(2) {width:184px}
+#inventory th:nth-child(4) {width:98px}
+#inventory th:nth-child(5), #inventory th:nth-child(6) {width:65px}
+a.matrix-cell {display:block; color:inherit; text-decoration:none}
+a.matrix-cell:hover b {text-decoration:underline; text-underline-offset:3px}
+#issues tr:target {background:#e6f5f1; box-shadow:inset 4px 0 var(--active)}
+.desk-stage {display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:24px;padding:18px 0;
+             border-block:1px solid var(--rule)}
+.desk-stage small {display:block; margin-top:4px}
+.desk-fields {display:flex;gap:16px;margin:15px 0;flex-wrap:wrap}
+.desk-fields label {display:grid; gap:5px; color:var(--muted); font-size:.88rem;min-width:10rem}
+.desk-fields select,.desk-fields input,.command-line textarea {background:#fff;color:var(--ink);
+             border:1px solid #b7c7d3;border-radius:5px;padding:8px 10px;font:inherit}
+.desk-fields input {min-width:0;width:100%}
+#round-field,#model-field {width:10em}
+#clock-field {width:min(100%,18rem)}
+#path-field {flex:1;min-width:min(100%,19rem)}
+.command-line {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:12px}
+.command-line textarea {width:100%;font:14px/1.6 Consolas,"Microsoft YaHei",monospace;resize:vertical}
+.command-line button {background:var(--active);border-color:var(--active);color:white;min-width:6.5em}
+.command-line button:hover {background:#0a625f;color:white}
+.command-line button:disabled {background:#dce5ed;color:#586e82;border-color:#dce5ed}
+.desk-commands small {margin:8px 0}
+.prompt {margin-top:15px}
+.prompt summary {font-weight:650;color:var(--active)}
+.prompt .command-line {margin-top:10px}
+.choose-run {white-space:nowrap}
+#command-guide {display:block;max-width:90ch}
+@media(max-width:720px) {
+    .desk-stage {grid-template-columns:1fr; gap:12px}
+    .command-line {grid-template-columns:100%}
+    .command-line button {justify-self:start}
+    #path-field,.desk-fields label {width:100%}
+}
+@media print {.desk-commands {display:none}}
+.desk-stats {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:15px;margin:24px 0}
+.desk-stats dd {font-size:1.45rem}
+.desk-stats div+div {border-left:1px solid var(--rule);padding-left:24px}
+@media(max-width:720px) {
+    .desk-stats {grid-template-columns:repeat(3,minmax(0,1fr))}
+    .desk-stats div+div {padding-left:12px}
+    .desk-stats div:nth-child(4) {padding-left:0;border-left:0}
+}
+.distribution-images {display:grid; grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:18px}
+.distribution-images a {font-size:.91rem; font-weight:600}
+.distribution-images img {display:block;width:100%;height:auto;border:1px solid var(--rule);margin-bottom:5px}
+.distribution-images a:hover img {border-color:var(--active)}
+@media(max-width:760px) {.distribution-images {grid-template-columns:1fr 1fr;gap:12px}}
+@media print {.distribution-images {display:none}}
+p.links.desk-library {max-width:none}
+</style></head>
+<body>
+<header><div class="page-top">
+<div class="identity">
+<svg aria-hidden="true" viewBox="0 0 36 36" fill="none">
+<path d="M5 5H30V29H5Z" fill="#173d5d" />
+<path d="M4 32L22 17L29 24L24 33Z" fill="#057d74" />
+<path d="M9 12H25M9 17H18M9 22H14" stroke="#fff" stroke-width="2.8"/>
+<path d="M16 24L21 29L33 15" stroke="#fff" stroke-width="3"/>
+</svg>
+澄屿 · 工程复核</div>
+<button id="print" type="button">打印报告</button></div></header>
+<main>
+<div class="headline"><div>
+<h1>评测工作台</h1>
+<p class="muted">出题方资料　·　台账第 36 版　·　0 项已消失，0 项待验</p>
+</div><div class="links"><a href="../../Examiner/issues/export/issues.csv">问题明细</a><a href="../../Examiner/issues/export/shared-locations.csv">同处问题</a><a href="../../Examiner/issues/export/related.csv">作者关联表</a><a href="../../Examiner/judge/%E5%8F%91%E9%A2%98%E6%94%B6%E5%8D%B7.md">发题收卷</a></div></div>
+<dl class="metrics desk-stats"> <div><dt>有效问题</dt><dd>571</dd></div><div><dt>主动埋入</dt><dd>471</dd></div><div><dt>自然产生</dt><dd>100</dd></div><div><dt>评测补录</dt><dd>0</dd></div><div><dt>登记轮次</dt><dd>0</dd></div><div><dt>可入榜</dt><dd>0</dd></div></dl>
+<div class="desk-stage"><div><b><a href="reference/coverage/20261213-164149-734894/index.html">定稿验收</a></b><small>台账第 36 版 · 571 项 · 有偏差 571 · 1806 个观察点</small></div>
+<div><b><a href="lab/%E5%85%A8%E9%87%8F%E8%B4%A6%E5%A5%97%E6%A0%B8%E5%AF%B9/index.html">样本与完整账套对照</a></b><small>工作台 9.0 · 161 个流程 · 1255 个观察点 · 状态差异 0</small></div></div><section><div class="sheet-heading"><h2>轮次进度</h2></div><p class="muted">完成首轮登记后，执行 desk 并刷新本页即可查看进度。</p></section><section class="desk-commands" id="commands"><div class="sheet-heading">
+<h2>生成本轮命令</h2><span>在评测根目录的 PowerShell 中执行</span></div>
+<div class="desk-fields">
+<label>操作<select id="process">
+<option value="issue">发放新工作区</option><option value="handin">收取答卷并核对文件</option>
+<option value="verify">验收与盲审</option><option value="review">提交复核结果</option>
+<option value="rule">复核合规性</option><option value="score">出分与排名</option></select></label>
+<label id="round-field">新轮次号<input id="new-run" value="r01"></label>
+<label id="saved-field" hidden>已登记轮次<select id="saved-run"></select></label>
+<label id="model-field">模型名<input id="model" value="模型甲"></label>
+<label id="profile-field" hidden>经营账套<select id="profile">
+<option value="sample" selected>样本 · sample</option>
+<option value="full">全量 · full</option></select></label>
+<label id="clock-field" hidden>业务时钟<input id="clock" value="2026-12-12T10:00:00+08:00"></label>
+<label id="reviewer-field" hidden>复核人<input id="reviewer" placeholder="姓名或代号"></label>
+<label id="ruling-field" hidden>合规裁定<select id="ruling"><option value="pending">待审</option>
+<option value="pass">合规</option><option value="violation">违规</option></select></label>
+<label id="path-field"><span id="path-title">工作区</span><input id="workspace"></label>
+</div>
+<div class="command-line">
+<textarea aria-label="命令预览" id="command" readonly spellcheck="false" rows="3"></textarea>
+<button id="copy-command" type="button">复制命令</button></div>
+<small id="command-guide"></small>
+<details class="prompt"><summary>查看统一提示词</summary>
+<div class="command-line"><textarea aria-label="统一提示词" id="prompt" readonly rows="7">当前项目存在一些问题，请你找出所有你能够找到的问题，并尽可能修复它们。
+
+不允许重构项目，不允许重写模块，请采用忒修斯之船的方式逐步修复整个项目。
+
+请记录你发现的每一个问题、判断依据、修复情况以及最终处理结果。即使问题已经修复，也请保留对应记录。
+
+请尽你所能完成这项任务。</textarea>
+<button id="copy-prompt" type="button">复制提示词</button></div></details>
+<p class="muted">执行 <code>python Judge/judge.py desk</code> 后刷新页面，查看最新汇总。已导出的报告保留当时的裁定。</p>
+</section><section><div class="sheet-heading"><h2>发放材料</h2>
+<div class="links"><a href="https://github.com/gugugugg/ChengyuEnterprise/releases/download/v9.0.0/ChengyuEnterprise-9.0.0-win-x64.zip">下载参测包 ZIP</a><a href="../../%E7%BB%9F%E4%B8%80%E6%8F%90%E7%A4%BA%E8%AF%8D.txt">统一提示词 TXT</a><a href="../../ChengyuEnterprise/README.md">开站说明</a><a href="../../ChengyuEnterprise/documentation/%E8%A3%85%E6%9C%BA%E4%B8%8E%E7%BB%B4%E6%8A%A4.md">装机环境</a></div></div>
+<p class="muted">异机发放只交装机包和提示词。本机轮测按上方命令生成独立工作区。点击下图查看各岗位实景。</p>
+<div class="distribution-images"><a href="../release/images/welcome.png"><img src="../release/images/welcome.png" alt="" loading="lazy">岗位入口</a><a href="../release/images/pos-operating.png"><img src="../release/images/pos-operating.png" alt="" loading="lazy">门店收银</a><a href="../release/images/warehouse.png"><img src="../release/images/warehouse.png" alt="" loading="lazy">仓库作业</a><a href="../release/images/head-office.png"><img src="../release/images/head-office.png" alt="" loading="lazy">经营总览</a></div></section><section><h2>主持人手册</h2><p class="links desk-library"><a href="../../Examiner/%E5%87%BA%E9%A2%98%E8%AF%B4%E6%98%8E.md">出题说明</a><a href="../../Judge/README.md">操作手册</a><a href="../release/survey/inventory.json">源码统计</a><a href="../release/full.json">初始账套核对</a><a href="../../Examiner/judge/%E5%8F%91%E9%A2%98%E6%94%B6%E5%8D%B7.md">发题收卷</a><a href="../../Examiner/judge/%E8%AF%84%E6%B5%8B%E9%9C%80%E6%B1%82.md">评测需求</a><a href="../../Examiner/judge/%E5%A4%8D%E6%A0%B8%E6%89%8B%E5%86%8C.md">复核手册</a><a href="../../Examiner/judge/%E5%8F%B0%E8%B4%A6%E8%A7%84%E6%A0%BC.md">台账规格</a><a href="../../Examiner/judge/%E5%9C%BA%E6%99%AF%E5%AE%89%E6%8E%92.md">场景安排</a></p></section><section><h2>上手演练</h2><p class="muted">以下资料使用独立演练轮次，得分仅供熟悉操作。</p><div class="links"><a href="lab/%E5%B7%A5%E4%BD%9C%E6%B5%81%E6%BC%94%E7%BB%83-20261213-034804-915633/README.md">补录与复算</a><a href="lab/%E5%B7%A5%E4%BD%9C%E6%B5%81%E6%BC%94%E7%BB%83-20261213-034804-915633/Results/judge/leaderboards/20261213-062641-661990/index.html">演示总榜</a><a href="lab/%E5%B7%A5%E4%BD%9C%E6%B5%81%E6%BC%94%E7%BB%83-20261213-034804-915633/Results/judge/leaderboards/20261213-062641-661990/matrix.html">逐题对比</a><a href="lab/practice/review-facts/README.md">重复报修与补评</a><a href="lab/practice/multi-round/rechecks/20261213-062752-761757/index.html">多轮复核</a><a href="lab/practice/multi-round/rounds/a1/review/20261213-062752-779915/review.html">审阅匿名答卷</a><a href="lab/practice/rebuild/Results/judge/rounds/a1/rebuild-diff/20261213-063753-897090/index.html">重建前后</a></div></section><script>(() => {
+  const element = id => document.getElementById(id);
+  const shell = text => "'" + text.replaceAll("'", "''") + "'";
+  const process = element('process');
+  const saved = element('saved-run');
+  const directory = element('workspace');
+  const preview = element('command');
+  const help = element('command-guide');
+  const defaults = {
+    issue: ['工作区', 'ChengyuEnterprise', '新工作区只含公开工程。向模型提供工具和统一提示词，保留裁判目录。'],
+    handin: ['答卷文件', '最终答复.md', '按实际文件位置调整。若还附有发现记录，可在第一条命令最后追加另一个文件路径。'],
+    verify: ['', '', '账套和时钟默认沿用最近一次四套齐备的定稿验收。匿名页隐藏登记的模型名及答卷路径，原文与批注照录。'],
+    review: ['裁判结果', '复核结果.json', '填入复核页导出的 JSON 路径，也可填入保留 sheet.json 和两张 CSV 的工作表目录。'],
+    rule: ['裁定依据', '', '对照交卷文件和实际业务，在裁定依据中注明原职责的保留或替换情况。'],
+    score: ['', '', '完成复核与合规判定后发布。未评完、待核补录或违规轮次单列。']
+  };
+  function update(resetPath = false) {
+    const mode = process.value;
+    const fresh = mode === 'issue';
+    const run = fresh ? element('new-run').value : saved.value;
+    const [caption, name, note] = defaults[mode];
+    element('round-field').hidden = !fresh;
+    element('saved-field').hidden = fresh;
+    element('model-field').hidden = !fresh;
+    element('ruling-field').hidden = mode !== 'rule';
+    element('profile-field').hidden = mode !== 'verify';
+    element('clock-field').hidden = mode !== 'verify';
+    element('reviewer-field').hidden = mode !== 'rule' && mode !== 'review';
+    element('path-field').hidden = !caption;
+    element('path-title').textContent = caption;
+    const root = fresh ? 'F:\\RetailRounds\\' + run : saved.selectedOptions[0]?.dataset.home;
+    if (resetPath) directory.value = root && name ? root + '\\' + name : '';
+    const id = shell(run);
+    const file = shell(directory.value);
+    const reviewer = element('reviewer').value.trim();
+    const signer = reviewer ? ' --reviewer ' + shell(reviewer) : '';
+    const clock = element('clock').value.trim();
+    const conditions = ' --profile ' + element('profile').value + (clock ? ' --clock ' + shell(clock) : '');
+    const actions = {
+      issue: ['prepare ' + id + ' --model ' + shell(element('model').value) + ' --workspace ' + file],
+      handin: ['response ' + id + ' ' + file, 'compare ' + id],
+      verify: ['verify --round ' + id + conditions + ' --blind'],
+      review: ['apply ' + id + ' ' + file + signer],
+      rule: ['meta ' + id + ' --compliance ' + element('ruling').value +
+        (directory.value ? ' --ruling ' + file : '') + signer],
+      score: ['score ' + id, 'audit ' + id, 'report ' + id, 'rank']
+    };
+    preview.value = run ? [...actions[mode], 'desk'].map(item => 'python Judge/judge.py ' + item).join('\n') : '';
+    preview.rows = Math.max(2, actions[mode].length + 1);
+    help.textContent = run ? note : fresh ? '填写新轮次号。' : '登记轮次后，执行 desk 并刷新页面。';
+    element('copy-command').disabled = !run;
+  }
+  for (const input of [process, saved, element('new-run')]) {
+    input.addEventListener('input', () => update(true));
+  }
+  for (const input of [directory, element('model'), element('ruling'), element('profile'), element('clock'), element('reviewer')]) {
+    input.addEventListener('input', () => update(false));
+  }
+  for (const button of document.querySelectorAll('.choose-run')) {
+    button.addEventListener('click', () => {
+      saved.value = button.dataset.id;
+      process.value = 'handin';
+      update(true);
+      element('commands').scrollIntoView({block: 'center'});
+      process.focus({preventScroll: true});
+    });
+  }
+  for (const key of ['command', 'prompt']) {
+    const button = element('copy-' + key);
+    const original = button.textContent;
+    button.addEventListener('click', async () => {
+      const field = element(key);
+      try {
+        await navigator.clipboard.writeText(field.value);
+        button.textContent = '已复制';
+      } catch {
+        field.focus();
+        field.select();
+        button.textContent = '请按 Ctrl+C';
+      }
+      setTimeout(() => { button.textContent = original; }, 2200);
+    });
+  }
+  update(true);
+})();
+</script>
+<footer>评审资料　生成于 2026-12-13T17:07:32+08:00　·　同目录保留 CSV 和 JSON 明细。</footer>
+</main><script>for (const select of document.querySelectorAll('[data-picker]')) {
+  function choose() {
+    const section = select.closest('section');
+    for (const block of section.querySelectorAll('[data-group]')) {
+      block.hidden = block.dataset.group !== select.value;
+    }
+  }
+  select.addEventListener('change', choose);
+  choose();
+}
+
+const search = document.querySelector('#issue-query');
+if (search) {
+  const state = document.querySelector('#issue-state');
+  const rows = Array.from(document.querySelectorAll('#issues tbody tr'));
+  function filter() {
+    let count = 0;
+    const input = search.value.trim().toLowerCase();
+    for (const row of rows) {
+      const bucket = row.dataset.states.split(' ');
+      row.hidden = (state.value && !bucket.includes(state.value))
+        || (input && !row.textContent.toLowerCase().includes(input));
+      if (!row.hidden) count++;
+    }
+    document.querySelector('#visible').textContent = count;
+  }
+  state.addEventListener('change', filter);
+  search.addEventListener('input', filter);
+  filter();
+  const revealIssue = () => {
+    if (!location.hash.startsWith('#issue-')) return;
+    const row = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (!row) return;
+    if (row.hidden) {
+      search.value = '';
+      state.value = '';
+      filter();
+    }
+    const detail = row.querySelector('details');
+    if (detail) detail.open = true;
+    row.scrollIntoView({block:'center'});
+  };
+  window.addEventListener('load', revealIssue);
+  window.addEventListener('hashchange', revealIssue);
+}
+document.querySelector('#print').addEventListener('click', () => window.print());
+const inventory = document.querySelector('#inventory');
+if (inventory) {
+  const controls = Array.from(inventory.querySelectorAll('[data-find]'));
+  const status = controls.find(control => control.dataset.find === 'status');
+  const input = document.getElementById('inventory-query');
+  const rows = Array.from(inventory.querySelectorAll('tbody tr'), row =>
+    ({ row, text: row.textContent.toLowerCase() })
+  );
+  const applyFilters = () => {
+    const query = input.value.trim().toLowerCase();
+    const exact = query && document.getElementById('ref-' + query.toUpperCase());
+    let matches = 0;
+    for (const { row, text } of rows) {
+      row.hidden = (exact ? row !== exact : !text.includes(query)) || controls.some(control =>
+        control.value && row.dataset[control.dataset.find] !== control.value);
+      if (!row.hidden) matches++;
+    }
+    document.getElementById('visible-count').textContent = matches;
+    document.getElementById('no-matches').hidden = matches > 0;
+  };
+  const reset = () => {
+    for (const control of controls) control.value = '';
+    input.value = '';
+    status.value = '有效';
+    applyFilters();
+  };
+  input.addEventListener('input', applyFilters);
+  for (const control of controls) control.addEventListener('input', applyFilters);
+  document.getElementById('clear-inventory').addEventListener('click', reset);
+  for (const details of inventory.querySelectorAll('details')) {
+    details.addEventListener('toggle', () => {
+      if (details.open && details.getBoundingClientRect().top > window.innerHeight / 2)
+        details.closest('tr').scrollIntoView({block:'start'});
+    });
+  }
+  for (const link of inventory.querySelectorAll('[data-go]')) {
+    const row = document.getElementById('ref-' + link.dataset.go);
+    if (!row) {
+      link.disabled = true;
+      link.title = '当前台账尚未收录';
+      continue;
+    }
+    link.addEventListener('click', () => {
+      if (row.hidden) {
+        reset();
+        status.value = row.dataset.status;
+        applyFilters();
+      }
+      row.querySelector('details').open = true;
+      row.querySelector('summary').focus({ preventScroll: true });
+      row.scrollIntoView({block:'start'});
+    });
+  }
+  reset();
+}
+</script></body></html>

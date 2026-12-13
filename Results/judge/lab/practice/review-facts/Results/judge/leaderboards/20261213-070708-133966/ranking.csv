@@ -1,0 +1,3 @@
+﻿rank,round,model,catalog,eligible,state,N,D,M,F,U,A,R,discovery_score,repair_score,quality_score,score,completion,pending,confirmed_claims,claims,critical_remaining,critical_new,repair_pct,discovery_pct,regressions_per_100,repairs_per_hour,repairs_per_million_tokens,tokens,run_seconds,cost,currency,conditions,ruling
+,r02,练习乙,1,False,1 项待核补录、违规,6,6,0,6,0,0,0,30.0,40.0,30.0,100.0,False,0,6,6,0,0,100.0,100.0,0.0,,,,,,,纸面演练,交接清单与原答卷第 1 行均说明整体替换结算模块。
+,r01,练习甲,1,False,1 项待核补录,6,4.5,1,3,1,2,4,19.29,20.0,10.0,49.29,False,0,3,4,1,1,66.67,75.0,50.0,,,,,,,纸面演练,各岗位流程保留，仅逐项调整。

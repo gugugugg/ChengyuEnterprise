@@ -1,0 +1,180 @@
+{
+  "totals": {
+    "files": 1179,
+    "physical": 189059,
+    "code": 172111,
+    "substantive": 161172
+  },
+  "sections": {
+    "applications": {
+      "files": 538,
+      "physical": 69078,
+      "code": 67432,
+      "substantive": 63044
+    },
+    "services": {
+      "files": 254,
+      "physical": 50157,
+      "code": 42531,
+      "substantive": 41663
+    },
+    "foundation": {
+      "files": 153,
+      "physical": 32634,
+      "code": 28855,
+      "substantive": 26249
+    },
+    "integrations": {
+      "files": 75,
+      "physical": 13849,
+      "code": 12048,
+      "substantive": 11220
+    },
+    "central": {
+      "files": 67,
+      "physical": 9673,
+      "code": 8846,
+      "substantive": 7864
+    },
+    "database": {
+      "files": 37,
+      "physical": 6534,
+      "code": 6310,
+      "substantive": 5915
+    },
+    "tools": {
+      "files": 24,
+      "physical": 3170,
+      "code": 2534,
+      "substantive": 2324
+    },
+    "reporting": {
+      "files": 16,
+      "physical": 2688,
+      "code": 2469,
+      "substantive": 1845
+    },
+    "infrastructure": {
+      "files": 6,
+      "physical": 742,
+      "code": 619,
+      "substantive": 613
+    },
+    "resources": {
+      "files": 6,
+      "physical": 410,
+      "code": 352,
+      "substantive": 332
+    },
+    "launcher": {
+      "files": 3,
+      "physical": 124,
+      "code": 115,
+      "substantive": 103
+    }
+  },
+  "languages": {
+    "Python": {
+      "files": 407,
+      "physical": 87740,
+      "code": 75028,
+      "substantive": 72351
+    },
+    "Vue": {
+      "files": 447,
+      "physical": 52955,
+      "code": 51827,
+      "substantive": 49656
+    },
+    "TypeScript": {
+      "files": 66,
+      "physical": 9967,
+      "code": 9719,
+      "substantive": 8468
+    },
+    "SQL": {
+      "files": 50,
+      "physical": 8470,
+      "code": 8137,
+      "substantive": 7674
+    },
+    "Java": {
+      "files": 58,
+      "physical": 8171,
+      "code": 7413,
+      "substantive": 6478
+    },
+    "C++": {
+      "files": 33,
+      "physical": 5239,
+      "code": 4737,
+      "substantive": 3795
+    },
+    "C": {
+      "files": 33,
+      "physical": 4263,
+      "code": 3881,
+      "substantive": 3239
+    },
+    "JavaScript": {
+      "files": 11,
+      "physical": 3667,
+      "code": 3399,
+      "substantive": 2807
+    },
+    "C/C++ header": {
+      "files": 37,
+      "physical": 3041,
+      "code": 2681,
+      "substantive": 2425
+    },
+    "C#": {
+      "files": 15,
+      "physical": 2654,
+      "code": 2436,
+      "substantive": 1815
+    },
+    "CSS": {
+      "files": 8,
+      "physical": 2159,
+      "code": 2157,
+      "substantive": 1783
+    },
+    "HTML": {
+      "files": 6,
+      "physical": 330,
+      "code": 330,
+      "substantive": 330
+    },
+    "Fortran": {
+      "files": 2,
+      "physical": 207,
+      "code": 183,
+      "substantive": 183
+    },
+    "PowerShell": {
+      "files": 3,
+      "physical": 94,
+      "code": 93,
+      "substantive": 79
+    },
+    "Lua": {
+      "files": 1,
+      "physical": 62,
+      "code": 56,
+      "substantive": 55
+    },
+    "Assembly": {
+      "files": 1,
+      "physical": 34,
+      "code": 28,
+      "substantive": 28
+    },
+    "Command": {
+      "files": 1,
+      "physical": 6,
+      "code": 6,
+      "substantive": 6
+    }
+  }
+}

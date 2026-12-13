@@ -1,0 +1,3 @@
+﻿round,id,edition,发现分,最终状态,声称修复,报告位置,验收依据,备注,说明,模块,严重度,根因,位置,场景,正确行为,原有行为,关联问题,同处问题,作者证据,回放提示,上次裁定
+round-check,CORE-002,1,,,,20261213-044952-566867/01-本轮答复.md#L2,,,按售价排序时店价只影响显示,商品中心,P3,取页前按集团原价排序，取页后才载入店价,services/retail/catalog.py::search,将鲜奶改价为16元后按售价从低到高显示全部在售商品。,true,false,,,Examiner/core/g01_counter.py,仍有偏差 1,
+round-check,CORE-005,1,,,,,,,连续排期的调价差额没有承接前一档价格,价格计算,P3,用录入日而非生效日前的现价填写原价,services/retail/catalog.py::adjust_price,连续预排1月5日18元和1月8日19.20元，两次调价差分别核算。,1800,1650,,,Examiner/core/g01_counter.py,仍有偏差 1,

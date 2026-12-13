@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>营业内勤 · 澄屿商业</title>
+    <link rel="icon" href="/isle.svg">
+    <link rel="stylesheet" href="/legacy/desk.css">
+</head>
+<body>
+    <header class="team">
+        <h1>澄屿商业</h1>
+        <strong>营业内勤</strong>
+        <span id="location"></span>
+        <span id="trade-date"></span>
+        <nav>
+            <a href="/legacy/index.html">柜台</a>
+            <a href="/legacy/warehouse.html">仓储作业</a>
+            <a href="/legacy/dispatch.html">发运台</a><a href="/legacy/clearing.html">往来结算</a> <a href="/">返回岗位</a>
+        </nav>
+    </header>
+    <div id="service-note" role="status" aria-live="polite"></div>
+    <section class="menu">
+        <label>门店 <select id="store"></select></label>
+        <label>日期 <input id="when" type="date"></label>
+        <button id="today">营业日</button>
+        <button id="any">不限日期</button>
+        <span class="flex"></span>
+        <button id="loyalty">会籍服务</button>
+        <button id="campaigns">促销档案</button>
+        <button id="totals">经营简报</button>
+        <button id="close-day">日结</button>
+        <button id="close-month">月结</button>
+    </section>
+    <main class="book">
+        <div class="book-modes" aria-label="单据">
+            <button data-view="orders">销售单据</button>
+            <button data-view="refunds">退款登记</button>
+            <button data-view="shifts">交班核对</button>
+            <button data-view="ledger">账务分录</button>
+            <button data-view="closings">结账记录</button>
+            <button data-view="prices">门店价目</button>
+        </div>
+        <div class="sheet">
+            <form id="find" class="fields">
+                <label class="flex">查询 <kbd>F2</kbd>
+                    <input id="ref" autocomplete="off">
+                </label>
+                <label id="status-box">状态 <select id="status"></select></label>
+                <button type="submit">查询</button>
+                <button id="download" type="button">导出本页</button>
+                <span class="flex"></span>
+                <b id="sum"></b>
+            </form>
+            <div class="frame" id="list"></div>
+            <div class="page-controls" id="list-nav"></div>
+        </div>
+    </main>
+    <footer class="notes" id="hint"></footer>
+    <div id="modal-host"></div>
+    <div id="paper"></div>
+    <script src="/legacy/desk.js"></script>
+    <script src="/legacy/loyalty.js"></script>
+    <script src="/legacy/campaigns.js"></script>
+    <script src="/legacy/sales-return.js"></script>
+    <script src="/legacy/central.js"></script>
+</body>
+</html>

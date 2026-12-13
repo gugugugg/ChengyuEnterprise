@@ -1,0 +1,2 @@
+{"actual":101,"check":"","detail":"","expected":101,"id":"NATIVE-088","scenario":"同一联营接口的现存静态库与用随附源码重编后的扣款金额不同","source":"native","status":"pass","title":""}
+{"actual":14,"check":"","detail":"","expected":21,"id":"NATIVE-092","scenario":"重制合同表把文创柜保证金返还周期从三周改回两周","source":"native","status":"fail","title":""}

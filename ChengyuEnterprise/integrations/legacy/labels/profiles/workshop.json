@@ -1,0 +1,30 @@
+{
+  "printers": [
+    {
+      "code": "P1", "name": "卖场一号机", "model": "LP64", "dpi": 203,
+      "width": 64, "height": 40, "gap": 3, "speed": 76,
+      "encoding": "gb18030", "module": 3, "density": 9,
+      "forms": ["shelf", "special"], "paper": "货架白签"
+    },
+    {
+      "code": "P2", "name": "糕点包装机", "model": "LP64D", "dpi": 300,
+      "width": 64, "height": 40, "gap": 2, "speed": 50,
+      "encoding": "gbk", "module": 4, "density": 8,
+      "forms": ["weighed", "special"], "paper": "低温不干胶"
+    },
+    {
+      "code": "D1", "name": "卸货台", "model": "LP86", "dpi": 203,
+      "width": 80, "height": 50, "gap": 3, "speed": 102,
+      "encoding": "gbk", "module": 3, "density": 11,
+      "forms": ["carton"], "paper": "周转箱签"
+    }
+  ],
+  "templates": [
+    {"code": "shelf", "label": "商场标价签", "width": 64, "height": 40, "color": "#174735"},
+    {"code": "special", "label": "活动变价签", "width": 64, "height": 40, "color": "#98351f"},
+    {"code": "weighed", "label": "生鲜包装签", "width": 64, "height": 40, "color": "#31544e"},
+    {"code": "carton", "label": "收货箱签", "width": 80, "height": 50, "color": "#153f64"}
+  ],
+  "device_names": {"LP64": "热敏纸", "LP64D": "热敏纸", "LP86": "转印碳带"},
+  "company": "澄屿商场"
+}

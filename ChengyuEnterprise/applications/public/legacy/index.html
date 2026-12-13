@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>门店销售 · 澄屿商业</title>
+    <link rel="icon" href="/isle.svg">
+    <link rel="stylesheet" href="/legacy/desk.css">
+</head>
+<body>
+    <header class="team">
+        <h1>澄屿商业</h1>
+        <strong>门店销售</strong>
+        <span id="location"></span>
+        <span id="trade-date"></span>
+        <nav><a href="/legacy/warehouse.html">仓储作业</a>　<a href="/legacy/central.html">营业内勤</a>　<a href="/">返回岗位</a></nav>
+    </header>
+    <div id="service-note" role="status" aria-live="polite"></div>
+    <section class="menu">
+        <button id="begin">开班</button>
+        <button id="end">交班</button>
+        <button id="shifts">交班记录</button>
+        <span class="rule"></span>
+        <button id="suspend">挂单 <kbd>F3</kbd></button>
+        <button id="resume">取单 <kbd>F4</kbd></button>
+        <button id="clear">撤单</button>
+        <span class="rule"></span>
+        <button id="member">会员 <kbd>F7</kbd></button>
+        <button id="benefit">券与积分</button>
+        <button id="tools">设备</button>
+        <button id="sync">同步</button>
+        <span class="flex"></span>
+        <label>门店 <select id="store"></select></label>
+        <span id="operator-state"></span>
+    </section>
+    <main class="till">
+        <section class="merchandise">
+            <form id="find" class="fields">
+                <label class="flex">商品检索 <kbd>F2</kbd>
+                    <input id="query" autocomplete="off" autofocus placeholder="条码、商品编号或品名">
+                </label>
+                <label>柜组 <select id="department"></select></label>
+                <button type="submit" class="positive">检索</button>
+            </form>
+            <div id="shelf" class="frame"></div>
+            <div id="shelf-nav" class="page-controls"></div>
+        </section>
+        <section class="checkout">
+            <div class="counter">
+                <span>本次应收</span>
+                <strong id="amount">0.00</strong>
+            </div>
+            <div id="identity" class="identity"></div>
+            <div id="ribbon" class="frame"></div>
+            <div class="money">
+                <span>件数合计</span><b id="units">0</b>
+                <span>原价小计</span><b id="subtotal">0.00</b>
+                <span>优惠合计</span><b id="discount">0.00</b>
+            </div>
+            <div class="toolbar">
+                <button id="last">上一张小票</button>
+                <button id="charge" class="positive flex">收款 <kbd>F8</kbd></button>
+            </div>
+        </section>
+    </main>
+    <footer class="notes">
+        商品双击入单　点选单价旁的数量可改数或撤行　<kbd>Esc</kbd> 关闭对话框
+    </footer>
+    <div id="modal-host"></div>
+    <div id="paper"></div>
+    <script src="/legacy/desk.js"></script>
+    <script src="/legacy/station-tools.js"></script>
+    <script src="/legacy/loyalty.js"></script>
+    <script src="/legacy/cashier.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "zones": [
+    {"code": "C8", "minutes": 480},
+    {"code": "J9", "minutes": 540},
+    {"code": "E1", "minutes": -240, "changes": [{"at": "2026-11-01T06:00:00Z", "minutes": -300}]}
+  ],
+  "stores": [
+    {"store": "CN01", "zone": "C8", "currency": "CNY", "cutover": "03:30"},
+    {"store": "JP01", "zone": "J9", "currency": "JPY", "cutover": "04:00"},
+    {"store": "US01", "zone": "E1", "currency": "USD", "cutover": "01:00"}
+  ],
+  "center": "CN01", "first": "2026-11-01", "days": 2
+}

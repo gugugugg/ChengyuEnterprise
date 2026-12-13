@@ -1,0 +1,45 @@
+{
+  "at": "2026-12-14",
+  "warehouse": "WH01",
+  "budget": {
+    "limit": 100000,
+    "department": {"早餐": 90000, "日化": 10000},
+    "supplier": {"星坪食品": 80000}
+  },
+  "requirements": [
+    {
+      "sku": "P000018",
+      "priority": 2,
+      "family": "早餐",
+      "history": [9000,8000,7000,9000,8000,8000,7000,8000,9000,8000,7000,8000,9000,7000],
+      "stock": {
+        "lead_days": 2, "review_days": 5, "on_hand": 8000,
+        "pack_size": 12000, "method": "weekday"
+      },
+      "terms": {"delivery_day": "2026-12-16"},
+      "quotes": [
+        {
+          "supplier": "星坪食品", "pack_cost": 4590, "pack_milli": 12000,
+          "journey_days": 2, "terms_days": 30, "tax_bp": 900,
+          "breaks": [{"at_packs": 4, "pack_cost": 4308}]
+        },
+        {
+          "supplier": "澜河供销", "pack_cost": 4480, "pack_milli": 12000,
+          "journey_days": 1, "terms_days": 15, "tax_bp": 900
+        }
+      ]
+    },
+    {
+      "sku": "P000011",
+      "family": "日化",
+      "history": [5000, 4000, 9000, 6000, 6000],
+      "stock": {"lead_days": 1, "review_days": 4, "on_hand": 10000, "pack_size": 10000},
+      "quotes": [
+        {
+          "supplier": "花间日化", "pack_cost": 3680, "pack_milli": 10000,
+          "dispatch_days": 1, "journey_days": 1, "terms_days": 15
+        }
+      ]
+    }
+  ]
+}

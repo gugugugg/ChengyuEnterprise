@@ -1,0 +1,27 @@
+{
+  "created": "2026-12-13T07:07:27+08:00",
+  "catalog": 2,
+  "keys": [
+    "SUP-001"
+  ],
+  "blind": true,
+  "saved": true,
+  "rounds": {
+    "r01": {
+      "sheet": "rounds/r01/review/20261213-070727-963029/review.html",
+      "active": 1,
+      "executions": [],
+      "reference": [],
+      "submission": []
+    },
+    "r02": {
+      "sheet": "rounds/r02/review/20261213-070727-973580/review.html",
+      "active": 1,
+      "executions": [],
+      "reference": [],
+      "submission": []
+    }
+  },
+  "reference_executions": [],
+  "observations": 0
+}

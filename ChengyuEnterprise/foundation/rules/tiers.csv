@@ -1,0 +1,6 @@
+rank,code,discount,earning_bp,welcome_points,valid_months,carry_cap
+0,guest,0.00,0,0,0,0
+1,blue,0.00,10000,100,12,2000
+2,silver,2.00,12000,200,12,5000
+3,gold,5.00,15000,500,24,10000
+4,platinum,8.00,20000,1000,36,20000

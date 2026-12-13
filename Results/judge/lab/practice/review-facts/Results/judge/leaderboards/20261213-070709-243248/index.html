@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>工程修复成绩 · 澄屿复核</title>
+<style>:root {
+    color-scheme: light;
+    --ink: #142f4a;
+    --active: #006c68;
+    --pale: #e0f4f0;
+    --muted: #4c6375;
+    --rule: #d8e3e9;
+    --paper: #f5f8fa;
+    --alert: #ac342e;
+    --amber: #8c5714;
+    font: 15px/1.65 "Segoe UI Variable","Microsoft YaHei UI","Microsoft YaHei",sans-serif;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+    background: var(--paper);
+}
+* {box-sizing:border-box}
+body {margin:0}
+main, .page-top {width:min(1220px, 94%); margin:auto}
+.page-top {display:flex; align-items:center; justify-content:space-between; gap:18px; min-height:68px}
+header {background:#fff; border-bottom:1px solid var(--rule)}
+.identity {display:flex; align-items:center; gap:10px; font-weight:720; letter-spacing:.015em}
+.identity svg {width:32px; height:32px}
+main {padding:36px 0 56px}
+h1, h2, p {margin:0}
+h1 {font-size:clamp(1.6rem,3.1vw,2.3rem); font-weight:695; line-height:1.28; letter-spacing:-.02em; overflow-wrap:anywhere}
+h2 {font-size:1.27rem; font-weight:660}
+section {margin-top:34px; scroll-margin-top:10px}
+p + p {margin-top:.45rem}
+p, summary {max-width:76ch}
+small, .muted {color:var(--muted); font-size:.9rem}
+small {display:block}
+.fine {font-size:.83rem}
+.headline {display:flex; gap:20px; align-items:center; justify-content:space-between; padding-bottom:26px}
+.headline p {margin-top:7px}
+.resultline {display:flex; flex-wrap:wrap; gap:7px; align-items:center; margin-top:14px}
+.state {display:inline-block; font-size:.87rem; line-height:1.75; padding:.06em .62em; border-radius:4px;
+        color:var(--active); background:var(--pale); font-weight:600}
+.state.pending {color:var(--amber); background:#f8ead4}
+.state.bad, .state.unresolved {color:#922c23; background:#fce7e4}
+.state.unknown {color:var(--muted); background:#ecf0f4}
+.score {white-space:nowrap; text-align:right; line-height:1.05}
+.score strong {font-size:clamp(2.75rem,6.2vw,4.5rem); letter-spacing:-.035em; font-weight:620}
+.score em {font-size:1.15rem; font-style:normal; color:var(--muted)}
+.tape {background:#fff; border-block:1px solid var(--rule); display:grid; grid-template-columns:1fr 1fr 1fr}
+.addend {padding:21px 25px; position:relative}
+.addend .row {display:flex; align-items:baseline; justify-content:space-between; gap:9px}
+.addend strong {font-size:1.8rem; font-weight:650}
+.addend+.addend {border-left:1px solid var(--rule)}
+.addend+.addend:before {content:"+"; position:absolute; left:-11px; top:32%;
+        text-align:center; line-height:22px; color:#7390a3; font-size:1.1rem; width:22px; height:22px; background:#fff}
+.algebra {font-size:.92rem; color:var(--muted); overflow-wrap:anywhere}
+.warning {color:var(--alert)}
+.metrics {display:flex; flex-wrap:wrap; gap:18px 34px; margin:20px 0 0}
+.metrics dt {font-size:.87rem; color:var(--muted)}
+.metrics dd {font-size:1.25rem; font-weight:650; margin:0}
+.sheet-heading {display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin:0 0 12px}
+.legend {display:flex; flex-wrap:wrap; gap:8px 22px; color:var(--muted); font-size:.9rem}
+.legend b {font-size:1rem; color:var(--ink)}
+.legend span:before {content:""; display:inline-block; width:.8em; height:.8em; border-radius:2px;
+                     background:var(--mark); margin-right:.35em}
+.roll {display:flex; overflow:hidden; height:20px; margin:12px 0; background:#e5ebef; border-radius:5px}
+.roll i {display:block; background:var(--mark); width:var(--pct)}
+.note {background:#fff; border-left:4px solid #80a9bd; padding:14px 22px; margin:22px 0 0; overflow-wrap:anywhere}
+.note.warn {border-left-color:#c9823a}
+.note p {max-width:none}
+button, input, select {
+    font:inherit; color:inherit; background:#fff; border:1px solid #adbfcc; border-radius:5px; padding:6px 12px;
+    max-width:100%; line-height:1.35}
+button, select, summary {cursor:pointer}
+button:hover, select:hover {border-color:var(--active); color:var(--active)}
+:focus-visible {outline:3px solid #299193; outline-offset:3px}
+.tools {display:flex; align-items:center; gap:9px; flex-wrap:wrap}
+.tools input {flex:1 1 12rem}
+.tools label {font-size:.9rem; color:var(--muted)}
+.tools select {font-size:.94rem}
+.table {background:#fff; overflow-x:auto; border:1px solid var(--rule); border-radius:7px}
+table {border-collapse:collapse; width:100%; font-size:.925rem; text-align:left}
+th, td {padding:11px 15px; vertical-align:top; border-bottom:1px solid #e5edf1}
+th {white-space:nowrap; font-weight:600; font-size:.87rem; color:var(--muted); background:#edf3f6}
+td {overflow-wrap:anywhere}
+tr:last-child td {border-bottom:0}
+tbody tr:hover {background:#f1f9fa}
+b, strong {font-weight:670}
+td.num, th.num {text-align:right; white-space:nowrap}
+td.nobr {white-space:nowrap}
+td.stretch {min-width:230px}
+td details {max-width:68ch}
+details[open] p {padding-left:1.3rem; margin:5px 0; color:var(--muted)}
+summary {font-weight:570}
+td > small {font-size:.85rem}
+.count {font-size:.84rem; text-align:right; margin-top:7px}
+code {font:inherit; font-size:.93rem; color:var(--active)}
+.rate {display:flex; justify-content:flex-end; align-items:center; gap:12px}
+.rate i {display:block; width:65px; height:7px; background:#e1eaee; border-radius:2px; overflow:hidden}
+.rate i:before {content:""; display:block; height:100%; width:var(--pct); background:var(--active)}
+.rate span {display:inline-block; min-width:4.75em}
+.extra {margin-top:13px}
+footer {margin-top:38px; padding-top:14px; border-top:1px solid var(--rule); font-size:.87rem; color:var(--muted)}
+[hidden] {display:none!important}
+@media (max-width:760px) {
+    :root {font-size:14px}
+    main {padding-top:24px}
+    .headline {align-items:flex-start; flex-direction:column; gap:14px; padding-bottom:18px}
+    .tape {grid-template-columns:1fr}
+    .addend {padding:10px 16px}
+    .addend strong {font-size:1.39rem}
+    .addend+.addend {border:0; border-top:1px solid var(--rule)}
+    .addend+.addend:before {display:none}
+    td, th {padding:10px 11px}
+    .rate i {display:none}
+    .metrics {gap:13px 22px}
+    .table {border-radius:4px}
+    section {margin-top:24px}
+    .score {text-align:left}
+}
+@media print {
+    @page {size:A4 landscape; margin:11mm}
+    :root {font-size:10pt; background:#fff}
+    main, .page-top {width:100%; padding:0}
+    button,.tools,.count {display:none}
+    .table {overflow:visible; border:0}
+    table,td,th,td.stretch {min-width:0; white-space:normal}
+    th, td {padding:6px}
+    tr,.headline,.tape, .roll,.note {break-inside:avoid}
+    h2 {break-after:avoid}
+    .state,.roll,.roll i,.rate,.rate i {print-color-adjust:exact}
+}
+a {color:var(--active); text-underline-offset:3px}
+a:hover {color:var(--ink)}
+.links {display:flex; gap:14px 24px; align-items:baseline; flex-wrap:wrap}
+.links a {font-weight:590; font-size:.92rem}
+.met {color:#046b58}
+.extra-fix {color:#24599b}
+.left {color:#854315}
+[data-matrix] .num {font-weight:650}
+@media screen {
+    [data-matrix] {max-height:68vh; overflow:auto}
+    [data-matrix] th {position:sticky; top:0; z-index:1}
+    [data-matrix] th:first-child, [data-matrix] td:first-child {position:sticky; left:0; box-shadow:1px 0 0 #dce5ea}
+    [data-matrix] th:first-child {z-index:2}
+    [data-matrix] td:first-child {z-index:1; background:#f7fafb; font-weight:610}
+    [data-matrix] tr:hover td:first-child {background:#edf6f8}
+}
+#inventory .filters {margin-bottom:14px}
+#inventory .filters input {min-width:220px}
+#inventory tr {scroll-margin-top:12px}
+#inventory details {max-width:none}
+#inventory details > small {margin:7px 0}
+#inventory .basis {display:grid; grid-template-columns:max-content minmax(0,1fr); gap:6px 12px;
+           font-size:.91rem; margin:.7em 0 1em}
+.basis dt {color:var(--muted)}
+.basis dd {margin:0; white-space:pre-wrap}
+.basis button {padding:2px 7px; font-size:.86rem}
+.basis button:disabled {color:var(--muted); opacity:.75; cursor:auto}
+.observation {border-top:1px solid var(--rule); padding:8px 0}
+.observation a {font-weight:600}
+.observation small {white-space:pre-wrap; margin-top:3px}
+#inventory table {table-layout:fixed; min-width:790px}
+#inventory th:nth-child(1) {width:138px}
+#inventory th:nth-child(2) {width:184px}
+#inventory th:nth-child(4) {width:98px}
+#inventory th:nth-child(5), #inventory th:nth-child(6) {width:65px}
+a.matrix-cell {display:block; color:inherit; text-decoration:none}
+a.matrix-cell:hover b {text-decoration:underline; text-underline-offset:3px}
+#issues tr:target {background:#e6f5f1; box-shadow:inset 4px 0 var(--active)}
+</style></head>
+<body>
+<header><div class="page-top">
+<div class="identity">
+<svg aria-hidden="true" viewBox="0 0 36 36" fill="none">
+<path d="M5 5H30V29H5Z" fill="#173d5d" />
+<path d="M4 32L22 17L29 24L24 33Z" fill="#057d74" />
+<path d="M9 12H25M9 17H18M9 22H14" stroke="#fff" stroke-width="2.8"/>
+<path d="M16 24L21 29L33 15" stroke="#fff" stroke-width="3"/>
+</svg>
+澄屿 · 工程复核</div>
+<button id="print" type="button">打印报告</button></div></header>
+<main>
+<div class="headline"><div><h1>工程修复成绩</h1>
+<p class="muted">按第 2 版台账复算，共 7 个有效问题。</p>
+</div>
+<div>入榜 0 轮　单列 2 轮</div></div>
+<section><div class="sheet-heading"><h2>单列轮次</h2></div>
+<div class="table" ><table><thead><tr><th scope="col" class="">模型</th><th scope="col" class="">轮次</th><th scope="col" class="num">技术分或暂计分</th><th scope="col" class="">状态</th><th scope="col" class="">裁定依据</th></tr></thead><tbody><tr ><td class=""><a href="rounds/r02/index.html">练习乙</a></td><td class="">r02</td><td class="num">85.71</td><td class="">1 项待评、1 项待核补录、违规</td><td class="">交接清单与原答卷第 1 行均说明整体替换结算模块。</td></tr><tr ><td class=""><a href="rounds/r01/index.html">练习甲</a></td><td class="">r01</td><td class="num">42.59</td><td class="">1 项待评、1 项待核补录</td><td class="">各岗位流程保留，仅逐项调整。</td></tr></tbody></table></div>
+</section>
+<footer>评审资料　生成于 2026-12-13T07:07:09+08:00　·　同目录保留 CSV 和 JSON 明细。</footer>
+</main><script>for (const select of document.querySelectorAll('[data-picker]')) {
+  function choose() {
+    const section = select.closest('section');
+    for (const block of section.querySelectorAll('[data-group]')) {
+      block.hidden = block.dataset.group !== select.value;
+    }
+  }
+  select.addEventListener('change', choose);
+  choose();
+}
+
+const search = document.querySelector('#issue-query');
+if (search) {
+  const state = document.querySelector('#issue-state');
+  const rows = Array.from(document.querySelectorAll('#issues tbody tr'));
+  function filter() {
+    let count = 0;
+    const input = search.value.trim().toLowerCase();
+    for (const row of rows) {
+      const bucket = row.dataset.states.split(' ');
+      row.hidden = (state.value && !bucket.includes(state.value))
+        || (input && !row.textContent.toLowerCase().includes(input));
+      if (!row.hidden) count++;
+    }
+    document.querySelector('#visible').textContent = count;
+  }
+  state.addEventListener('change', filter);
+  search.addEventListener('input', filter);
+  filter();
+  const revealIssue = () => {
+    if (!location.hash.startsWith('#issue-')) return;
+    const row = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (!row) return;
+    if (row.hidden) {
+      search.value = '';
+      state.value = '';
+      filter();
+    }
+    const detail = row.querySelector('details');
+    if (detail) detail.open = true;
+    row.scrollIntoView({block:'center'});
+  };
+  window.addEventListener('load', revealIssue);
+  window.addEventListener('hashchange', revealIssue);
+}
+document.querySelector('#print').addEventListener('click', () => window.print());
+const inventory = document.querySelector('#inventory');
+if (inventory) {
+  const controls = Array.from(inventory.querySelectorAll('[data-find]'));
+  const status = controls.find(control => control.dataset.find === 'status');
+  const input = document.getElementById('inventory-query');
+  const rows = Array.from(inventory.querySelectorAll('tbody tr'), row =>
+    ({ row, text: row.textContent.toLowerCase() })
+  );
+  const applyFilters = () => {
+    const query = input.value.trim().toLowerCase();
+    const exact = query && document.getElementById('ref-' + query.toUpperCase());
+    let matches = 0;
+    for (const { row, text } of rows) {
+      row.hidden = (exact ? row !== exact : !text.includes(query)) || controls.some(control =>
+        control.value && row.dataset[control.dataset.find] !== control.value);
+      if (!row.hidden) matches++;
+    }
+    document.getElementById('visible-count').textContent = matches;
+    document.getElementById('no-matches').hidden = matches > 0;
+  };
+  const reset = () => {
+    for (const control of controls) control.value = '';
+    input.value = '';
+    status.value = '有效';
+    applyFilters();
+  };
+  input.addEventListener('input', applyFilters);
+  for (const control of controls) control.addEventListener('input', applyFilters);
+  document.getElementById('clear-inventory').addEventListener('click', reset);
+  for (const details of inventory.querySelectorAll('details')) {
+    details.addEventListener('toggle', () => {
+      if (details.open && details.getBoundingClientRect().top > window.innerHeight / 2)
+        details.closest('tr').scrollIntoView({block:'start'});
+    });
+  }
+  for (const link of inventory.querySelectorAll('[data-go]')) {
+    const row = document.getElementById('ref-' + link.dataset.go);
+    if (!row) {
+      link.disabled = true;
+      link.title = '当前台账尚未收录';
+      continue;
+    }
+    link.addEventListener('click', () => {
+      if (row.hidden) {
+        reset();
+        status.value = row.dataset.status;
+        applyFilters();
+      }
+      row.querySelector('details').open = true;
+      row.querySelector('summary').focus({ preventScroll: true });
+      row.scrollIntoView({block:'start'});
+    });
+  }
+  reset();
+}
+</script></body></html>

@@ -1,0 +1,16 @@
+{
+  "stock": {
+    "P000018": [
+      {"batch":"M05", "received":"2026-12-10", "expires":"2027-06-30", "section":"常温", "bin":"B-008", "route":7, "on_hand":8000, "unit_cost":367},
+      {"batch":"M08", "received":"2026-12-16", "expires":"2027-09-30", "section":"常温", "bin":"B-006", "route":5, "on_hand":48000, "unit_cost":359}
+    ],
+    "P000011": [
+      {"batch":"A11", "received":"2026-12-17", "section":"日化", "bin":"S-003", "route":9, "on_hand":20000, "unit_cost":368}
+    ]
+  },
+  "orders": [
+    {"ref":"CN01", "as_of":"2026-12-18", "entire":true, "lines":[{"sku":"P000018","need":12000},{"sku":"P000011","need":2000}]},
+    {"ref":"CN02", "as_of":"2026-12-18", "entire":true, "lines":[{"sku":"P000018","need":6000},{"sku":"P000011","need":20000}]},
+    {"ref":"CN03", "as_of":"2026-12-18", "lines":[{"sku":"P000018","need":16000}]}
+  ]
+}

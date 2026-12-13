@@ -1,0 +1,32 @@
+import os
+os.environ.setdefault('WORKSTATION','http://127.0.0.1:17615')
+from journey import *
+with visit('/#/pos/shift') as p:
+    d=dlg(p).last
+    if not body(p,'shift'):
+        control(p,'开始营业').click()
+        control(d,'200').click()
+        control(d,'确认开班').click()
+    control(p,'备用金存取').click()
+    d.locator("input[type=number]").fill("20")
+    d.get_by_placeholder("选择或输入").fill("补充零钱")
+    control(d,"确认存入").click()
+    control(p,'办理交班').click()
+    control(d,"按面额清点").click()
+    field(d,"100.00面额数量").fill("3")
+    control(d,"取消").click()
+    active=body(p,'shift')
+    post(p,'shift/close',dict(actual_cash=active["expected_cash"]))
+    new=post(p,'shift/open',dict(operator="唐果",opening=10000))
+    p.reload()
+    text(p,"唐果").first.wait_for()
+    control(p,'办理交班').click()
+    control(d,"按面额清点").click()
+    print(new['id'],field(d,"100.00面额数量").input_value(),d.inner_text())
+    shot(p,"shift-till")
+    control(d,"清空面额").click()
+    field(d,"100.00面额数量").fill("1")
+    control(d,"确认交班").click()
+    text(d,"收银班报").wait_for()
+    control(d,"分时营业").click()
+    print(d.inner_text())

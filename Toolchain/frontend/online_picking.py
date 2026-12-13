@@ -1,0 +1,31 @@
+import os
+os.environ.setdefault('WORKSTATION','http://127.0.0.1:17615')
+from journey import *
+
+with visit('/#/warehouse/waves') as p:
+ d=dlg(p).last
+ row(p,'WVCN0126121200001').click()
+ control(d,'下发波次').click()
+ control(d,'下发波次').click()
+ control(d,'分派').click()
+ control(d,'分派任务').click()
+ control(d,'实拣').click()
+ field(d,'条码复核').fill('6938000000017')
+ control(d,'确认拣货').click()
+ control(d,'完成本区').click()
+ control(d,'前往分货台').click()
+ control(d,'按温区分货').click()
+ control(d,'称重封签').click()
+ print(d.inner_text()[:230])
+ field(d,'实称毛重（克）').fill('1305')
+ control(d,'确认封签').click()
+ control(d,'箱内明细').wait_for()
+ control(d,'复核交接').click()
+ control(d,'出库交接').wait_for()
+ shot(p,'wave-check')
+ control(d,'出库交接').click()
+ control(d,'确认移交').click()
+ control(d,'完成结批').click()
+ control(d,'确认结批').click()
+ text(d,'已结批').wait_for()
+ print(d.inner_text()[:240])

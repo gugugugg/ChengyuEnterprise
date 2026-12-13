@@ -1,0 +1,22 @@
+{
+  "dataset": "round-check",
+  "catalog": 2,
+  "active": 7,
+  "observations": 6,
+  "by_status": {
+    "有偏差": 6,
+    "未覆盖": 1
+  },
+  "by_author": {
+    "core": {
+      "有偏差": 6
+    },
+    "judge": {
+      "未覆盖": 1
+    }
+  },
+  "followup": 0,
+  "batches": [
+    "20261213-042923-983089-core"
+  ]
+}

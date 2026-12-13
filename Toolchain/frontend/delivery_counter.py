@@ -1,0 +1,55 @@
+import os
+os.environ.setdefault('WORKSTATION','http://127.0.0.1:17614')
+from journey import *
+def open_shift(p):
+ if not body(p,'status').get('shift'):
+  control(p,'开班营业').click()
+  control(dlg(p).last,'200').click()
+  control(dlg(p).last,'确认开班').click()
+  text(p,'收款').first.wait_for()
+def scan(p,code):
+ field(p,'扫码或搜索商品').fill(code)
+ field(p,'扫码或搜索商品').press('Enter')
+def amount(p):
+ return p.locator('.total>span').inner_text()
+
+with visit('/#/pos') as p:
+ p.set_default_timeout(16000)
+ d=dlg(p).last
+ open_shift(p)
+ control(p,'加入麦香屋 全麦吐司').click()
+ control(p,'加入晨牧 鲜牛乳').click()
+ control(p,'加入手作黑巧曲奇').click()
+ control(p,'加入洛川红富士苹果').click()
+ field(d,'毛重（克）').fill('1274')
+ field(d,'皮重（克）').fill('24')
+ control(d,'确认称重').click()
+ control(d,'加入本单').click()
+ p.keyboard.press('F3')
+ field(d,'会员姓名、编号、卡号或手机号').fill('8800000001')
+ control(d,'识别').click()
+ text(p,'周岚').first.wait_for()
+ control(p,'券与积分').click()
+ field(d,'申请抵扣积分').fill('100')
+ control(d,'核算优惠').click()
+ control(d,'应用到本单').click()
+ expect(p.locator('.total>span')).to_have_text('67.05')
+ shot(p,'release-counter')
+ print('amount',amount(p))
+ p.set_viewport_size({'width':393,'height':852})
+ shot(p,'release-catalog-mobile')
+ p.locator('.mobile-pay').click()
+ shot(p,'release-counter-mobile')
+ p.set_viewport_size({'width':1440,'height':960})
+ p.keyboard.press('F8')
+ control(d,'100').click()
+ shot(p,'release-payment')
+ with p.expect_response('**/orders') as sold:p.keyboard.press('F8')
+ result=sold.value.json()['data']
+ print('receipt',result['id'],result['net'],result['change'],result['points_used'])
+ text(d,'收款成功').wait_for()
+ shot(p,'release-sale')
+ p.keyboard.press('Enter')
+ control(p,'上笔小票').click()
+ d.get_by_text(result['id'],exact=False).first.wait_for()
+ shot(p,'release-receipt')

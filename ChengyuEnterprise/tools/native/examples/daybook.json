@@ -1,0 +1,29 @@
+{
+  "day":"2026-12-08",
+  "shifts":[
+    {
+      "ref":"D1",
+      "store":"CN01",
+      "register":"A03",
+      "operator":"方筱筠",
+      "opening":50000,
+      "counted":[{"value":10000,"total":5},{"value":500,"total":3}]
+    }
+  ],
+  "transactions":[
+    {
+      "ref":"S1","shift":"D1","substance":"sale","timestamp":"2026-12-08T08:14:30",
+      "lines":[{"sku":"P000023","department":"生鲜","net":1170,"cost_total":830}],
+      "payments":[{"method":"wallet","amount":1170,"trace":"W548"}]
+    },
+    {
+      "ref":"S2","shift":"D1","substance":"sale","timestamp":"2026-12-08T08:17:03",
+      "lines":[{"sku":"P000018","department":"早餐","net":1500,"tax":124,"cost_total":1077}],
+      "payments":[{"method":"cash","amount":2000}]
+    }
+  ],
+  "bank_terms":{"wallet":{"rate_bp":60,"delay":1}},
+  "statement":[
+    {"serial":"C001","day":"2026-12-09","channel":"wallet","merchant":"CN01","gross":1170,"posted":1163,"trace":"W548"}
+  ]
+}

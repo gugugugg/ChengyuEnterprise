@@ -1,0 +1,44 @@
+{
+  "reference": "FX12-A", "as_of": "2026-12-12T22:00:00",
+  "feed": {
+    "source": "总台参考牌价",
+    "text": "币种,日期,时段,报价单位,中间价,买入价,卖出价\n美元,20261211,08:00,1,7.1000,7.0800,7.1200\n日元,20261211,08:00,100,4.7000,4.6900,4.7100"
+  },
+  "branches": [
+    {"store": "CN01", "currency": "CNY"},
+    {"store": "JP01", "currency": "JPY"}
+  ],
+  "channels": [
+    {"code": "U-CARD", "kind": "card", "currency": "USD", "label": "美元卡", "fee_bp": 50},
+    {"code": "C-CASH", "kind": "cash", "currency": "CNY", "label": "人民币现金"},
+    {"code": "J-CASH", "kind": "cash", "currency": "JPY", "label": "日元现金"}
+  ],
+  "events": [
+    {
+      "action": "sale", "ticket": "A115", "store": "CN01", "at": "2026-12-11T11:10:00",
+      "items": [
+        {"sku": "S13", "name": "午茶礼盒", "unit_price": 3550, "qty_milli": 2000},
+        {"sku": "T49", "name": "帆布袋", "unit_price": 2000}
+      ],
+      "payments": [{"channel": "U-CARD", "amount": 1000}, {"channel": "C-CASH", "amount": 2000}]
+    },
+    {
+      "action": "sale", "ticket": "J035", "store": "JP01", "at": "2026-12-11T15:20:00",
+      "items": [
+        {"sku": "S13", "name": "午茶礼盒", "unit_price": 740},
+        {"sku": "T49", "name": "帆布袋", "unit_price": 410}
+      ],
+      "payments": [{"channel": "J-CASH", "amount": 1150}]
+    },
+    {
+      "action": "refund", "ticket": "C030", "original": "A115",
+      "at": "2026-12-12T13:29:00", "items": [{"line": 1, "qty_milli": 1000}]
+    }
+  ],
+  "collected": [
+    {"channel": "U-CARD", "serial": "A115/1", "kind": "sale", "currency": "USD", "amount": 1000},
+    {"channel": "C-CASH", "serial": "A115/2", "kind": "sale", "currency": "CNY", "amount": 2000},
+    {"channel": "J-CASH", "serial": "J035/1", "kind": "sale", "currency": "JPY", "amount": 1150},
+    {"channel": "U-CARD", "serial": "A115/1", "kind": "return", "currency": "USD", "amount": -500}
+  ]
+}

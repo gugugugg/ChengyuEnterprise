@@ -1,0 +1,39 @@
+{
+  "round": "round2",
+  "revision": 2,
+  "items": 2,
+  "pending": false,
+  "module": "",
+  "targets": [
+    "CORE-001",
+    "CORE-002"
+  ],
+  "blind": true,
+  "start": {
+    "reviews": {
+      "CORE-001": {
+        "round_id": "round2",
+        "issue_id": "CORE-001",
+        "edition": 1,
+        "half_points": 2,
+        "result": "fixed",
+        "claimed": 1,
+        "report_ref": "记录序号 1",
+        "evidence": "第 1 项对照",
+        "note": ""
+      },
+      "CORE-002": {
+        "round_id": "round2",
+        "issue_id": "CORE-002",
+        "edition": 1,
+        "half_points": 2,
+        "result": "fixed",
+        "claimed": 1,
+        "report_ref": "记录序号 2",
+        "evidence": "第 2 项对照",
+        "note": ""
+      }
+    },
+    "extras": {}
+  }
+}

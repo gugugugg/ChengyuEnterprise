@@ -1,0 +1,9 @@
+chengyu-workstations@9.4.0 .\Toolchain\frontend\acceptance\lock-install
+├── @vitejs/plugin-vue@6.0.3
+├── lucide-vue-next@0.562.0
+├── typescript@5.9.3
+├── vite@7.3.1
+├── vue-router@4.6.4
+├── vue-tsc@3.2.5
+└── vue@3.5.26
+

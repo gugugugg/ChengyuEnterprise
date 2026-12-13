@@ -1,0 +1,17 @@
+{
+  "id": "r00",
+  "model": "交接演示",
+  "workspace": ".\\Results\\judge\\lab\\工作流演练-20261213-034754-347876\\题目\\round1",
+  "distribution": ".\\Distribution\\ChengyuEnterprise",
+  "conditions": "路径核实",
+  "run_seconds": null,
+  "tokens": null,
+  "cost": null,
+  "currency": null,
+  "compliance": "pending",
+  "ruling": "",
+  "note": "",
+  "created_at": "2026-12-13T06:56:11+08:00",
+  "updated_at": "2026-12-13T06:56:11+08:00",
+  "tools": ".\\Distribution\\Toolchain"
+}

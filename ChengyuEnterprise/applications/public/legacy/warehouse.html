@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>仓储作业 · 澄屿商业</title>
+    <link rel="icon" href="/isle.svg">
+    <link rel="stylesheet" href="/legacy/desk.css">
+</head>
+<body>
+    <header class="team">
+        <h1>澄屿商业</h1>
+        <strong>仓储作业</strong>
+        <span id="location"></span>
+        <span id="trade-date"></span>
+        <nav><a href="/legacy/index.html">柜台</a>　<a href="/legacy/central.html">营业内勤</a>　<a href="/legacy/dispatch.html">发运台</a>　<a href="/">返回岗位</a></nav>
+    </header>
+    <div id="service-note" role="status" aria-live="polite"></div>
+    <section class="menu">
+        <label>仓别 <select id="depot"></select></label>
+        <label>经办 <input id="operator" size="9" placeholder="工号或姓名"></label>
+        <span class="flex"></span>
+        <button id="new-purchase">采购开单 <kbd>F4</kbd></button>
+        <button id="new-transfer">调拨出库 <kbd>F6</kbd></button>
+        <button id="print">打印清册</button>
+    </section>
+    <main class="book">
+        <div class="book-modes" aria-label="清册">
+            <button data-view="stock">库存余额</button>
+            <button data-view="movement">出入库记录</button>
+            <button data-view="purchases">采购收货</button>
+            <button data-view="transfers">调拨登记</button>
+            <button data-view="suppliers">往来单位</button>
+        </div>
+        <div class="sheet">
+            <form class="fields" id="find">
+                <label class="flex">检索 <kbd>F2</kbd>
+                    <input id="keyword" autocomplete="off">
+                </label>
+                <button type="submit">查询</button>
+                <button type="button" id="reload">刷新</button>
+            </form>
+            <div class="frame" id="list"></div>
+            <div class="page-controls" id="list-nav"></div>
+        </div>
+    </main>
+    <footer class="notes" id="help"></footer>
+    <div id="modal-host"></div>
+    <div id="paper"></div>
+    <script src="/legacy/desk.js"></script>
+    <script src="/legacy/materials.js"></script>
+    <script src="/legacy/warehouse.js"></script>
+</body>
+</html>

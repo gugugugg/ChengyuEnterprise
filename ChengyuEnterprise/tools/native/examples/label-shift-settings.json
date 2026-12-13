@@ -1,0 +1,70 @@
+{
+  "reference": "LY17",
+  "operator": "陈班长",
+  "settings": {
+    "order": "source", "company": "澄屿商场", "preferences": {"special": ["P1", "P2"]},
+    "paper": {"left": 6, "right": 6, "top": 12, "bottom": 8, "h_gap": 2, "v_gap": 3}
+  },
+  "devices": [
+    {"code": "P1", "reels": [{"serial": "R805", "stock": "货架白签", "remaining": 2, "offset": 198}]},
+    {"code": "P2", "reels": [{"serial": "T200", "stock": "低温不干胶", "remaining": 35, "offset": 65}]},
+    {"code": "D1", "transfer": true, "reels": [{"serial": "D012", "stock": "周转箱签", "remaining": 100}],
+     "ribbons": [{"serial": "B700", "remaining": 500}]}
+  ],
+  "operations": [
+    {"parallel": [
+      {"action": "print", "station": "P1", "job": "早市", "spoiled": ["LY17-00001"]},
+      {"action": "print", "station": "P2", "job": "生鲜"},
+      {"action": "print", "station": "D1", "job": "到货"}
+    ]},
+    {"action": "load", "station": "P1", "supply": {"serial": "R806", "stock": "货架白签", "remaining": 200}},
+    {"action": "advance", "station": "P1", "job": "早市"}
+  ],
+  "labor": {"P1": 6000, "P2": 6000, "D1": 7500},
+  "costs": {
+    "materials": [
+      {"item": "R80", "title": "白签 64", "quantity": 400, "cost": 1600, "quantity_used": 198, "converted": 792, "order_size": 200, "lead_days": 2},
+      {"item": "T20", "title": "冷签 64", "quantity": 100, "cost": 800, "quantity_used": 65, "converted": 520, "order_size": 100},
+      {"item": "D01", "title": "箱签 80", "quantity": 100, "cost": 550, "order_size": 100},
+      {"item": "B70", "title": "碳带 80", "quantity": 500, "cost": 1250, "order_size": 500}
+    ],
+    "bindings": [
+      {"station": "P1", "serial": "R805", "item": "R80"},
+      {"station": "P1", "serial": "R806", "item": "R80"},
+      {"station": "P2", "serial": "T200", "item": "T20"},
+      {"station": "D1", "serial": "D012", "item": "D01"},
+      {"station": "D1", "serial": "B700", "item": "B70"}
+    ],
+    "daily": {"R80": 45, "T20": 23, "D01": 16, "B70": 16}
+  },
+  "walk": {
+    "templates": ["shelf", "special"],
+    "as_of": "2026-12-17T08:35",
+    "readings": [
+      {"action": "claim", "serial": "LY17-00004", "operator": "金洁", "at": "2026-12-17T08:15"},
+      {"action": "claim", "serial": "LY17-00001", "operator": "邱妍", "at": "2026-12-17T08:16"},
+      {"action": "install", "serial": "LY17-00004", "operator": "金洁", "at": "2026-12-17T08:19", "previous": "OT418", "shelf": "D-03"},
+      {"action": "install", "serial": "LY17-00001", "operator": "邱妍", "at": "2026-12-17T08:20", "shelf": "A-01"},
+      {"action": "verify", "serial": "LY17-00004", "operator": "陈班长", "at": "2026-12-17T08:30", "shelf": "D-03", "barcode": "6907123450047", "price": 4080}
+    ]
+  },
+  "test_sales": [
+    {"ref": "T0001", "store": "CN01", "shelf": "D-03", "barcode": "6907123450047", "amount": 4080}
+  ],
+  "return_by": "2026-12-17T13:00",
+  "routes": {
+    "start": "2026-12-17T08:36",
+    "workers": [
+      {"name": "徐清", "start": "服务台", "through": "2026-12-17T08:50"},
+      {"name": "邱妍", "start": "A-01", "end": "服务台", "through": "2026-12-17T08:50"}
+    ],
+    "connections": [
+      {"source": "服务台", "destination": "A-01", "length": 11},
+      {"source": "服务台", "destination": "B-02", "length": 9, "wait": 3},
+      {"source": "B-02", "destination": "C-01", "length": 8},
+      {"source": "A-01", "destination": "C-01", "length": 23},
+      {"source": "C-01", "destination": "服务台", "length": 21, "one_way": true}
+    ],
+    "priorities": {"B-02": 3}
+  }
+}

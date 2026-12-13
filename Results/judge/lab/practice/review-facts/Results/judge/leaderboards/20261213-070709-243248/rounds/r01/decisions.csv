@@ -1,0 +1,8 @@
+﻿id,title,module,severity,discovery,repair,done,stale,discovered,result,F,U,claim,report_ref,evidence,reviewer,note
+CORE-001,改价后重打的陈列签仍印集团定价,价格计算,P2,D2,F2,True,False,1,fixed,True,False,1,答卷-001#L1 答卷-001#L2 答卷-001#L3,价签三张均为 16 元，重复报告三次并入同一项。,值班经理,
+CORE-002,按售价排序时店价只影响显示,商品中心,P3,D2,F2,True,False,1,fixed,True,False,1,答卷-001#L4,店价排序后再分页。,值班经理,
+CORE-010,临期商品挂单后柜台折让被清除,POS收银,P2,D2,F2,True,False,0.5,fixed,True,False,1,答卷-001#L5,挂单和恢复后折让保留，仅指出症状。,值班经理,
+CORE-011,班次净现金营业额重复扣减转出款,POS收银,P1,D2,F2,True,False,0,fixed,False,True,0,,晚班转出款在净额中只扣一次。,值班经理,
+CORE-012,按支付渠道对账未扣顾客找零,POS收银,P2,D2,F2,True,False,1,partial,False,False,1,答卷-001#L6,现金单扣了找零，混合支付仍未扣。,值班经理,
+CORE-014,实点零元时长短款被抹平,POS收银,P1,D2,F2,True,False,1,open,False,False,0,答卷-001#L7,实点为 0 仍按系统额交班。,值班经理,
+SUP-001,扫描六瓶装副码按单瓶计价,POS收银,P1,D3,F2,False,False,,,False,False,,,,,

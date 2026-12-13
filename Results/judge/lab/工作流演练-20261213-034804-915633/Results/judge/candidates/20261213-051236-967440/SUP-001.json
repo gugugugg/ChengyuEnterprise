@@ -1,0 +1,22 @@
+{
+  "id": "SUP-001",
+  "gen": "",
+  "module": "",
+  "category": "",
+  "title": "门店特价陈列时按价格排序仍落在原位置",
+  "where": "",
+  "cause": "",
+  "steps": "",
+  "expected": "",
+  "actual": "",
+  "severity": "P3",
+  "discovery": "",
+  "repair": "",
+  "origin": "discovered",
+  "status": "pending",
+  "related": [],
+  "tags": [],
+  "evidence": "演练中待检查商品查询顺序",
+  "scenario": "",
+  "notes": "来自 round-check / extra01，报告位置 01-本轮答复.md#L2"
+}

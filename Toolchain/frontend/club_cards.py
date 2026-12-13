@@ -1,0 +1,43 @@
+import os
+os.environ.setdefault('WORKSTATION','http://127.0.0.1:17615')
+from journey import *
+def who(d,code):
+    d.get_by_role("combobox").filter(visible=True).first.fill(code)
+    d.get_by_role("option").filter(has_text=code).first.click()
+with visit('/#/hq/members') as p:
+    d=dlg(p).last
+    field(p,"选择M000003").check()
+    field(p,"选择M000004").check()
+    control(p,"导出卡表").click()
+    with p.expect_download() as download:
+        control(d,"生成卡表").click()
+    saved=OUT/download.value.suggested_filename
+    download.value.save_as(saved)
+    control(d,"接收卡表").click()
+    d.locator("input[type=file]").set_input_files(saved)
+    control(d,"读取预览").click()
+    text(d,"杜齐").first.wait_for(timeout=3000) if False else text(d,"余额合计").wait_for()
+    print(d.inner_text())
+    shot(p,"club-cards")
+    control(d,"接收卡表").last.click()
+    control(d,"确认接收").click()
+    text(d,"制卡复核结果").wait_for()
+    print(d.inner_text())
+    p.keyboard.press("Escape")
+    p.keyboard.press("Escape")
+    control(p,"积分礼品").click()
+    control(d,"上架礼品").click()
+    who(d,"P000001")
+    control(d,"确认上架").click()
+    who(d,"M000003")
+    control(d,"兑换").first.click()
+    control(d,"确认预约").click()
+    control(d,"领取").first.click()
+    control(d,"确认领取").click()
+    text(d,"已完成").first.wait_for()
+    print(d.inner_text())
+    shot(p,"club-award")
+    p.keyboard.press("Escape")
+    control(row(p,"M000001"),"档案").click()
+    control(d,"调整等级").wait_for()
+    shot(p,"member-panel")

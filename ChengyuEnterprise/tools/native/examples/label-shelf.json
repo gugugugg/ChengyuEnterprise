@@ -1,0 +1,21 @@
+{
+  "reference": "SL1217", "store": "CN01", "at": "2026-12-17T08:10",
+  "products": [
+    {"sku": "F327", "name": "红心柚", "barcode": "6907123450016", "price": 1290, "unit": "kg", "origin": "福建平和", "grade": "优选", "specification": "散称"},
+    {"sku": "C50", "name": "金桂乌龙", "barcode": "6907123450023", "price": 2200, "unit": "盒", "origin": "福建安溪", "specification": "12 袋装"},
+    {"sku": "T49", "name": "棉麻帆布袋", "barcode": "6907123450030", "price": 2000, "unit": "只", "origin": "浙江绍兴", "specification": "34 × 38 cm"},
+    {"sku": "S13", "name": "芝士蛋糕", "barcode": "6907123450047", "price": 4800, "unit": "块", "specification": "冷藏", "department": "烘焙"}
+  ],
+  "placements": [
+    {"sku": "F327", "shelf": "A-01", "zone": "蔬果", "front": 2, "assigned": "邱妍"},
+    {"sku": "C50", "shelf": "B-02", "zone": "茶饮", "assigned": "徐清"},
+    {"sku": "T49", "shelf": "C-01", "zone": "文创"},
+    {"sku": "S13", "shelf": "D-03", "zone": "烘焙", "batch": "S812", "assigned": "金洁"}
+  ],
+  "notices": [
+    {"ref": "BF1217", "sku": "S13", "price": 4080, "label": "早餐八五折", "effective": "2026-12-17T08:00", "through": "2026-12-17T11:30", "batch": "S812"}
+  ],
+  "previous": [
+    {"sku": "S13", "serial": "OT418", "price": 4800, "batch": "S812", "shelf": "D-03"}
+  ]
+}

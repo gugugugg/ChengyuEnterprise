@@ -1,0 +1,572 @@
+﻿问题号,台账,实测,作者,代数,模块,标题,偏差,符合,未完成,跳过,回放来源,实测场景,证据批次,台账场景,复核方式
+APP-001,有效,有偏差,applications,1,POS收银,老柜台取回挂单时丢弃已核准的单行让利,1,0,0,0,applications,柜台让利挂单,20261213-164110-136306-applications,,phase5 首次挂单，2 瓶 P000001 让利10% 后核价2322分。为独立验证消费端，在 Playwright 路由仅对实际取单成功回复补回原始 discount_bp=1000，旧柜台再核价请求完全未带 discount_bp，核价结果2580分。
+APP-002,有效,有偏差,applications,1,POS收银,老柜台交班清点漏计角币,1,0,0,0,applications,交班零钱分面额复点,20261213-164110-136306-applications,,第一代浏览器操作，样例 CN01 班次 SCN0126121200001。0.5 × 1 与 0.1 × 5 录入后实有现金仍为 0.00。
+APP-003,有效,有偏差,applications,1,POS收银,老柜台整数重量的挂单取回后无法按克改量,1,0,0,0,applications,称重商品取回后追加,20261213-164110-136306-applications,,第一代浏览器操作，样例 CN01，苹果挂单1千克，取回后输入1.25，点击应用，修改销售行表单仍在，实付28.70。
+APP-004,有效,有偏差,applications,2,仓储管理,旧版分批收货跳过待收行后套用前一行批次,1,0,0,0,applications,跳过缺货行后的分批验收,20261213-164110-136306-applications,,第二代浏览器部分收货，P000003 已填 CYB 和 2027-01-15，实际发出的收货行仅有 sku=P000003、qty_milli=1000。
+APP-005,有效,有偏差,applications,2,仓储管理,旧版盘点默认实盘漏算待验或预占存量,1,0,0,0,applications,待检商品的单品盘点,20261213-164110-136306-applications,,第二代浏览器正常收货后账面131，2瓶待验，初始实盘129，显示差异负2瓶。
+APP-006,有效,有偏差,applications,3,报表中心,旧门店价目导出漏了货号,1,0,0,0,applications,营业内勤导出价目,20261213-164110-136306-applications,,营业内勤第1页真实下载 CSV，第一行品名 / 货号仅为晨牧 鲜牛乳，下一列即条形码。
+APP-007,有效,有偏差,applications,3,售后中心,旧退货柜台的分次试算漏掉累计分摊余数,1,0,0,0,applications,有折扣小票分次退货,20261213-164110-136306-applications,,实测 TCN0126121200002 退2次后原单已退2503分，试算两次均显示12.51元。
+APP-008,有效,有偏差,applications,4,促销引擎,旧柜台当天到期的券无法在有效期最后一天选用,1,0,0,0,applications,领券当日最后一天使用,20261213-164110-136306-applications,,第4代样例营业日 2026-12-12，CPCN0126121200001 对 M000001 当日已发出且仍有效。旧柜台优惠券只显示“本次不用券”。
+APP-009,有效,有偏差,applications,4,会员中心,旧会籍服务按会员等级筛选时仅过滤当前页,1,0,0,0,applications,会员按等级翻页,20261213-164110-136306-applications,,第4代样例会籍共600人，铂金真实查询5人。旧版选择铂金后仍报共600人30页。
+APP-010,有效,有偏差,applications,5,设备管理,旧柜台电子秤换店后继承上一个门店容器皮重,1,0,0,0,applications,切换门店后首次称重,20261213-164110-136306-applications,,phase5 独立浏览器同页签，CN01-SCALE 毛1045皮45得净1000克；CN02-SCALE 首次称重仍带皮45，裸重1000克报955克、1509分。
+APP-011,有效,有偏差,applications,6,电商履约,发运台合并拣货清单漏算零头重量,1,0,0,0,applications,线上订单合并拣货,20261213-164110-136306-applications,,独立样本站点，Java/MySQL 线上订单两笔付款后进入旧发运台，合并清单分件列 1.6 + 0.65，合计实际1kg。
+APP-012,有效,有偏差,applications,7,集团结算,内勤换算不同币种时仍使用上一种货币牌价,1,0,0,0,applications,美元牌价过滤后改用日元,20261213-164110-136306-applications,,实接美元 7.100000，日元 0.047000。过滤美元后在旧币种换算中改为日元，汇率仍为 7.100000。
+APP-013,有效,有偏差,applications,8,仓储管理,收发汇总在业务交错后反推首笔前结余错误,1,0,0,0,applications,收发汇总跨过报损,20261213-164110-136306-applications,,phase5 样本，WH01 / P000001 由 129 调成 134，报损 3 后再盘点 133。盘点调整汇总界面显示 2 笔、首笔前 126、入 7、末笔后 133。
+APP-014,有效,有偏差,applications,8,仓储管理,跨仓召回确认漏算同一供应商在同一仓的多个子批次,1,0,0,0,applications,同一批商品拆分储位后召回,20261213-164110-136306-applications,,phase5 C03-01 拆出 7 至 C01-01，同供应商同批号。江湾确认显示 7，实际回单 WH01=187000，五条质检日志。
+APP-015,有效,有偏差,applications,8,采购管理,采购询价旧响应覆盖最新数量的整单预览,1,0,0,0,applications,询价回单交错到达,20261213-164110-136306-applications,,phase5 真实 /sourcing/quote 回单，用浏览器回放暂缓 1 瓶询价，6 瓶询价先返回，显示 53.82。放行 1 瓶回单后金额显示 8.97，提交的 6 瓶订单入账 5382 分。
+APP-016,有效,有偏差,applications,8,商品中心,向较大的门店分组追加商品会丢掉非首页成员,1,0,0,0,applications,给已跨页分组追加商品,20261213-164110-136306-applications,,WH01关联 CN01，周末推荐分组建立 55 个。勾选 P000056 追加，界面已明确「追加到原有 55 个商品」，保存响应仅 41 个。
+APP-017,有效,有偏差,applications,8,会员中心,会员当日撤销充值后渠道净收款被高估,1,0,0,0,applications,充值当日撤销,20261213-164110-136306-applications,,实操 M000001 周岚，银行卡充值25，撤销，查看储值收支。行值依次 25.00/0.00/25.00/50.00。
+APP-018,有效,有偏差,applications,8,会员中心,家庭组禁止转出成员在登记联和名册中显示不限额,1,0,0,0,applications,禁止转出积分的家庭成员,20261213-164110-136306-applications,,M000001 创建周家，M000002 以 0 分上限加入。家庭组成员行“874 / 不限 / 正常”。转赠对话框显示本次最多可转 0 分。
+APP-019,有效,有偏差,applications,8,促销引擎,沿用促销创建下一期时必购的称重数量改为整件,1,0,0,0,applications,沿用门店档期,20261213-164110-136306-applications,,原单 PRCN0126121200001 洛川红富士苹果必购1250，界面沿用创建 PRCN0126121200002，该行显示1，发布响应为 qty_milli 1000。
+APP-020,有效,有偏差,applications,8,订单中心,组合付款更正改到了另一笔收款,1,0,0,0,applications,礼卡参与的组合收款更正,20261213-164110-136306-applications,,TCN0126121200002 实收6400，购物卡100、现金200、移动6100。收款更正时已选移动支付→银行卡，响应结果为礼卡100、银行卡200、移动6100。
+APP-021,有效,有偏差,applications,8,POS收银,并行终端交班后接班人继承前班钱箱清点,1,0,0,0,applications,交班草稿跨班恢复,20261213-164110-136306-applications,,原班清点草稿填入100元3张后取消，由另一端交班。打开唐果新班 SCN0126121200002，备用金100，面额仍为3张，实点300、长款+200。
+APP-022,有效,有偏差,applications,8,财务总账,合并开票后针对部分原单的红冲预览重复计入同款商品,1,0,0,0,applications,合并开票后按小票红冲,20261213-164110-136306-applications,,合并发票 FPCN0126121200001，第一张1650、第二张3300。取消第二张勾选，预计冲减金额49.50，红单 FPCN0126121200002 只列第一单-1650。
+APP-023,有效,有偏差,applications,8,财务总账,渠道回单括号负数被按正数记入,1,0,0,0,applications,渠道手续费返还,20261213-164110-136306-applications,,银行回单 AG4746，表格列为 20.00 与 (0.25)。解析后输入框值 0.25，界面显示总额 ¥20.00、手续费 ¥0.25、净到账 ¥19.75。
+APP-024,有效,有偏差,applications,8,集团结算,汇兑费率封顶在不同精度的原币间失效,1,0,0,0,applications,日元换人民币的封顶手续费,20261213-164110-136306-applications,,实接 fx/convert 得 fee 2，credited 46998。第二行美元混合试算去除封顶后合计费用7.54。
+APP-025,有效,有偏差,applications,8,电商履约,自提点迁移后补出的箱签仍指向原柜台,1,0,0,0,applications,线上自提货位变更后补签,20261213-164110-136306-applications,,实际网单 WOCN0126121200002 的两张温区标签 beforeprint 均含原值生鲜柜，实时营业页面显示南门冷柜 B35。
+APP-026,有效,有偏差,applications,8,设备管理,小票作废后耗材交接总量少算已出纸的废联,1,0,0,0,applications,称重标签出纸后作废首联,20261213-164110-136306-applications,,audit_station.py/耗材交接。独立样本实体 2 联，各 42 mm，作废后显示 42 mm，实际 84 mm。投产版 dist 8d 已复核。
+APP-027,有效,有偏差,applications,8,门店联网,价格裁决选择重新定价后门店执行联仍给出总部原价,1,0,0,0,applications,总部与门店同日调价冲突后改定第三个价格,20261213-164110-136306-applications,,8e 经 dist 回放。P000005 同日调价 8500，裁决生成新单价 7900；重开执行联显示 7300。
+APP-028,有效,有偏差,applications,8,work,早先任务的完成通知打开了同类任务后续版本的附件,1,0,0,0,applications,两次编制同名商品价目表后从旧通知查附件,20261213-164110-136306-applications,,8e 经 dist 回放。按两份独立任务生成同名价目表，首份通知打开的首行货号为 P000002。
+APP-029,有效,有偏差,applications,8,报表中心,交叉报表导出把分渠道客单价相加后当成整行合计,1,0,0,0,applications,按收款方式交叉分析客单价后导出,20261213-164110-136306-applications,,audit_reports.py::matrix_sum 在整套构建包实录两笔 P000001 收款，江宁行合计界面为 12.90，导出为 25.80。
+APP-030,有效,有偏差,applications,9,POS收银,同货号已有散件后补扫六瓶装，撤销合并只扣一瓶,1,0,0,0,applications,单瓶与六瓶装连续扫码后撤销最后一个包装,20261213-164110-136306-applications,,audit_pos.py::undo_pack 对 9010601 扫码后合计 7 瓶，撤销后剩 6000 千分瓶，报价 7740 分。
+APP-031,有效,有偏差,applications,9,POS收银,同货号折让拆行后礼品联数量只保留末行,1,0,0,0,applications,同款牛乳中拆一瓶九折，打印整单礼品换货联,20261213-164110-136306-applications,,audit_pos.py::gift_list 在正式构建中按第 2 行折让 10%，实际销售 3000 千分瓶，beforeprint 打印联为 1000 千分瓶。
+CORE-001,有效,有偏差,core,1,价格计算,改价后重打的陈列签仍印集团定价,2,0,0,0,core、journey,g01_counter/price_desk、price-correction,20261213-162224-435433-journey、20261213-162510-181628-core,g01_counter/price_desk,Examiner/core/g01_counter.py
+CORE-002,有效,有偏差,core,1,商品中心,按售价排序时店价只影响显示,2,0,0,0,core、journey,g01_counter/price_desk、market-shelf,20261213-162224-435433-journey、20261213-162510-181628-core,g01_counter/price_desk,Examiner/core/g01_counter.py
+CORE-003,有效,有偏差,core,1,价格计算,一天内多次改价保留第一次指令,4,0,0,0,core、journey,favourite-refill、g01_counter/price_desk、price-correction,20261213-162224-435433-journey、20261213-162510-181628-core,g01_counter/price_desk,Examiner/core/g01_counter.py
+CORE-004,有效,有偏差,core,1,价格计算,生效中的调价单可直接作废,1,0,0,0,core,g01_counter/price_desk,20261213-162510-181628-core,g01_counter/price_desk,Examiner/core/g01_counter.py
+CORE-005,有效,有偏差,core,1,价格计算,连续排期的调价差额没有承接前一档价格,1,0,0,0,core,g01_counter/price_desk,20261213-162510-181628-core,g01_counter/price_desk,Examiner/core/g01_counter.py
+CORE-006,有效,有偏差,core,1,商品中心,免税档案自动套用品类税率,1,0,0,0,core,g01_counter/import_catalog,20261213-162510-181628-core,g01_counter/import_catalog,Examiner/core/g01_counter.py
+CORE-007,有效,有偏差,core,1,POS收银,扫描六瓶装副码按单瓶计价,1,0,0,0,core,g01_counter/import_catalog,20261213-162510-181628-core,g01_counter/import_catalog,Examiner/core/g01_counter.py
+CORE-008,有效,有偏差,core,1,商品中心,已有主码仍能绑定到不同商品的包装,1,0,0,0,core,g01_counter/import_catalog,20261213-162510-181628-core,g01_counter/import_catalog,Examiner/core/g01_counter.py
+CORE-009,有效,有偏差,core,1,商品中心,常用商品顺序与柜台排位表不一致,2,0,0,0,core、journey,g01_counter/import_catalog、market-shelf,20261213-162224-435433-journey、20261213-162510-181628-core,g01_counter/import_catalog,Examiner/core/g01_counter.py
+CORE-010,有效,有偏差,core,1,POS收银,临期商品挂单后柜台折让被清除,3,0,0,0,core、journey,g01_counter/counter_shift、manual-price,20261213-162224-435433-journey、20261213-162510-181628-core,g01_counter/counter_shift,Examiner/core/g01_counter.py
+CORE-011,有效,有偏差,core,1,POS收银,班次净现金营业额重复扣减转出款,2,0,0,0,core、journey,drawer、g01_counter/counter_shift,20261213-162224-435433-journey、20261213-162510-181628-core,g01_counter/counter_shift,Examiner/core/g01_counter.py
+CORE-012,有效,有偏差,core,1,POS收银,按支付渠道对账未扣顾客找零,2,0,0,0,core、journey,foreign-drawer、g01_counter/counter_shift,20261213-162224-435433-journey、20261213-162510-181628-core,g01_counter/counter_shift,Examiner/core/g01_counter.py
+CORE-013,有效,有偏差,core,1,POS收银,烘焙部按明细行数统计交易笔数,1,0,0,0,core,g01_counter/counter_shift,20261213-162510-181628-core,g01_counter/counter_shift,Examiner/core/g01_counter.py
+CORE-014,有效,有偏差,core,1,POS收银,实点零元时长短款被抹平,2,0,0,0,core、journey,drawer、g01_counter/counter_shift,20261213-162224-435433-journey、20261213-162510-181628-core,g01_counter/counter_shift,Examiner/core/g01_counter.py
+CORE-015,有效,有偏差,core,2,采购管理,分批验收后补货建议仍计入全量采购,2,0,0,0,core、journey,g02_supply/partial、supply-plan,20261213-162224-435433-journey、20261213-162510-181628-core,g02_supply/partial,Examiner/core/g02_supply.py
+CORE-016,有效,有偏差,core,2,仓储管理,部分签收退回后调入仓的在途汇总偏高,2,0,0,0,core、journey,g02_supply/partial、handoff,20261213-162224-435433-journey、20261213-162510-181628-core,g02_supply/partial,Examiner/core/g02_supply.py
+CORE-017,有效,有偏差,core,2,仓储管理,撤销剩余调拨后丢失首批入库流水指针,1,0,0,0,core,g02_supply/partial,20261213-162510-181628-core,g02_supply/partial,Examiner/core/g02_supply.py
+CORE-018,有效,有偏差,core,2,采购管理,一瓶鲜奶报价已达到整单包邮门槛,1,0,0,0,core,g02_supply/terms,20261213-162510-181628-core,g02_supply/terms,Examiner/core/g02_supply.py
+CORE-019,有效,有偏差,core,2,采购管理,到期日的整箱协议价提前失效,1,0,0,0,core,g02_supply/terms,20261213-162510-181628-core,g02_supply/terms,Examiner/core/g02_supply.py
+CORE-020,有效,有偏差,core,2,采购管理,当日送达条款被供应商常规时效覆盖,1,0,0,0,core,g02_supply/terms,20261213-162510-181628-core,g02_supply/terms,Examiner/core/g02_supply.py
+CORE-021,有效,有偏差,core,2,采购管理,未到交货日的在订合同拉低准时率,1,0,0,0,core,g02_supply/terms,20261213-162510-181628-core,g02_supply/terms,Examiner/core/g02_supply.py
+CORE-022,有效,有偏差,core,2,采购管理,仅改到货日期便丢失整单折让,2,0,0,0,core、journey,g02_supply/order_maintenance、partial-po,20261213-162224-435433-journey、20261213-162510-181628-core,g02_supply/order_maintenance,Examiner/core/g02_supply.py
+CORE-023,有效,有偏差,core,2,采购管理,整单顺延后到货跟踪表仍按原日期催货,1,0,0,0,core,g02_supply/order_maintenance,20261213-162510-181628-core,g02_supply/order_maintenance,Examiner/core/g02_supply.py
+CORE-024,有效,有偏差,core,2,采购管理,把分批订单缩到已收量后仍挂在待收列表,1,0,0,0,core,g02_supply/order_maintenance,20261213-162510-181628-core,g02_supply/order_maintenance,Examiner/core/g02_supply.py
+CORE-025,有效,有偏差,core,2,采购管理,全批拒收后采购单被标为实收部分货品,1,0,0,0,core,g02_supply/receiver,20261213-162510-181628-core,g02_supply/receiver,Examiner/core/g02_supply.py
+CORE-026,有效,有偏差,core,2,采购管理,按保质期自动计算的到期日未进入验收凭证,1,0,0,0,core,g02_supply/receiver,20261213-162510-181628-core,g02_supply/receiver,Examiner/core/g02_supply.py
+CORE-027,有效,有偏差,core,2,采购管理,采用实物换货销账后可用库存未恢复,1,0,0,0,core,g02_supply/receiver,20261213-162510-181628-core,g02_supply/receiver,Examiner/core/g02_supply.py
+CORE-028,有效,有偏差,core,2,仓储管理,临期清单漏掉恰好第三天到期的商品,1,0,0,0,core,g02_supply/batch_control,20261213-162510-181628-core,g02_supply/batch_control,Examiner/core/g02_supply.py
+CORE-029,有效,有偏差,core,2,仓储管理,移出部分批次将二级品恢复为一级品,1,0,0,0,core,g02_supply/batch_control,20261213-162510-181628-core,g02_supply/batch_control,Examiner/core/g02_supply.py
+CORE-030,有效,有偏差,core,2,仓储管理,拆分移库后采购入库记录不能反查全部库存,1,0,0,0,core,g02_supply/batch_control,20261213-162510-181628-core,g02_supply/batch_control,Examiner/core/g02_supply.py
+CORE-031,有效,有偏差,core,2,仓储管理,实际移库忽略冷藏温层,1,0,0,0,core,g02_supply/batch_control,20261213-162510-181628-core,g02_supply/batch_control,Examiner/core/g02_supply.py
+CORE-032,有效,有偏差,core,2,仓储管理,跨仓调出两个有效期的货物被合成同一批,1,0,0,0,core,g02_supply/batch_distribution,20261213-162510-181628-core,g02_supply/batch_distribution,Examiner/core/g02_supply.py
+CORE-033,有效,有偏差,core,2,仓储管理,同一批号不同品种的售出记录混入单品召回清单,1,0,0,0,core,g02_supply/batch_distribution,20261213-162510-181628-core,g02_supply/batch_distribution,Examiner/core/g02_supply.py
+CORE-034,有效,有偏差,core,2,仓储管理,营业盘点抹去实点后发生的零售出库,2,0,0,0,core、journey,g02_supply/inventory_day、shelf-check,20261213-162224-435433-journey、20261213-162510-181628-core,g02_supply/inventory_day,Examiner/core/g02_supply.py
+CORE-035,有效,有偏差,core,2,仓储管理,复盘确定零库存仍按初盘过账,1,0,0,0,core,g02_supply/inventory_day,20261213-162510-181628-core,g02_supply/inventory_day,Examiner/core/g02_supply.py
+CORE-036,有效,有偏差,core,2,仓储管理,低库存清单忽略团购占用,1,0,0,0,core,g02_supply/reserve_day,20261213-162510-181628-core,g02_supply/reserve_day,Examiner/core/g02_supply.py
+CORE-037,有效,有偏差,core,2,仓储管理,团购部分释放后仍显示原待拣量,2,0,0,0,core、journey,g02_supply/reserve_day、group-pick,20261213-162224-435433-journey、20261213-162510-181628-core,g02_supply/reserve_day,Examiner/core/g02_supply.py
+CORE-038,有效,有偏差,core,2,仓储管理,整批质检冻结造成负可用量并遗留有效预留,1,0,0,0,core,g02_supply/reserve_day,20261213-162510-181628-core,g02_supply/reserve_day,Examiner/core/g02_supply.py
+CORE-039,有效,有偏差,core,3,售后中心,分次退回全部商品后应交销售税有尾差,4,0,0,0,core、journey,g03_finance/several_returns、produce-credit、return-rounding,20261213-162224-435433-journey、20261213-162510-181628-core,g03_finance/several_returns,Examiner/core/g03_finance.py
+CORE-040,有效,有偏差,core,3,售后中心,多次按原路退款导致银行卡少退一分,3,0,0,0,core、journey,g03_finance/several_returns、split-refund,20261213-162224-435433-journey、20261213-162510-181628-core,g03_finance/several_returns,Examiner/core/g03_finance.py
+CORE-041,有效,有偏差,core,3,售后中心,订单含随单赠品时实收退完即关闭赠品退回入口,1,0,0,0,core,g03_finance/several_returns,20261213-162510-181628-core,g03_finance/several_returns,Examiner/core/g03_finance.py
+CORE-042,有效,有偏差,core,3,财务总账,促销进货拉低移均成本后销售仍结转原主档价,1,0,0,0,core,g03_finance/stock_return,20261213-162510-181628-core,g03_finance/stock_return,Examiner/core/g03_finance.py
+CORE-043,有效,有偏差,core,3,售后中心,原批退回被延长保质期,2,0,0,0,core、journey,g03_finance/stock_return、return-expiry,20261213-162224-435433-journey、20261213-162510-181628-core,g03_finance/stock_return,Examiner/core/g03_finance.py
+CORE-044,有效,有偏差,core,3,财务总账,待验退回转正常库存后在检退货科目没有转回,1,0,0,0,core,g03_finance/stock_return,20261213-162510-181628-core,g03_finance/stock_return,Examiner/core/g03_finance.py
+CORE-045,有效,有偏差,core,3,售后中心,从质量工单退款会将破损品当成可售品,3,0,0,0,core、journey,g03_finance/services、inspection-claim,20261213-162224-435433-journey、20261213-162510-181628-core,g03_finance/services,Examiner/core/g03_finance.py
+CORE-046,有效,有偏差,core,3,售后中心,重新受理的工单仍显示为上次已解决结论,2,0,0,0,core、journey,g03_finance/services、inspection-claim,20261213-162224-435433-journey、20261213-162510-181628-core,g03_finance/services,Examiner/core/g03_finance.py
+CORE-047,有效,有偏差,core,3,订单中心,从换出新票无法回溯原小票,2,0,0,0,core、journey,exchange、g03_finance/services,20261213-162224-435433-journey、20261213-162510-181628-core,g03_finance/services,Examiner/core/g03_finance.py
+CORE-048,有效,有偏差,core,3,POS收银,现金改刷卡后交班钱箱未扣除原收款,3,0,0,0,core、journey,correction、g03_finance/cash_change,20261213-162224-435433-journey、20261213-162510-181628-core,g03_finance/cash_change,Examiner/core/g03_finance.py
+CORE-049,有效,有偏差,core,3,订单中心,更正收款的凭证未出现在小票对应账务凭证中,2,0,0,0,core、journey,correction、g03_finance/cash_change,20261213-162224-435433-journey、20261213-162510-181628-core,g03_finance/cash_change,Examiner/core/g03_finance.py
+CORE-050,有效,有偏差,core,3,财务总账,人工凭证冲销后明细账只剩镜像金额,2,0,0,0,core、journey,g03_finance/reverse、reversal,20261213-162224-435433-journey、20261213-162510-181628-core,g03_finance/reverse,Examiner/core/g03_finance.py
+CORE-051,有效,有偏差,core,3,财务总账,冲销凭证丢失门店往来单位及部门,1,0,0,0,core,g03_finance/reverse,20261213-162510-181628-core,g03_finance/reverse,Examiner/core/g03_finance.py
+CORE-052,有效,有偏差,core,3,财务总账,停用科目仍可通过早先保存的草稿过账,1,0,0,0,core,g03_finance/reverse,20261213-162510-181628-core,g03_finance/reverse,Examiner/core/g03_finance.py
+CORE-053,有效,有偏差,core,3,财务总账,日结后采购入库直接向已结账日期补记凭证,1,0,0,0,core,g03_finance/period,20261213-162510-181628-core,g03_finance/period,Examiner/core/g03_finance.py
+CORE-054,有效,有偏差,core,3,财务总账,未先反月结就能反日结,1,0,0,0,core,g03_finance/period,20261213-162510-181628-core,g03_finance/period,Examiner/core/g03_finance.py
+CORE-055,有效,有偏差,core,3,财务总账,营业日预览忽略月度结账状态,1,0,0,0,core,g03_finance/period,20261213-162510-181628-core,g03_finance/period,Examiner/core/g03_finance.py
+CORE-056,有效,有偏差,core,3,财务总账,同批两条收单记录可重复占用一笔付款,1,0,0,0,core,g03_finance/channel,20261213-162510-181628-core,g03_finance/channel,Examiner/core/g03_finance.py
+CORE-057,有效,有偏差,core,3,财务总账,负金额退款回单与原收款抵错方向,1,0,0,0,core,g03_finance/channel,20261213-162510-181628-core,g03_finance/channel,Examiner/core/g03_finance.py
+CORE-058,有效,有偏差,core,3,财务总账,同票双卡支付只匹配到最后一张卡,1,0,0,0,core,g03_finance/channel,20261213-162510-181628-core,g03_finance/channel,Examiner/core/g03_finance.py
+CORE-059,有效,有偏差,core,3,财务总账,多税率分栏使同一张发票被累计两次,2,0,0,0,core、journey,g03_finance/invoice、invoice,20261213-162224-435433-journey、20261213-162510-181628-core,g03_finance/invoice,Examiner/core/g03_finance.py
+CORE-060,有效,有偏差,core,3,财务总账,重复扫描同一采购小票会开出两倍金额,1,0,0,0,core,g03_finance/invoice,20261213-162510-181628-core,g03_finance/invoice,Examiner/core/g03_finance.py
+CORE-061,有效,有偏差,core,3,财务总账,合并发票部分冲减后剩余小票无法继续红冲,1,0,0,0,core,g03_finance/invoice,20261213-162510-181628-core,g03_finance/invoice,Examiner/core/g03_finance.py
+CORE-062,有效,有偏差,core,3,财务总账,费用退回重报后表头金额仍为初次申报值,3,0,0,0,core、journey,g03_finance/expense、staff-cost,20261213-162224-435433-journey、20261213-162510-181628-core,g03_finance/expense,Examiner/core/g03_finance.py
+CORE-063,有效,有偏差,core,4,会员中心,修改手机号与开户的重号处理不一致,1,0,0,0,core,g04_club/identities,20261213-162510-181628-core,g04_club/identities,Examiner/core/g04_club.py
+CORE-064,有效,有偏差,core,4,会员中心,换卡后旧介质还能按挂失恢复,1,0,0,0,core,g04_club/identities,20261213-162510-181628-core,g04_club/identities,Examiner/core/g04_club.py
+CORE-065,有效,有偏差,core,4,会员中心,排期生效的会籍等级提前启用,1,0,0,0,core,g04_club/identities,20261213-162510-181628-core,g04_club/identities,Examiner/core/g04_club.py
+CORE-066,有效,有偏差,core,4,会员中心,读入门店旧卡清单丢失补位零,1,0,0,0,core,g04_club/card_station,20261213-162510-181628-core,g04_club/card_station,Examiner/core/g04_club.py
+CORE-067,有效,有偏差,core,4,会员中心,旧卡余额从元转分时向下少记一分,1,0,0,0,core,g04_club/card_station,20261213-162510-181628-core,g04_club/card_station,Examiner/core/g04_club.py
+CORE-068,有效,有偏差,core,4,会员中心,电子会籍卡表导出后不能回指客户,1,0,0,0,core,g04_club/card_station,20261213-162510-181628-core,g04_club/card_station,Examiner/core/g04_club.py
+CORE-069,有效,有偏差,core,4,会员中心,连续转赠可以超过成员月度额度,3,0,0,0,core、journey,family-points、g04_club/household,20261213-162224-435433-journey、20261213-162510-181628-core,g04_club/household,Examiner/core/g04_club.py
+CORE-070,有效,有偏差,core,4,会员中心,移交组主后本人标识仍是原持有人,1,0,0,0,core,g04_club/household,20261213-162510-181628-core,g04_club/household,Examiner/core/g04_club.py
+CORE-071,有效,有偏差,core,4,会员中心,暂停使用的家庭成员积分计入共享可用额度,1,0,0,0,core,g04_club/household,20261213-162510-181628-core,g04_club/household,Examiner/core/g04_club.py
+CORE-072,有效,有偏差,core,4,会员中心,积分明细日期筛选漏最后一天的数据,1,0,0,0,core,g04_club/points,20261213-162510-181628-core,g04_club/points,Examiner/core/g04_club.py
+CORE-073,有效,有偏差,core,4,会员中心,到期日晨班清理提前收回当天可用的积分,1,0,0,0,core,g04_club/points,20261213-162510-181628-core,g04_club/points,Examiner/core/g04_club.py
+CORE-074,有效,有偏差,core,4,会员中心,合卡将三天内到期的积分全部延长到次年末,1,0,0,0,core,g04_club/merge,20261213-162510-181628-core,g04_club/merge,Examiner/core/g04_club.py
+CORE-075,有效,有偏差,core,4,会员中心,二次合卡后按最初会员号查询仍停在中间档案,1,0,0,0,core,g04_club/merge,20261213-162510-181628-core,g04_club/merge,Examiner/core/g04_club.py
+CORE-076,有效,有偏差,core,4,会员中心,撤销会员现金充值未恢复班次钱箱,2,0,0,0,core、journey,g04_club/wallet、topup-reversal,20261213-162224-435433-journey、20261213-162510-181628-core,g04_club/wallet,Examiner/core/g04_club.py
+CORE-077,有效,有偏差,core,4,会员中心,现金提现已记总账但不扣钱箱,2,0,0,0,core、journey,g04_club/wallet、purse-payout,20261213-162224-435433-journey、20261213-162510-181628-core,g04_club/wallet,Examiner/core/g04_club.py
+CORE-078,有效,有偏差,core,4,会员中心,多人份预约按笔数而非份数消耗限额,1,0,0,0,core,g04_club/rewards,20261213-162510-181628-core,g04_club/rewards,Examiner/core/g04_club.py
+CORE-079,有效,有偏差,core,4,会员中心,取消多份预约只返还一份活动库存,2,0,0,0,core、journey,award-cancel、g04_club/rewards,20261213-162224-435433-journey、20261213-162510-181628-core,g04_club/rewards,Examiner/core/g04_club.py
+CORE-080,有效,有偏差,core,4,促销引擎,限领当日起1天的优惠券可用至次日,1,0,0,0,core,g04_club/certificates,20261213-162510-181628-core,g04_club/certificates,Examiner/core/g04_club.py
+CORE-081,有效,有偏差,core,4,促销引擎,主动撤回未用券后占用的活动名额没有释放,1,0,0,0,core,g04_club/certificates,20261213-162510-181628-core,g04_club/certificates,Examiner/core/g04_club.py
+CORE-082,有效,有偏差,core,4,促销引擎,单次定向投放越过整场活动总额度,2,0,0,0,core、journey,g04_club/certificates、segment-delivery,20261213-162224-435433-journey、20261213-162510-181628-core,g04_club/certificates,Examiner/core/g04_club.py
+CORE-083,有效,有偏差,core,4,促销引擎,转赠受领人可同时持有超过个人上限的券,1,0,0,0,core,g04_club/certificates,20261213-162510-181628-core,g04_club/certificates,Examiner/core/g04_club.py
+CORE-084,有效,有偏差,core,4,促销引擎,夜班延续至次晨的优惠在营业时段内没有生效,1,0,0,0,core,g04_promos/lunch_window,20261213-162510-181628-core,g04_promos/lunch_window,Examiner/core/g04_promos.py
+CORE-085,有效,有偏差,core,4,促销引擎,相同货号分次扫码不能享第二件折扣,1,0,0,0,core,g04_promos/lunch_window,20261213-162510-181628-core,g04_promos/lunch_window,Examiner/core/g04_promos.py
+CORE-086,有效,有偏差,core,4,促销引擎,可叠加比例活动仍对立减前金额计算,1,0,0,0,core,g04_promos/stackable,20261213-162510-181628-core,g04_promos/stackable,Examiner/core/g04_promos.py
+CORE-087,有效,有偏差,core,4,促销引擎,组合商品专享折让分到组合以外的饮料行,1,0,0,0,core,g04_promos/stackable,20261213-162510-181628-core,g04_promos/stackable,Examiner/core/g04_promos.py
+CORE-088,有效,有偏差,core,4,促销引擎,退掉未参加活动的商品仍返还乳品促销预算,1,0,0,0,core,g04_promos/benefits_after_return,20261213-162510-181628-core,g04_promos/benefits_after_return,Examiner/core/g04_promos.py
+CORE-089,有效,有偏差,core,4,促销引擎,首笔订单全退仍消耗会员使用机会,1,0,0,0,core,g04_promos/benefits_after_return,20261213-162510-181628-core,g04_promos/benefits_after_return,Examiner/core/g04_promos.py
+CORE-090,有效,有偏差,core,4,会员中心,分批退完订单仍有抵用积分未返,2,0,0,0,core、journey,g04_promos/points_restore、point-cycle,20261213-162224-435433-journey、20261213-162510-181628-core,g04_promos/points_restore,Examiner/core/g04_promos.py
+CORE-091,有效,有偏差,core,4,会员中心,多次退款分别按实付整数元追回奖励，未冲净原奖励,2,0,0,0,core、journey,g04_promos/points_restore、point-cycle,20261213-162224-435433-journey、20261213-162510-181628-core,g04_promos/points_restore,Examiner/core/g04_promos.py
+CORE-092,有效,有偏差,core,4,会员中心,购物加赠积分全退后没有按活动出处冲减,1,0,0,0,core,g04_promos/points_restore,20261213-162510-181628-core,g04_promos/points_restore,Examiner/core/g04_promos.py
+CORE-093,有效,有偏差,core,4,促销引擎,全额返还券重新可用但已用订单笔数仍非零,2,0,0,0,core、journey,coupon-roundtrip、g04_promos/expiry_cohort,20261213-162224-435433-journey、20261213-162510-181628-core,g04_promos/expiry_cohort,Examiner/core/g04_promos.py
+CORE-094,有效,有偏差,core,4,会员中心,全部退货会员仍被归入有净消费的品类客群,2,0,0,0,core、journey,coupon-roundtrip、g04_promos/expiry_cohort,20261213-162224-435433-journey、20261213-162510-181628-core,g04_promos/expiry_cohort,Examiner/core/g04_promos.py
+CORE-095,有效,有偏差,core,5,门店联网,迟到的退货回执使总部多抵一次营业额,3,0,0,0,core、journey,g05_exchange/late_confirmation、late-refund,20261213-162224-435433-journey、20261213-162510-181628-core,g05_exchange/late_confirmation,Examiner/core/g05_exchange.py
+CORE-096,有效,有偏差,core,5,门店联网,原始发票晚于退货重送会恢复为已付款,3,0,0,0,core、journey,g05_exchange/late_sale、sale-resend,20261213-162224-435433-journey、20261213-162510-181628-core,g05_exchange/late_sale,Examiner/core/g05_exchange.py
+CORE-097,有效,有偏差,core,5,收购兼容,景福联营交接表头比实收明细多3.7%,2,0,0,0,core、journey,g05_exchange/gross_up、legacy-daybook,20261213-162224-435433-journey、20261213-162510-181628-core,g05_exchange/gross_up,Examiner/core/g05_exchange.py
+CORE-098,有效,有偏差,core,5,财务总账,联营会计导入外部商户实收单据时凭空减少到款,2,0,0,0,core、journey,g05_exchange/gross_up、legacy-daybook,20261213-162224-435433-journey、20261213-162510-181628-core,g05_exchange/gross_up,Examiner/core/g05_exchange.py
+CORE-099,有效,有偏差,core,5,门店联网,单笔退货优先交接后不再参与稍后抵达的销售汇总,2,0,0,0,core、journey,g05_exchange/refund_first、late-cross-return,20261213-162224-435433-journey、20261213-162510-181628-core,g05_exchange/refund_first,Examiner/core/g05_exchange.py
+CORE-100,有效,有偏差,core,5,门店联网,重印回单被记作新增交接单,2,0,0,0,core、journey,g05_exchange/lost_slip、sale-resend,20261213-162224-435433-journey、20261213-162510-181628-core,g05_exchange/lost_slip,Examiner/core/g05_exchange.py
+CORE-101,有效,有偏差,core,5,门店联网,同一批次的两次总部发价被识别为门店自主改价,2,0,0,0,core、journey,branch-price、g05_exchange/price_amendment,20261213-162224-435433-journey、20261213-162510-181628-core,g05_exchange/price_amendment,Examiner/core/g05_exchange.py
+CORE-102,有效,有偏差,core,5,门店联网,同一网点采集次仓覆盖主仓的库存基线,2,0,0,0,core、journey,g05_exchange/snapshots、warehouse-snapshot,20261213-162224-435433-journey、20261213-162510-181628-core,g05_exchange/snapshots,Examiner/core/g05_exchange.py
+CORE-103,有效,有偏差,core,5,门店联网,待复盘期间再次联机产生两份同版盘差单,2,0,0,0,core、journey,g05_exchange/stockcopy、while-counting,20261213-162224-435433-journey、20261213-162510-181628-core,g05_exchange/stockcopy,Examiner/core/g05_exchange.py
+CORE-104,有效,有偏差,core,5,门店联网,复核旧版冲突时覆盖后续零售出库,2,0,0,0,core、journey,g05_exchange/stockcopy、while-counting,20261213-162224-435433-journey、20261213-162510-181628-core,g05_exchange/stockcopy,Examiner/core/g05_exchange.py
+CORE-105,有效,有偏差,core,5,门店联网,门店联网报表将质检暂扣量列为可售,2,0,0,0,core、journey,cold-shelf、g05_exchange/cold_chain,20261213-162224-435433-journey、20261213-162510-181628-core,g05_exchange/cold_chain,Examiner/core/g05_exchange.py
+CORE-106,有效,有偏差,core,5,门店联网,两单一箱只取回首份回执即整箱结清,2,0,0,0,core、journey,g05_exchange/parcel、relay-box,20261213-162224-435433-journey、20261213-162510-181628-core,g05_exchange/parcel,Examiner/core/g05_exchange.py
+CORE-107,有效,有偏差,core,5,门店联网,周转箱交接累计回单将上批已处理的单据重复登记,2,0,0,0,core、journey,g05_exchange/parcel、relay-box,20261213-162224-435433-journey、20261213-162510-181628-core,g05_exchange/parcel,Examiner/core/g05_exchange.py
+CORE-108,有效,有偏差,core,5,门店联网,总部答复补件时门店多出一件孤立的往来函,3,0,0,0,core、journey,branch-followup、g05_exchange/mail_roundtrip,20261213-162224-435433-journey、20261213-162510-181628-core,g05_exchange/mail_roundtrip,Examiner/core/g05_exchange.py
+CORE-109,有效,有偏差,core,5,门店联网,异店代收周转箱后营运中心将函电挂在中转站,2,0,0,0,core、journey,g05_exchange/receipt_by_van、relay-box,20261213-162224-435433-journey、20261213-162510-181628-core,g05_exchange/receipt_by_van,Examiner/core/g05_exchange.py
+CORE-110,有效,有偏差,core,5,收购兼容,旧周转箱静默改写新商户登记名称,1,0,0,0,core,g05_exchange/receipt_by_van,20261213-162510-181628-core,g05_exchange/receipt_by_van,Examiner/core/g05_exchange.py
+CORE-111,有效,有偏差,core,5,设备管理,终端超时后按重试出现两份成功的签购回单,1,0,0,0,core,g05_devices/gateway_slow,20261213-162510-181628-core,g05_devices/gateway_slow,Examiner/core/g05_devices.py
+CORE-112,有效,有偏差,core,5,设备管理,撤销结果经查询确认后原签购仍是成功,1,0,0,0,core,g05_devices/pending_cancel,20261213-162510-181628-core,g05_devices/pending_cancel,Examiner/core/g05_devices.py
+CORE-113,有效,有偏差,core,5,设备管理,分柜受理两份退款时未预留待签收金额,1,0,0,0,core,g05_devices/two_adjustments,20261213-162510-181628-core,g05_devices/two_adjustments,Examiner/core/g05_devices.py
+CORE-114,有效,有偏差,core,5,设备管理,连续两单引用同一张终端回单后首单失去反查关联,1,0,0,0,core,g05_devices/attestation,20261213-162510-181628-core,g05_devices/attestation,Examiner/core/g05_devices.py
+CORE-115,有效,有偏差,core,5,设备管理,刷卡回执可被记为扫码钱包收款,1,0,0,0,core,g05_devices/attestation,20261213-162510-181628-core,g05_devices/attestation,Examiner/core/g05_devices.py
+CORE-116,有效,有偏差,core,5,设备管理,撤销的同日签购仍产生手续费,1,0,0,0,core,g05_devices/cancel_fee,20261213-162510-181628-core,g05_devices/cancel_fee,Examiner/core/g05_devices.py
+CORE-117,有效,有偏差,core,5,设备管理,补打旧票改用迁柜后的新门店信息,1,0,0,0,core,g05_devices/equipment,20261213-162510-181628-core,g05_devices/equipment,Examiner/core/g05_devices.py
+CORE-118,有效,有偏差,core,5,设备管理,打印纸注明补打但存根记录为首联,1,0,0,0,core,g05_devices/equipment,20261213-162510-181628-core,g05_devices/equipment,Examiner/core/g05_devices.py
+CORE-119,有效,有偏差,core,5,设备管理,已实际出纸但回执未取的任务可无作废记录直接取消,1,0,0,0,core,g05_devices/post_print,20261213-162510-181628-core,g05_devices/post_print,Examiner/core/g05_devices.py
+CORE-120,有效,有偏差,core,5,设备管理,商品仅更名时秤台快捷键下载后仍显示旧品名,1,0,0,0,core,g05_devices/old_buttons,20261213-162510-181628-core,g05_devices/old_buttons,Examiner/core/g05_devices.py
+CORE-121,有效,有偏差,core,5,设备管理,重新指定商品秤键后旧PLU继续占用,1,0,0,0,core,g05_devices/old_buttons,20261213-162510-181628-core,g05_devices/old_buttons,Examiner/core/g05_devices.py
+CORE-122,有效,有偏差,core,5,设备管理,秤签按相同包装倍数补扫时只记一份,1,0,0,0,core,g05_devices/markdown,20261213-162510-181628-core,g05_devices/markdown,Examiner/core/g05_devices.py
+CORE-123,有效,有偏差,core,5,设备管理,已贴价的鲜果过收银台后按改价后的高价结账,1,0,0,0,core,g05_devices/markdown,20261213-162510-181628-core,g05_devices/markdown,Examiner/core/g05_devices.py
+CORE-124,有效,有偏差,core,5,设备管理,手持机连续扫描日志丢掉登录的操作员,1,0,0,0,core,g05_devices/shift_operator,20261213-162510-181628-core,g05_devices/shift_operator,Examiner/core/g05_devices.py
+CORE-125,有效,有偏差,core,6,电商履约,已付款订单改约不释放原时段名额,2,0,0,0,core、journey,delivery-shift、g06_online/shift_route,20261213-162224-435433-journey、20261213-162510-181628-core,g06_online/shift_route,Examiner/core/g06_online.py
+CORE-126,有效,有偏差,core,6,电商履约,同城续重不足一档时漏记最后一档,2,0,0,0,core、journey,chilled-rate、g06_online/tariff,20261213-162224-435433-journey、20261213-162510-181628-core,g06_online/tariff,Examiner/core/g06_online.py
+CORE-127,有效,有偏差,core,6,电商履约,达额只免首重却连同超重费一起免除,2,0,0,0,core、journey,chilled-rate、g06_online/tariff,20261213-162224-435433-journey、20261213-162510-181628-core,g06_online/tariff,Examiner/core/g06_online.py
+CORE-128,有效,有偏差,core,6,电商履约,专柜运价表到期当日已无法试算,1,0,0,0,core,g06_online/tariff,20261213-162510-181628-core,g06_online/tariff,Examiner/core/g06_online.py
+CORE-129,有效,有偏差,core,6,电商履约,付款成功后仍按未付款时限自动释放商品,1,0,0,0,core,g06_online/expired,20261213-162510-181628-core,g06_online/expired,Examiner/core/g06_online.py
+CORE-130,有效,有偏差,core,6,电商履约,已交承运商的订单事后改址只更新商城,1,0,0,0,core,g06_online/wrong_address,20261213-162510-181628-core,g06_online/wrong_address,Examiner/core/g06_online.py
+CORE-131,有效,有偏差,core,6,电商履约,顾客尚未收到通知时换柜，待发短信仍引导去旧柜,1,0,0,0,core,g06_online/pickup_counter,20261213-162510-181628-core,g06_online/pickup_counter,Examiner/core/g06_online.py
+CORE-132,有效,有偏差,core,6,电商履约,更正自提联系人未修改柜台持有的代收登记,1,0,0,0,core,g06_online/pickup_counter,20261213-162510-181628-core,g06_online/pickup_counter,Examiner/core/g06_online.py
+CORE-133,有效,有偏差,core,6,电商履约,五袋五千克大米被装入一个额定18kg的箱子,1,0,0,0,core,g06_online/box_labels,20261213-162510-181628-core,g06_online/box_labels,Examiner/core/g06_online.py
+CORE-134,有效,有偏差,core,6,电商履约,封箱后重新装箱丢失原封签核销记录,1,0,0,0,core,g06_online/box_labels,20261213-162510-181628-core,g06_online/box_labels,Examiner/core/g06_online.py
+CORE-135,有效,有偏差,core,6,电商履约,不同营业厅的短信平台流水相同，回执发给最新一单,1,0,0,0,core,g06_online/channel_receipts,20261213-162510-181628-core,g06_online/channel_receipts,Examiner/core/g06_online.py
+CORE-136,有效,有偏差,core,6,电商履约,同日来电单号相同，第二家门店收到第一家的实单,1,0,0,0,core,g06_online/same_channel,20261213-162510-181628-core,g06_online/same_channel,Examiner/core/g06_online.py
+CORE-137,有效,有偏差,core,6,电商履约,两仓分别备货却共用一个主仓冷藏箱,1,0,0,0,core,g06_online/co_load,20261213-162510-181628-core,g06_online/co_load,Examiner/core/g06_online.py
+CORE-138,有效,有偏差,core,6,电商履约,已发车和已送达占位被忽略，主管可把当班容量调成负余量,1,0,0,0,core,g06_online/shift_capacity,20261213-162510-181628-core,g06_online/shift_capacity,Examiner/core/g06_online.py
+CORE-139,有效,有偏差,core,6,电商履约,切换下单门店后沿用旧店选择的时段仍能成交,1,0,0,0,core,g06_online/same_store_slot,20261213-162510-181628-core,g06_online/same_store_slot,Examiner/core/g06_online.py
+CORE-140,有效,有偏差,core,6,任务调度,门店切换后快报沿用上一家营业网点,1,0,0,0,core,g06_dispatch/branch_report,20261213-162510-181628-core,g06_dispatch/branch_report,Examiner/core/g06_dispatch.py
+CORE-141,有效,有偏差,core,6,任务调度,制卡异常使同一工作机下一份未税价由四舍五入变为截尾,1,0,0,0,core,g06_dispatch/conversion,20261213-162510-181628-core,g06_dispatch/conversion,Examiner/core/g06_dispatch.py
+CORE-142,有效,有偏差,core,6,任务调度,同一批两份价目表都送到最后登记的柜组,1,0,0,0,core,g06_dispatch/notices,20261213-162510-181628-core,g06_dispatch/notices,Examiner/core/g06_dispatch.py
+CORE-143,有效,有偏差,core,6,任务调度,撤销待复核报表后工作机又将其发布为完成,1,0,0,0,core,g06_dispatch/cancelled,20261213-162510-181628-core,g06_dispatch/cancelled,Examiner/core/g06_dispatch.py
+CORE-144,有效,有偏差,core,6,任务调度,旧复核回条可确认同一任务重试后换过的附件,1,0,0,0,core,g06_dispatch/previous_confirmation,20261213-162510-181628-core,g06_dispatch/previous_confirmation,Examiner/core/g06_dispatch.py
+CORE-145,有效,有偏差,core,6,任务调度,离线设备没有接受副本，主任务却标记分送成功,1,0,0,0,core,g06_dispatch/queued_copy,20261213-162510-181628-core,g06_dispatch/queued_copy,Examiner/core/g06_dispatch.py
+CORE-146,有效,有偏差,core,6,任务调度,前一班的旧价目表迟到覆盖现行新版,1,0,0,0,core,g06_dispatch/older,20261213-162510-181628-core,g06_dispatch/older,Examiner/core/g06_dispatch.py
+CORE-147,有效,有偏差,core,6,任务调度,次日才生效的高优先级作业挡住当班可执行任务,1,0,0,0,core,g06_dispatch/bypass,20261213-162510-181628-core,g06_dispatch/bypass,Examiner/core/g06_dispatch.py
+CORE-148,有效,有偏差,core,6,任务调度,紧急查仓依赖的低优先级供价单一直排在普通快报后,1,0,0,0,core,g06_dispatch/precedence,20261213-162510-181628-core,g06_dispatch/precedence,Examiner/core/g06_dispatch.py
+CORE-149,有效,有偏差,core,6,任务调度,跨通道前置完成后下一项仍需人工再派一次,1,0,0,0,core,g06_dispatch/lost_wake,20261213-162510-181628-core,g06_dispatch/lost_wake,Examiner/core/g06_dispatch.py
+CORE-150,有效,有偏差,core,6,任务调度,长期排队的夜班任务每次刷新估时就丢失等待资历,1,0,0,0,core,g06_dispatch/starvation,20261213-162510-181628-core,g06_dispatch/starvation,Examiner/core/g06_dispatch.py
+CORE-151,有效,有偏差,core,6,任务调度,断网重试反复取回同一作业，超过预算也不让出通道,1,0,0,0,core,g06_dispatch/retry_loop,20261213-162510-181628-core,g06_dispatch/retry_loop,Examiner/core/g06_dispatch.py
+CORE-152,有效,有偏差,core,6,任务调度,调价审批退回后零售台仍执行被拒的调整,1,0,0,0,core,g06_handover/signoff,20261213-162510-181628-core,g06_handover/signoff,Examiner/core/g06_handover.py
+CORE-153,有效,有偏差,core,6,任务调度,已出纸的价签任务等待领用签字时换班重开又出一份,1,0,0,0,core,g06_handover/shift_change,20261213-162510-181628-core,g06_handover/shift_change,Examiner/core/g06_handover.py
+CORE-154,有效,有偏差,core,6,任务调度,两班交接单互挂前置后两份任务都不再能领取,1,0,0,0,core,g06_handover/dependencies,20261213-162510-181628-core,g06_handover/dependencies,Examiner/core/g06_handover.py
+CORE-155,有效,有偏差,core,6,任务调度,已取消的前置单使后项一直处于可排队状态,1,0,0,0,core,g06_handover/change_slot,20261213-162510-181628-core,g06_handover/change_slot,Examiner/core/g06_handover.py
+CORE-156,有效,有偏差,core,6,任务调度,手工派发超出积压数的空名额会执行以后临时新增的任务,1,0,0,0,core,g06_handover/carry,20261213-162510-181628-core,g06_handover/carry,Examiner/core/g06_handover.py
+CORE-157,有效,有偏差,core,6,任务调度,整批手工取消仍向主管显示已成功完成,1,0,0,0,core,g06_handover/cancelled_batch,20261213-162510-181628-core,g06_handover/cancelled_batch,Examiner/core/g06_handover.py
+CORE-158,有效,有偏差,core,6,任务调度,本次同步单量沿用开业以来全部传送累计,1,0,0,0,core,g06_handover/delivery,20261213-162510-181628-core,g06_handover/delivery,Examiner/core/g06_handover.py
+CORE-159,有效,有偏差,core,6,任务调度,派工前取消再恢复被计算成一次失败后重试,1,0,0,0,core,g06_handover/empty_work,20261213-162510-181628-core,g06_handover/empty_work,Examiner/core/g06_handover.py
+CORE-160,有效,有偏差,core,6,任务调度,隔周一例行盘点被排成每周执行,2,0,0,0,core、journey,close-calendar、g06_handover/calendar,20261213-162224-435433-journey、20261213-162510-181628-core,g06_handover/calendar,Examiner/core/g06_handover.py
+CORE-161,有效,有偏差,core,6,任务调度,月底作业经过二月后永久提前到28日,2,0,0,0,core、journey,close-calendar、g06_handover/calendar,20261213-162224-435433-journey、20261213-162510-181628-core,g06_handover/calendar,Examiner/core/g06_handover.py
+CORE-162,有效,有偏差,core,6,任务调度,有效期内没有匹配班次的短期委托到期后仍占用活动队列,1,0,0,0,core,g06_handover/closed_plan,20261213-162510-181628-core,g06_handover/closed_plan,Examiner/core/g06_handover.py
+CORE-163,有效,有偏差,core,6,任务调度,启用已派发的一次性作业会再派同一时点的任务,1,0,0,0,core,g06_handover/reopen_plan,20261213-162510-181628-core,g06_handover/reopen_plan,Examiner/core/g06_handover.py
+CORE-164,有效,有偏差,core,6,收购兼容,旧式交接台反选已办作业并漏掉待办,2,0,0,0,core、journey,g06_cards/old_version、night-handoff,20261213-162224-435433-journey、20261213-162510-181628-core,g06_cards/old_version,Examiner/core/g06_cards.py
+CORE-165,有效,有偏差,core,6,任务调度,纸面编号去掉前导零导致前置作业关系失效,1,0,0,0,core,g06_cards/preserve,20261213-162510-181628-core,g06_cards/preserve,Examiner/core/g06_cards.py
+CORE-166,有效,有偏差,core,6,任务调度,抄表顺序倒排后前项编号在下一行时丢失,1,0,0,0,core,g06_cards/reverse_order,20261213-162510-181628-core,g06_cards/reverse_order,Examiner/core/g06_cards.py
+CORE-167,有效,有偏差,core,6,任务调度,异地交接台领取松港作业后错误查江湾营业额,3,0,0,0,core、journey,g06_cards/remit、remote-price-card,20261213-162224-435433-journey、20261213-162510-181628-core,g06_cards/remit,Examiner/core/g06_cards.py
+CORE-168,有效,有偏差,core,6,任务调度,合作方提供的待确认记录被直接计入待派发作业,1,0,0,0,core,g06_cards/old_note,20261213-162510-181628-core,g06_cards/old_note,Examiner/core/g06_cards.py
+CORE-169,有效,有偏差,core,6,城市配送,凌晨班次与上一日夜班重叠却仍可派同一人车,1,0,0,0,core,g06_logistics/midnight,20261213-162510-181628-core,g06_logistics/midnight,Examiner/core/g06_logistics.py
+CORE-170,有效,有偏差,core,6,城市配送,已撤回驾驶员排班仍能驱动原车班发车,1,0,0,0,core,g06_logistics/roster_cancel,20261213-162510-181628-core,g06_logistics/roster_cancel,Examiner/core/g06_logistics.py
+CORE-171,有效,有偏差,core,6,城市配送,近十公里单程被装入总续航十二公里车辆,1,0,0,0,core,g06_logistics/reach,20261213-162510-181628-core,g06_logistics/reach,Examiner/core/g06_logistics.py
+CORE-172,有效,有偏差,core,6,城市配送,手调出发时间绕过到岗时刻,1,0,0,0,core,g06_logistics/reach,20261213-162510-181628-core,g06_logistics/reach,Examiner/core/g06_logistics.py
+CORE-173,有效,有偏差,core,6,城市配送,改派外包驾驶员和车辆后仍由自营车队结算,1,0,0,0,core,g06_logistics/handoff,20261213-162510-181628-core,g06_logistics/handoff,Examiner/core/g06_logistics.py
+CORE-174,有效,有偏差,core,6,城市配送,编班后复核片区坐标没有进入最新行车单,1,0,0,0,core,g06_logistics/handoff,20261213-162510-181628-core,g06_logistics/handoff,Examiner/core/g06_logistics.py
+CORE-175,有效,有偏差,core,6,城市配送,已装车后撤班将原单释放却未退回周转箱,1,0,0,0,core,g06_logistics/handoff,20261213-162510-181628-core,g06_logistics/handoff,Examiner/core/g06_logistics.py
+CORE-176,有效,有偏差,core,6,城市配送,两台手持终端独立起号时第二台到站记录被误去重,1,0,0,0,core,g06_logistics/handsets,20261213-162510-181628-core,g06_logistics/handsets,Examiner/core/g06_logistics.py
+CORE-177,有效,有偏差,core,6,城市配送,回场未手填里程时默认只算去程,3,0,0,0,core、journey,g06_logistics/odometer、part-delivery、second-visit,20261213-162224-435433-journey、20261213-162510-181628-core,g06_logistics/odometer,Examiner/core/g06_logistics.py
+CORE-178,有效,有偏差,core,6,城市配送,配送员登记的实际签收人没有传给商城交接凭据,2,0,0,0,core、journey,g06_logistics/odometer、second-visit,20261213-162224-435433-journey、20261213-162510-181628-core,g06_logistics/odometer,Examiner/core/g06_logistics.py
+CORE-179,有效,有偏差,core,6,城市配送,双温区各自一号探头同一时刻采样丢了一条,1,0,0,0,core,g06_logistics/thermograph,20261213-162510-181628-core,g06_logistics/thermograph,Examiner/core/g06_logistics.py
+CORE-180,有效,有偏差,core,6,城市配送,两次测量间按末次记录回填，温区超限时长错位,1,0,0,0,core,g06_logistics/thermograph,20261213-162510-181628-core,g06_logistics/thermograph,Examiner/core/g06_logistics.py
+CORE-181,有效,有偏差,core,6,城市配送,履约超时扣费被保底补差全额抵消,1,0,0,0,core,g06_logistics/floor,20261213-162510-181628-core,g06_logistics/floor,Examiner/core/g06_logistics.py
+CORE-182,有效,有偏差,core,6,城市配送,承运商同意全额免单仍入应付原金额,1,0,0,0,core,g06_logistics/floor,20261213-162510-181628-core,g06_logistics/floor,Examiner/core/g06_logistics.py
+CORE-183,有效,有偏差,core,6,城市配送,从草稿移出一趟后原价和扣款仍包括被移出的费用,1,0,0,0,core,g06_logistics/invoice,20261213-162510-181628-core,g06_logistics/invoice,Examiner/core/g06_logistics.py
+CORE-184,有效,有偏差,core,6,城市配送,尚未出发前撤销的车班被当作首次投递,1,0,0,0,core,g06_logistics/redelivery,20261213-162510-181628-core,g06_logistics/redelivery,Examiner/core/g06_logistics.py
+CORE-185,有效,有偏差,core,6,电商履约,分别指定仓库与包装要求的同款商品被合并到首项,1,0,0,0,core,g06_storefront/shopping,20261213-162510-181628-core,g06_storefront/shopping,Examiner/core/g06_storefront.py
+CORE-186,有效,有偏差,core,6,电商履约,合并清单时暂不结算的明细从可操作清单消失,1,0,0,0,core,g06_storefront/shopping,20261213-162510-181628-core,g06_storefront/shopping,Examiner/core/g06_storefront.py
+CORE-187,有效,有偏差,core,6,电商履约,旧版提交虽提示版本冲突，中心已产生待付款订单,4,0,0,0,core、journey,basket-update、g06_storefront/shopping,20261213-162224-435433-journey、20261213-162510-181628-core,g06_storefront/shopping,Examiner/core/g06_storefront.py
+CORE-188,有效,有偏差,core,6,电商履约,停用的旧地址仍被未提交的清单自动带入配送订单,1,0,0,0,core,g06_storefront/contacts,20261213-162510-181628-core,g06_storefront/contacts,Examiner/core/g06_storefront.py
+CORE-189,有效,有偏差,core,6,电商履约,停用全部地址后重建首个地址没有设为默认,1,0,0,0,core,g06_storefront/contacts,20261213-162510-181628-core,g06_storefront/contacts,Examiner/core/g06_storefront.py
+CORE-190,有效,有偏差,core,6,电商履约,默认地址变更用途后同一类型同时出现两个首选,1,0,0,0,core,g06_storefront/contacts,20261213-162510-181628-core,g06_storefront/contacts,Examiner/core/g06_storefront.py
+CORE-191,有效,有偏差,core,6,电商履约,同一会员异店收藏相同商品，后一家没有常购项,1,0,0,0,core,g06_storefront/contacts,20261213-162510-181628-core,g06_storefront/contacts,Examiner/core/g06_storefront.py
+CORE-192,有效,有偏差,core,6,电商履约,揽件后仍能为同一件在途商品发起第二份售后单,1,0,0,0,core,g06_storefront/collection,20261213-162510-181628-core,g06_storefront/collection,Examiner/core/g06_storefront.py
+CORE-193,有效,有偏差,core,6,电商履约,售后单撤销后取件预约仍然待执行,1,0,0,0,core,g06_storefront/collection,20261213-162510-181628-core,g06_storefront/collection,Examiner/core/g06_storefront.py
+CORE-194,有效,有偏差,core,6,电商履约,已在另一售后单占用的商品仍可原单复议，余额为负,1,0,0,0,core,g06_storefront/collection,20261213-162510-181628-core,g06_storefront/collection,Examiner/core/g06_storefront.py
+CORE-195,有效,有偏差,core,6,电商履约,指定实收明细时，漏送的第二件仍被按足额验收入库,1,0,0,0,core,g06_storefront/inspection,20261213-162510-181628-core,g06_storefront/inspection,Examiner/core/g06_storefront.py
+CORE-196,有效,有偏差,core,6,电商履约,同一售出行分别登记待验与破损，线上售后付款明细合计超出退款,1,0,0,0,core,g06_storefront/inspection,20261213-162510-181628-core,g06_storefront/inspection,Examiner/core/g06_storefront.py
+CORE-197,有效,有偏差,core,6,仓储管理,分区手持机首条行号相同，第二人的拣货未入账,1,0,0,0,core,g06_picking/radio,20261213-162510-181628-core,g06_picking/radio,Examiner/core/g06_picking.py
+CORE-198,有效,有偏差,core,6,仓储管理,库区结段后允许退回实物，但任务仍显示全部完成,1,0,0,0,core,g06_picking/radio,20261213-162510-181628-core,g06_picking/radio,Examiner/core/g06_picking.py
+CORE-199,有效,有偏差,core,6,仓储管理,剔除临时改约订单后波次待拣列表仍计入撤单,1,0,0,0,core,g06_picking/radio,20261213-162510-181628-core,g06_picking/radio,Examiner/core/g06_picking.py
+CORE-200,有效,有偏差,core,6,仓储管理,拆掉封签后旧复核结果仍可驱动出库,1,0,0,0,core,g06_picking/check,20261213-162510-181628-core,g06_picking/check,Examiner/core/g06_picking.py
+CORE-201,有效,有偏差,core,6,仓储管理,撤回整批后在用周转箱和待办缺货单游离,1,0,0,0,core,g06_picking/check,20261213-162510-181628-core,g06_picking/check,Examiner/core/g06_picking.py
+CORE-202,有效,有偏差,core,6,仓储管理,主管核准换架并照新格实拣，出库记录仍然扣原批次货位,1,0,0,0,core,g06_picking/replace_lot,20261213-162510-181628-core,g06_picking/replace_lot,Examiner/core/g06_picking.py
+CORE-203,有效,有偏差,core,6,电商履约,服务台批准延迟取件，巡查仍按旧时间清出逾期件,1,0,0,0,core,g06_picking/reservations,20261213-162510-181628-core,g06_picking/reservations,Examiner/core/g06_picking.py
+CORE-204,有效,有偏差,core,6,电商履约,客户转点后原服务台还能叫到已移走的寄存单,1,0,0,0,core,g06_picking/reservations,20261213-162510-181628-core,g06_picking/reservations,Examiner/core/g06_picking.py
+CORE-205,有效,有偏差,core,6,电商履约,部分取出后将余货转回再寄存，已领取的箱子也重新占格,1,0,0,0,core,g06_picking/boxes,20261213-162510-181628-core,g06_picking/boxes,Examiner/core/g06_picking.py
+CORE-206,有效,有偏差,core,6,电商履约,已领走的商品仍排在叫号队首，影响后续接待,1,0,0,0,core,g06_picking/boxes,20261213-162510-181628-core,g06_picking/boxes,Examiner/core/g06_picking.py
+CORE-207,有效,有偏差,core,7,外汇牌价,撤销第二版报价后没有恢复当天上一有效版本,1,0,0,0,core,g07_rates/revisions,20261213-162510-181628-core,g07_rates/revisions,Examiner/core/g07_rates.py
+CORE-208,有效,有偏差,core,7,外汇牌价,较早的待审版在新版发布后补签，留下同日两条有效价,1,0,0,0,core,g07_rates/revisions,20261213-162510-181628-core,g07_rates/revisions,Examiner/core/g07_rates.py
+CORE-209,有效,有偏差,core,7,外汇牌价,分行指定不同到账币别的试算表直接累加分与日元,1,0,0,0,core,g07_rates/revisions,20261213-162510-181628-core,g07_rates/revisions,Examiner/core/g07_rates.py
+CORE-210,有效,有偏差,core,7,外汇牌价,同日营业与合并两种日元价被当成重复行,1,0,0,0,core,g07_rates/imports,20261213-162510-181628-core,g07_rates/imports,Examiner/core/g07_rates.py
+CORE-211,有效,有偏差,core,7,外汇牌价,已归档的百日元牌价再转入后金额缩小百倍,1,0,0,0,core,g07_rates/imports,20261213-162510-181628-core,g07_rates/imports,Examiner/core/g07_rates.py
+CORE-212,有效,有偏差,core,7,外汇牌价,未确认的无效行尚待更正，已转入的批次被标为全部办结,1,0,0,0,core,g07_rates/imports,20261213-162510-181628-core,g07_rates/imports,Examiner/core/g07_rates.py
+CORE-213,有效,有偏差,core,7,外汇牌价,审核刷卡业务报价后，同一天的现金牌被收回,1,0,0,0,core,g07_rates/publications,20261213-162510-181628-core,g07_rates/publications,Examiner/core/g07_rates.py
+CORE-214,有效,有偏差,core,7,外汇牌价,已签发的明日价牌可用于当前锁价承诺,1,0,0,0,core,g07_rates/publications,20261213-162510-181628-core,g07_rates/publications,Examiner/core/g07_rates.py
+CORE-215,有效,有偏差,core,7,资金中心,锁价分两次提用完毕，累计兑付额超过整单承诺,1,0,0,0,core,g07_rates/contracts,20261213-162510-181628-core,g07_rates/contracts,Examiner/core/g07_rates.py
+CORE-216,有效,有偏差,core,7,资金中心,办理原单回退后已明确撤销的锁价重新可用,1,0,0,0,core,g07_rates/contracts,20261213-162510-181628-core,g07_rates/contracts,Examiner/core/g07_rates.py
+CORE-217,有效,有偏差,core,7,资金中心,总部使用世界时给出的有效期在东八区提前失效,1,0,0,0,core,g07_rates/contracts,20261213-162510-181628-core,g07_rates/contracts,Examiner/core/g07_rates.py
+CORE-218,有效,有偏差,core,7,集团结算,重新选择期间均价后重制月结仍沿用期末方式,1,0,0,0,core,g07_rates/month,20261213-162510-181628-core,g07_rates/month,Examiner/core/g07_rates.py
+CORE-219,有效,有偏差,core,7,集团结算,制单后补入同日销售，仍能无差异地确认旧合计,1,0,0,0,core,g07_rates/month,20261213-162510-181628-core,g07_rates/month,Examiner/core/g07_rates.py
+CORE-220,有效,有偏差,core,7,集团结算,总部复看日本门店月结时按当前柜台数据重算，留下日元单头和人民币流水,1,0,0,0,core,g07_rates/month,20261213-162510-181628-core,g07_rates/month,Examiner/core/g07_rates.py
+CORE-221,有效,有偏差,core,7,集团合并,集团调整冲销后利润恢复正确，试算只剩负方向金额,1,0,0,0,core,g07_group/trial,20261213-162510-181628-core,g07_group/trial,Examiner/core/g07_group.py
+CORE-222,有效,有偏差,core,7,集团合并,两项资产间重分类使集团利润增加,1,0,0,0,core,g07_group/trial,20261213-162510-181628-core,g07_group/trial,Examiner/core/g07_group.py
+CORE-223,有效,有偏差,core,7,集团合并,尚有未办理的调整草稿时仍能封存集团月报,1,0,0,0,core,g07_group/trial,20261213-162510-181628-core,g07_group/trial,Examiner/core/g07_group.py
+CORE-224,有效,有偏差,core,7,集团合并,重开门店月结后使用旧报送草稿，集团单头与附件版本错位,1,0,0,0,core,g07_group/resend,20261213-162510-181628-core,g07_group/resend,Examiner/core/g07_group.py
+CORE-225,有效,有偏差,core,7,集团合并,重复草稿被退回时，解除了另一份已批准报送的门店锁定,1,0,0,0,core,g07_group/batch,20261213-162510-181628-core,g07_group/batch,Examiner/core/g07_group.py
+CORE-226,有效,有偏差,core,7,经营预算,年度预算按月分配后十二个月合计不等于年初批复,1,0,0,0,core,g07_group/annual,20261213-162510-181628-core,g07_group/annual,Examiner/core/g07_group.py
+CORE-227,有效,有偏差,core,7,经营预算,跨币种门店间调剂预算直接转移原币整数,1,0,0,0,core,g07_group/annual,20261213-162510-181628-core,g07_group/annual,Examiner/core/g07_group.py
+CORE-228,有效,有偏差,core,7,经营预算,预算新版新增门店推高总额，差异清单却显示没有变化,1,0,0,0,core,g07_group/annual,20261213-162510-181628-core,g07_group/annual,Examiner/core/g07_group.py
+CORE-229,有效,有偏差,core,7,经营预算,单独调整排班分钟后版本比较遗漏变更,1,0,0,0,core,g07_group/plan,20261213-162510-181628-core,g07_group/plan,Examiner/core/g07_group.py
+CORE-230,有效,有偏差,core,7,经营预算,未收到任何经营报表的年度预测自动归零,1,0,0,0,core,g07_group/plan,20261213-162510-181628-core,g07_group/plan,Examiner/core/g07_group.py
+CORE-231,有效,有偏差,core,7,资金中心,撤回复点后，交接联仍打印原复点的张数和金额,1,0,0,0,core,g07_money/counts,20261213-162510-181628-core,g07_money/counts,Examiner/core/g07_money.py
+CORE-232,有效,有偏差,core,7,资金中心,交班后柜内留存的备用金从门店外币头寸消失,1,0,0,0,core,g07_money/counts,20261213-162510-181628-core,g07_money/counts,Examiner/core/g07_money.py
+CORE-233,有效,有偏差,core,7,资金中心,正常拆袋后留存袋记录出现无实际依据的短款,1,0,0,0,core,g07_money/pouches,20261213-162510-181628-core,g07_money/pouches,Examiner/core/g07_money.py
+CORE-234,有效,有偏差,core,7,资金中心,退回缴存后状态恢复可用，已转金额未冲回导致二次无法提交,1,0,0,0,core,g07_money/pouches,20261213-162510-181628-core,g07_money/pouches,Examiner/core/g07_money.py
+CORE-235,有效,有偏差,core,7,资金中心,缴款中包含备用金时整袋沿用净营业收付的尾差比例,1,0,0,0,core,g07_money/retained,20261213-162510-181628-core,g07_money/retained,Examiner/core/g07_money.py
+CORE-236,有效,有偏差,core,7,资金中心,同机构手机钱包费率被用于银行卡收款,1,0,0,0,core,g07_money/channel,20261213-162510-181628-core,g07_money/channel,Examiner/core/g07_money.py
+CORE-237,有效,有偏差,core,7,资金中心,续签合约后待清算汇总将当月既有记录重复列入旧合同和续约,1,0,0,0,core,g07_money/channel,20261213-162510-181628-core,g07_money/channel,Examiner/core/g07_money.py
+CORE-238,有效,有偏差,core,7,资金中心,预约下周终止商户合同却使本周收单立即失效,1,0,0,0,core,g07_money/late,20261213-162510-181628-core,g07_money/late,Examiner/core/g07_money.py
+CORE-239,有效,有偏差,core,7,资金中心,约定手续费不退的银行卡交易被按全额返还手续费,1,0,0,0,core,g07_money/charges,20261213-162510-181628-core,g07_money/charges,Examiner/core/g07_money.py
+CORE-240,有效,有偏差,core,7,资金中心,退款与原刷卡流水共用参考号时，一条机构回执覆盖另一条,1,0,0,0,core,g07_money/charges,20261213-162510-181628-core,g07_money/charges,Examiner/core/g07_money.py
+CORE-241,有效,有偏差,core,7,机构往来,截止日当天开单无法使用仍有效的委托协议,1,0,0,0,core,g07_internal/agreements,20261213-162510-181628-core,g07_internal/agreements,Examiner/core/g07_internal.py
+CORE-242,有效,有偏差,core,7,机构往来,多币种未清费用占用额度错误,1,0,0,0,core,g07_internal/agreements,20261213-162510-181628-core,g07_internal/agreements,Examiner/core/g07_internal.py
+CORE-243,有效,有偏差,core,7,机构往来,撤销误开的联络单后，原业务编号不能用于更正,1,0,0,0,core,g07_internal/adjustments,20261213-162510-181628-core,g07_internal/adjustments,Examiner/core/g07_internal.py
+CORE-244,有效,有偏差,core,7,机构往来,已核减并记账的联络单留存联仍为原价,1,0,0,0,core,g07_internal/adjustments,20261213-162510-181628-core,g07_internal/adjustments,Examiner/core/g07_internal.py
+CORE-245,有效,有偏差,core,7,机构往来,调入仓退回的破损数量仍向收货方计费,1,0,0,0,core,g07_internal/goods,20261213-162510-181628-core,g07_internal/goods,Examiner/core/g07_internal.py
+CORE-246,有效,有偏差,core,7,机构往来,付款行已扣款而收款行未入账的批次可直接撤销并重新发起,1,0,0,0,core,g07_internal/remittance,20261213-162510-181628-core,g07_internal/remittance,Examiner/core/g07_internal.py
+CORE-247,有效,有偏差,core,7,机构往来,同一银行的收付两侧共用凭据编号，后到的一侧被当作重复,1,0,0,0,core,g07_internal/same_bank,20261213-162510-181628-core,g07_internal/same_bank,Examiner/core/g07_internal.py
+CORE-248,有效,有偏差,core,7,机构往来,手续费尚缺回单的支付委托提前标成结清,1,0,0,0,core,g07_internal/fee,20261213-162510-181628-core,g07_internal/fee,Examiner/core/g07_internal.py
+CORE-249,有效,有偏差,core,7,机构往来,合并委托首笔部分扣款回摊到联络单后总额少一分,1,0,0,0,core,g07_internal/allocation,20261213-162510-181628-core,g07_internal/allocation,Examiner/core/g07_internal.py
+CORE-250,有效,有偏差,core,7,机构往来,双方余额方向相反、绝对值一致，询证工作台仍标记有差异,1,0,0,0,core,g07_internal/letter,20261213-162510-181628-core,g07_internal/letter,Examiner/core/g07_internal.py
+CORE-251,有效,有偏差,core,7,机构往来,跨月结清后补发上月询证函时，月末未结项目消失,1,0,0,0,core,g07_internal/audit,20261213-162510-181628-core,g07_internal/audit,Examiner/core/g07_internal.py
+CORE-252,有效,有偏差,core,8,报表中心,营业小时图将本地上午交易算入凌晨,1,0,0,0,core,g08_sales/staff,20261213-162510-181628-core,g08_sales/staff,Examiner/core/g08_sales.py
+CORE-253,有效,有偏差,core,8,报表中心,交班后办理退回，退款被记给了原售货人,1,0,0,0,core,g08_sales/staff,20261213-162510-181628-core,g08_sales/staff,Examiner/core/g08_sales.py
+CORE-254,有效,有偏差,core,8,报表中心,跨部门小票在交叉表行合计重复计数,1,0,0,0,core,g08_sales/dimension,20261213-162510-181628-core,g08_sales/dimension,Examiner/core/g08_sales.py
+CORE-255,有效,有偏差,core,8,报表中心,混合支付从现金渠道下钻得到商品全额，超过现金实收,1,0,0,0,core,g08_sales/dimension,20261213-162510-181628-core,g08_sales/dimension,Examiner/core/g08_sales.py
+CORE-256,有效,有偏差,core,8,报表中心,同一位顾客连续两日购物被当作两位不同会员,1,0,0,0,core,g08_sales/visitors,20261213-162510-181628-core,g08_sales/visitors,Examiner/core/g08_sales.py
+CORE-257,有效,有偏差,core,8,报表中心,上期动销、本期停销的商品从环比明细消失,1,0,0,0,core,g08_sales/visitors,20261213-162510-181628-core,g08_sales/visitors,Examiner/core/g08_sales.py
+CORE-258,有效,有偏差,core,8,报表中心,单价不变只增加一笔客流，约半数被归因为价格上涨,1,0,0,0,core,g08_sales/volume,20261213-162510-181628-core,g08_sales/volume,Examiner/core/g08_sales.py
+CORE-259,有效,有偏差,core,8,库存分析,次日才收到的调拨使集团期末在途数为负,1,0,0,0,core,g08_supply/card,20261213-162510-181628-core,g08_supply/card,Examiner/core/g08_supply.py
+CORE-260,有效,有偏差,core,8,库存分析,今日售出的鲜奶也从昨日库龄金额中消失,1,0,0,0,core,g08_supply/card,20261213-162510-181628-core,g08_supply/card,Examiner/core/g08_supply.py
+CORE-261,有效,有偏差,core,8,补货计划,团购预留已从可用量扣除，再从预计余量扣了一次,1,0,0,0,core,g08_supply/proposal,20261213-162510-181628-core,g08_supply/proposal,Examiner/core/g08_supply.py
+CORE-262,有效,有偏差,core,8,补货计划,预约下周换版使原陈列数提前失效,1,0,0,0,core,g08_supply/proposal,20261213-162510-181628-core,g08_supply/proposal,Examiner/core/g08_supply.py
+CORE-263,有效,有偏差,core,8,补货计划,三日预测卡附带上周的出库量,1,0,0,0,core,g08_supply/horizon,20261213-162510-181628-core,g08_supply/horizon,Examiner/core/g08_supply.py
+CORE-264,有效,有偏差,core,8,补货计划,两次约定到货都提前到第一次交货日,1,0,0,0,core,g08_supply/horizon,20261213-162510-181628-core,g08_supply/horizon,Examiner/core/g08_supply.py
+CORE-265,有效,有偏差,core,8,补货计划,缩小货号范围后，面包沿用了原第一行鲜奶的采购批示,1,0,0,0,core,g08_supply/revise,20261213-162510-181628-core,g08_supply/revise,Examiner/core/g08_supply.py
+CORE-266,有效,有偏差,core,8,补货计划,待审计划改量越过额度后仍按旧金额签发,1,0,0,0,core,g08_supply/revise,20261213-162510-181628-core,g08_supply/revise,Examiner/core/g08_supply.py
+CORE-267,有效,有偏差,core,8,补货计划,苹果采购量原样导出再导入差一克,1,0,0,0,core,g08_supply/file,20261213-162510-181628-core,g08_supply/file,Examiner/core/g08_supply.py
+CORE-268,有效,有偏差,core,8,补货计划,尚未下达的第二批在追补时被当成供应短缺,1,0,0,0,core,g08_supply/deliveries,20261213-162510-181628-core,g08_supply/deliveries,Examiner/core/g08_supply.py
+CORE-269,有效,有偏差,core,8,补货计划,按供应商约定的一次运费被每张分期送货单重复计入,1,0,0,0,core,g08_supply/deliveries,20261213-162510-181628-core,g08_supply/deliveries,Examiner/core/g08_supply.py
+CORE-270,有效,有偏差,core,8,地区调剂,同一项建议拆成调拨和采购，建议数与目标陈列倍增,1,0,0,0,core,g08_procurement/split,20261213-162510-181628-core,g08_procurement/split,Examiner/core/g08_procurement.py
+CORE-271,有效,有偏差,core,8,补货计划,两个渠道补同种货，追单只补了最后一个渠道的不足,1,0,0,0,core,g08_procurement/split,20261213-162510-181628-core,g08_procurement/split,Examiner/core/g08_procurement.py
+CORE-272,有效,有偏差,core,8,采购询价,先报价后谢绝的供应商仍排第一,1,0,0,0,core,g08_procurement/refused,20261213-162510-181628-core,g08_procurement/refused,Examiner/core/g08_procurement.py
+CORE-273,有效,有偏差,core,8,采购询价,打印给供方复签的回单重新导入后抹掉满五件阶梯价格,1,0,0,0,core,g08_procurement/version,20261213-162510-181628-core,g08_procurement/version,Examiner/core/g08_procurement.py
+CORE-274,有效,有偏差,core,8,采购询价,每件五十元共四件，采购回单比成交确认少八分,1,0,0,0,core,g08_procurement/inherited,20261213-162510-181628-core,g08_procurement/inherited,Examiner/core/g08_procurement.py
+CORE-275,有效,有偏差,core,8,采购询价,询价议定的配送费在回填补货计划后消失,1,0,0,0,core,g08_procurement/freight,20261213-162510-181628-core,g08_procurement/freight,Examiner/core/g08_procurement.py
+CORE-276,有效,有偏差,core,8,供应商考评,同一采购单分日按时交货，首批被错误计迟到,1,0,0,0,core,g08_procurement/assessed,20261213-162510-181628-core,g08_procurement/assessed,Examiner/core/g08_procurement.py
+CORE-277,有效,有偏差,core,8,采购询价,周转箱押金计入询价应付，转采购后未随单或另行挂账,1,0,0,0,core,g08_procurement/bulk,20261213-162510-181628-core,g08_procurement/bulk,Examiner/core/g08_procurement.py
+CORE-278,有效,有偏差,core,8,收货月台,分两次排车时后车占用前车的清洁时段,3,0,0,0,core、journey,g08_receiving/between、unload-bay,20261213-162224-435433-journey、20261213-162510-181628-core,g08_receiving/between,Examiner/core/g08_receiving.py
+CORE-279,有效,有偏差,core,8,收货月台,供方失约，已取消预约的箱位仍被占用,2,0,0,0,core、journey,g08_receiving/between、unload-bay,20261213-162224-435433-journey、20261213-162510-181628-core,g08_receiving/between,Examiner/core/g08_receiving.py
+CORE-280,有效,有偏差,core,8,入库指引,验收改用实物生产批号后，上架单仍印预约临时批号,2,0,0,0,core、journey,dock-to-ledger、g08_receiving/batch,20261213-162224-435433-journey、20261213-162510-181628-core,g08_receiving/batch,Examiner/core/g08_receiving.py
+CORE-281,有效,有偏差,core,8,装卸费,供应商改为每箱十二瓶，仍按零售六连包计卸货费,1,0,0,0,core,g08_receiving/cartons,20261213-162510-181628-core,g08_receiving/cartons,Examiner/core/g08_receiving.py
+CORE-282,有效,有偏差,core,8,入库指引,实际到货少一箱，完成的上架指引仍列原四箱重量,2,0,0,0,core、journey,dock-to-ledger、g08_receiving/short,20261213-162224-435433-journey、20261213-162510-181628-core,g08_receiving/short,Examiner/core/g08_receiving.py
+CORE-283,有效,有偏差,core,8,装卸费,实到三箱仍按预约四箱结算装卸费,3,0,0,0,core、journey,dock-to-ledger、g08_receiving/short,20261213-162224-435433-journey、20261213-162510-181628-core,g08_receiving/short,Examiner/core/g08_receiving.py
+CORE-284,有效,有偏差,core,8,收货月台,改到下周重新排队，原时段预留量一直留在当天库容,1,0,0,0,core,g08_receiving/change,20261213-162510-181628-core,g08_receiving/change,Examiner/core/g08_receiving.py
+CORE-285,有效,有偏差,core,8,人员排班,后半夜已经值班的同事仍可接重叠的次日凌晨班,1,0,0,0,core,g08_staff/overlap,20261213-162510-181628-core,g08_staff/overlap,Examiner/core/g08_staff.py
+CORE-286,有效,有偏差,core,8,人员排班,按上周班表复制后，实际约定时段和休息被替换成默认班型,1,0,0,0,core,g08_staff/copy,20261213-162510-181628-core,g08_staff/copy,Examiner/core/g08_staff.py
+CORE-287,有效,有偏差,core,8,人员排班,只加备注也会使个别调整过的早班恢复原时段,1,0,0,0,core,g08_staff/copy,20261213-162510-181628-core,g08_staff/copy,Examiner/core/g08_staff.py
+CORE-288,有效,有偏差,core,8,人员排班,待签期间已准假的培训日仍照原名单发布,1,0,0,0,core,g08_staff/posted,20261213-162510-181628-core,g08_staff/posted,Examiner/core/g08_staff.py
+CORE-289,有效,有偏差,core,8,人员排班,另一位经理晚到的旧换班联改掉了已确认的接班人,1,0,0,0,core,g08_staff/exchange,20261213-162510-181628-core,g08_staff/exchange,Examiner/core/g08_staff.py
+CORE-290,有效,有偏差,core,8,门店考勤,两店同名设备流水号相同，后到的到岗记录被吞掉,1,0,0,0,core,g08_staff/terminal,20261213-162510-181628-core,g08_staff/terminal,Examiner/core/g08_staff.py
+CORE-291,有效,有偏差,core,8,门店考勤,离岗记录已订正，仍可签署旧的实到工时,3,0,0,0,core、journey,clock-hand-in、g08_staff/corrected,20261213-162224-435433-journey、20261213-162510-181628-core,g08_staff/corrected,Examiner/core/g08_staff.py
+CORE-292,有效,有偏差,core,8,人事成本,部门和门店分别试算后，同一工时卡进入两笔已过账成本,1,0,0,0,core,g08_staff/simultaneous,20261213-162510-181628-core,g08_staff/simultaneous,Examiner/core/g08_staff.py
+CORE-293,有效,有偏差,core,8,人事名册,预登记两周后调店，当日人事主档已转到新门店,1,0,0,0,core,g08_staff/support,20261213-162510-181628-core,g08_staff/support,Examiner/core/g08_staff.py
+CORE-294,有效,有偏差,core,8,门店人效,凌晨入场的顾客消失在夜场人效报表里,1,0,0,0,core,g08_floor/night,20261213-162510-181628-core,g08_floor/night,Examiner/core/g08_floor.py
+CORE-295,有效,有偏差,core,8,门店人效,收银员同日值两个短班，唯一一笔交易贡献了两份销售额,1,0,0,0,core,g08_floor/split,20261213-162510-181628-core,g08_floor/split,Examiner/core/g08_floor.py
+CORE-296,有效,有偏差,core,8,门店人效,同一时段按入口先后叠加，出现从未实际观测到的峰值,1,0,0,0,core,g08_floor/queue,20261213-162510-181628-core,g08_floor/queue,Examiner/core/g08_floor.py
+CORE-297,有效,有偏差,core,8,关联销售,指定扣退后看联购原票，退净的商品仍被当作与基准商品一起购买,2,0,0,0,core、journey,g08_floor/trail、weekend-pair,20261213-162224-435433-journey、20261213-162510-181628-core,g08_floor/trail,Examiner/core/g08_floor.py
+CORE-298,有效,有偏差,core,8,关联销售,明确关闭仅会员选项后，散客小票仍全部被排除,2,0,0,0,core、journey,g08_floor/bulk、weekend-pair,20261213-162224-435433-journey、20261213-162510-181628-core,g08_floor/bulk,Examiner/core/g08_floor.py
+CORE-299,有效,有偏差,core,8,陈列调整,卖场主管署名制单时只检索本人收银的单据，候选全部消失,1,0,0,0,core,g08_floor/selection,20261213-162510-181628-core,g08_floor/selection,Examiner/core/g08_floor.py
+CORE-300,有效,有偏差,core,8,陈列调整,只移主架时入口推广位也一并撤销,1,0,0,0,core,g08_floor/change,20261213-162510-181628-core,g08_floor/change,Examiner/core/g08_floor.py
+CORE-301,有效,有偏差,core,8,楼面巡架,价签错且需补货的商品，换签后从补货任务中消失,2,0,0,0,core、journey,fixture-review、g08_floor/inspection,20261213-162224-435433-journey、20261213-162510-181628-core,g08_floor/inspection,Examiner/core/g08_floor.py
+CORE-302,有效,有偏差,core,8,楼面巡架,已撤销的烘焙组仍是购物路线的唯一取货点,1,0,0,0,core,g08_floor/operation,20261213-162510-181628-core,g08_floor/operation,Examiner/core/g08_floor.py
+CORE-303,有效,有偏差,core,8,商品月评,已在本店停售的吐司仍留在仅售卖中商品的筛选结果,1,0,0,0,core,g08_target/listing,20261213-162510-181628-core,g08_target/listing,Examiner/core/g08_target.py
+CORE-304,有效,有偏差,core,8,商品月评,缩减排面后冷柜商品原有的固定陈列属性消失,2,0,0,0,core、journey,fixture-review、g08_target/reserve,20261213-162224-435433-journey、20261213-162510-181628-core,g08_target/reserve,Examiner/core/g08_target.py
+CORE-305,有效,有偏差,core,8,商品月评,两种贡献不同的类别在商品组合表里都占全店销售百分之百,2,0,0,0,core、journey,g08_target/participation、weekend-pair,20261213-162224-435433-journey、20261213-162510-181628-core,g08_target/participation,Examiner/core/g08_target.py
+CORE-306,有效,有偏差,core,8,营业目标,同一已下达计划的两份后继草稿都被签发为当前有效版,2,0,0,0,core、journey,dual-revision、g08_target/approval,20261213-162224-435433-journey、20261213-162510-181628-core,g08_target/approval,Examiner/core/g08_target.py
+CORE-307,有效,有偏差,core,8,营业目标,全店销售目标和重点乳品子目标同时下达，门店实绩出现重复销售,3,0,0,0,core、journey,daily-target、g08_target/account,20261213-162224-435433-journey、20261213-162510-181628-core,g08_target/account,Examiner/core/g08_target.py
+CORE-308,有效,有偏差,core,8,营业目标,分解粮油指标时把只售乳品的前两天也当成了粮油需求,1,0,0,0,core,g08_target/yesterday,20261213-162510-181628-core,g08_target/yesterday,Examiner/core/g08_target.py
+CORE-309,有效,有偏差,core,8,营业目标,待签目标单在检修停业通知下达后仍可无提示地派给停业日,1,0,0,0,core,g08_target/closure,20261213-162510-181628-core,g08_target/closure,Examiner/core/g08_target.py
+CORE-310,有效,有偏差,core,8,经营分析,次日全退后，昨日客群消费记录消失,1,0,0,0,core,g08_forms/hindsight,20261213-162510-181628-core,g08_forms/hindsight,Examiner/core/g08_forms.py
+CORE-311,有效,有偏差,core,8,经营分析,发券次日使用，昨日转化表提前体现了核销,1,0,0,0,core,g08_forms/hindsight,20261213-162510-181628-core,g08_forms/hindsight,Examiner/core/g08_forms.py
+CORE-312,有效,有偏差,core,8,经营分析,按比例分摊后，活动分到的销售额小于实际促销小票净额,1,0,0,0,core,g08_forms/stacked,20261213-162510-181628-core,g08_forms/stacked,Examiner/core/g08_forms.py
+CORE-313,有效,有偏差,core,8,经营分析,叠加优惠在组合报表的关联小票实收合计重复,1,0,0,0,core,g08_forms/stacked,20261213-162510-181628-core,g08_forms/stacked,Examiner/core/g08_forms.py
+CORE-314,有效,有偏差,core,8,经营分析,限定观察首月时复购人数仍含下月才二次到店者,1,0,0,0,core,g08_forms/periods,20261213-162510-181628-core,g08_forms/periods,Examiner/core/g08_forms.py
+CORE-315,有效,有偏差,core,8,经营工作簿,周期首日的七日均额包含次日营业,1,0,0,0,core,g08_forms/indicators,20261213-162510-181628-core,g08_forms/indicators,Examiner/core/g08_forms.py
+CORE-316,有效,有偏差,core,8,经营工作簿,没有会员交易的营业日压低会员客单价的加权均值,1,0,0,0,core,g08_forms/indicators,20261213-162510-181628-core,g08_forms/indicators,Examiner/core/g08_forms.py
+CORE-317,有效,有偏差,core,8,经营工作簿,工作簿补贴公式五厘舍去，与财务取整不同,1,0,0,0,core,g08_forms/indicators,20261213-162510-181628-core,g08_forms/indicators,Examiner/core/g08_forms.py
+CORE-318,有效,有偏差,core,8,经营工作簿,改为倒序列印后首行累计仍按原取数次序计算,1,0,0,0,core,g08_forms/indicators,20261213-162510-181628-core,g08_forms/indicators,Examiner/core/g08_forms.py
+CORE-319,有效,有偏差,core,8,经营工作簿,跨品类小票在当日小计与报表总计的票数不同,2,0,0,0,core、journey,g08_forms/subtotals、sales-format,20261213-162224-435433-journey、20261213-162510-181628-core,g08_forms/subtotals,Examiner/core/g08_forms.py
+CORE-320,有效,有偏差,core,8,经营工作簿,隔日补刊静态日结表时，原营业日滑到补刊当天,1,0,0,0,core,g08_forms/editions,20261213-162510-181628-core,g08_forms/editions,Examiner/core/g08_forms.py
+CORE-321,有效,有偏差,core,8,经营工作簿,同表两版先后签发，早版本的迟签使当前版丢失,2,0,0,0,core、journey,g08_forms/editions、sales-format,20261213-162224-435433-journey、20261213-162510-181628-core,g08_forms/editions,Examiner/core/g08_forms.py
+CORE-322,有效,有偏差,core,8,报送分发,不同岗位同名收件人只有一份回执,2,0,0,0,core、journey,g08_forms/mailing、monthly-copy,20261213-162224-435433-journey、20261213-162510-181628-core,g08_forms/mailing,Examiner/core/g08_forms.py
+CORE-323,有效,有偏差,core,8,报送分发,积压两期的前一日财务表追发时变成两份相同日期的文件,1,0,0,0,core,g08_forms/delayed,20261213-162510-181628-core,g08_forms/delayed,Examiner/core/g08_forms.py
+CORE-324,有效,有偏差,core,9,招商与联营,合约末日仍列在合同簿，取当天费率却无合同,1,0,0,0,core,g09_mall/term,20261213-162510-181628-core,g09_mall/term,Examiner/core/g09_mall.py
+CORE-325,有效,有偏差,core,9,招商与联营,短租柜撤回提前离场申请后长期占住铺位,1,0,0,0,core,g09_mall/term,20261213-162510-181628-core,g09_mall/term,Examiner/core/g09_mall.py
+CORE-326,有效,有偏差,core,9,招商与联营,两个专柜共同承担一件散称商品，尾差从一个柜组移到另一个,1,0,0,0,core,g09_mall/allocate,20261213-162510-181628-core,g09_mall/allocate,Examiner/core/g09_mall.py
+CORE-327,有效,有偏差,core,9,招商与联营,午间转入专柜的商品连同上午自营销售也计入柜款,1,0,0,0,core,g09_mall/allocate,20261213-162510-181628-core,g09_mall/allocate,Examiner/core/g09_mall.py
+CORE-328,有效,有偏差,core,9,招商与联营,整店日报只补报一柜时，另一柜的已签账记录一起冲销,1,0,0,0,core,g09_mall/amendment,20261213-162510-181628-core,g09_mall/amendment,Examiner/core/g09_mall.py
+CORE-329,有效,有偏差,core,9,商户往来,次日冲销以后，回看上一日商户余额与同期总账不符,1,0,0,0,core,g09_mall/past,20261213-162510-181628-core,g09_mall/past,Examiner/core/g09_mall.py
+CORE-330,有效,有偏差,core,9,商户往来,楼面和财务重复转交同一份退场签单后商户被扣两次,1,0,0,0,core,g09_mall/damage,20261213-162510-181628-core,g09_mall/damage,Examiner/core/g09_mall.py
+CORE-331,有效,有偏差,core,9,商户往来,同一应付先后发生两项核减后总账和商户账扣款不同,1,0,0,0,core,g09_mall/claims,20261213-162510-181628-core,g09_mall/claims,Examiner/core/g09_mall.py
+CORE-332,有效,有偏差,core,9,资金室,尚未制单的往来沿用商户已替换的收款去向,2,0,0,0,core、journey,bursar-receipts、g09_mall/account_changed,20261213-162224-435433-journey、20261213-162510-181628-core,g09_mall/account_changed,Examiner/core/g09_mall.py
+CORE-333,有效,有偏差,core,9,资金室,部分到账的首笔已扣全额手续费，仍重复预占此费用,2,0,0,0,core、journey,bursar-receipts、g09_mall/funding,20261213-162224-435433-journey、20261213-162510-181628-core,g09_mall/funding,Examiner/core/g09_mall.py
+CORE-334,有效,有偏差,core,9,资金室,两份待复核草案分开复核，已授权金额达到应付的两倍,1,0,0,0,core,g09_mall/double_authorization,20261213-162510-181628-core,g09_mall/double_authorization,Examiner/core/g09_mall.py
+CORE-335,有效,有偏差,core,9,资金室,交班再次登记同一张银行回单，专户两次扣款,3,0,0,0,core、journey,g09_mall/cash_window、window-journal,20261213-162224-435433-journey、20261213-162510-181628-core,g09_mall/cash_window,Examiner/core/g09_mall.py
+CORE-336,有效,有偏差,core,9,联营交接,独立收款机沿用相同班次流水号时，后一台日报被当作重送,1,0,0,0,core,g09_exchange/numbering,20261213-162510-181628-core,g09_exchange/numbering,Examiner/core/g09_exchange.py
+CORE-337,有效,有偏差,core,9,联营交接,统一对照启用后覆盖独立柜的专用机号,1,0,0,0,core,g09_exchange/numbering,20261213-162510-181628-core,g09_exchange/numbering,Examiner/core/g09_exchange.py
+CORE-338,有效,有偏差,core,9,联营交接,交接签收后被会计退回的日报在卷册回执中按办妥处理,1,0,0,0,core,g09_exchange/closures,20261213-162510-181628-core,g09_exchange/closures,Examiner/core/g09_exchange.py
+CORE-339,有效,有偏差,core,9,商户往来,月末日报的票据在次月开具并确认后仍显示未到,1,0,0,0,core,g09_exchange/period_invoice,20261213-162510-181628-core,g09_exchange/period_invoice,Examiner/core/g09_exchange.py
+CORE-340,有效,有偏差,core,9,商户往来,补录较早的未签副联会把已经签收的对账函改回未签,1,0,0,0,core,g09_exchange/assignment,20261213-162510-181628-core,g09_exchange/assignment,Examiner/core/g09_exchange.py
+CORE-341,有效,有偏差,core,9,资金室,查询历史专户可支余额时减去了以后才授权的付款,1,0,0,0,core,g09_exchange/balance,20261213-162510-181628-core,g09_exchange/balance,Examiner/core/g09_exchange.py
+CORE-342,有效,有偏差,core,9,联合登记,包装码和简码只有前导零不同时中心将鲜奶认成果品,1,0,0,0,core,g09_master/barcodes,20261213-162510-181628-core,g09_master/barcodes,Examiner/core/g09_master.py
+CORE-343,有效,有偏差,core,9,联合登记,柜期最后一天对照表列出有效号，收银查不到该号,2,0,0,0,core、journey,expiry-desk、g09_master/barcodes,20261213-162224-435433-journey、20261213-162510-181628-core,g09_master/barcodes,Examiner/core/g09_master.py
+CORE-344,有效,有偏差,core,9,联合登记,日本专柜价目交接后新店价升至原来的百倍,2,0,0,0,core、journey,foreign-sheets、g09_master/forms,20261213-162224-435433-journey、20261213-162510-181628-core,g09_master/forms,Examiner/core/g09_master.py
+CORE-345,有效,有偏差,core,9,联合登记,银萍D档会员读成集团不存在的黑金等级,1,0,0,0,core,g09_master/forms,20261213-162510-181628-core,g09_master/forms,Examiner/core/g09_master.py
+CORE-346,有效,有偏差,core,9,联合登记,已被撤回的供应协议随交接单进入新通讯录,1,0,0,0,core,g09_master/forms,20261213-162510-181628-core,g09_master/forms,Examiner/core/g09_master.py
+CORE-347,有效,有偏差,core,9,联合登记,两人基于同版资料办单，稍后发布的进价更正抹掉品名修正,1,0,0,0,core,g09_master/editions,20261213-162510-181628-core,g09_master/editions,Examiner/core/g09_master.py
+CORE-348,有效,有偏差,core,9,联合登记,供应商再交接时删掉原联系人，复核表却显示没有改动,1,0,0,0,core,g09_master/editions,20261213-162510-181628-core,g09_master/editions,Examiner/core/g09_master.py
+CORE-349,有效,有偏差,core,9,联合登记,两个会员档身份相同但各有储值，中心勾稽直接放行并号,1,0,0,0,core,g09_master/identities,20261213-162510-181628-core,g09_master/identities,Examiner/core/g09_master.py
+CORE-350,有效,有偏差,core,9,联合登记,并号后从旧柜改价，同一档案的主货号与正文货号分离,1,0,0,0,core,g09_master/identities,20261213-162510-181628-core,g09_master/identities,Examiner/core/g09_master.py
+CORE-351,有效,有偏差,core,9,柜面切换,旧册回执晚到后，中心让营业台重复领用已装订过的册页,2,0,0,0,core、journey,expiry-desk、g09_switchover/letters,20261213-162224-435433-journey、20261213-162510-181628-core,g09_switchover/letters,Examiner/core/g09_switchover.py
+CORE-352,有效,有偏差,core,9,柜面切换,先接收后搁置的全量册在补装时抹掉已经上柜的后续新品,1,0,0,0,core,g09_switchover/letters,20261213-162510-181628-core,g09_switchover/letters,Examiner/core/g09_switchover.py
+CORE-353,有效,有偏差,core,9,柜面切换,店价续页在生效当天仍然显示原价格,1,0,0,0,core,g09_switchover/schedule,20261213-162510-181628-core,g09_switchover/schedule,Examiner/core/g09_switchover.py
+CORE-354,有效,有偏差,core,9,柜面切换,按营业员启用资料后，沿用开班姓名收款仍按旧价结算,1,0,0,0,core,g09_switchover/schedule,20261213-162510-181628-core,g09_switchover/schedule,Examiner/core/g09_switchover.py
+CORE-355,有效,有偏差,core,9,柜面切换,经过多次转办的同一条差异被重复计入核对件数,2,0,0,0,core、journey,edition-rollout、g09_switchover/schedule,20261213-162224-435433-journey、20261213-162510-181628-core,g09_switchover/schedule,Examiner/core/g09_switchover.py
+CORE-356,有效,有偏差,core,9,柜面切换,柜面启用中心活动册后仍使用旧簿中的商品范围,1,0,0,0,core,g09_switchover/offers,20261213-162510-181628-core,g09_switchover/offers,Examiner/core/g09_switchover.py
+CORE-357,有效,有偏差,core,9,柜面切换,楼面独立预告的活动到开售日没有在前台生效,1,0,0,0,core,g09_switchover/offers,20261213-162510-181628-core,g09_switchover/offers,Examiner/core/g09_switchover.py
+CORE-358,有效,有偏差,core,9,区域营业账,退票先于销售存根送达，中心在原票上显示仍可全额退回,1,0,0,0,core,g09_district/turnover,20261213-162510-181628-core,g09_district/turnover,Examiner/core/g09_district.py
+CORE-359,有效,有偏差,core,9,区域营业账,原号退货单以更正资料补交一次，存根累计退货金额翻倍,1,0,0,0,core,g09_district/turnover,20261213-162510-181628-core,g09_district/turnover,Examiner/core/g09_district.py
+CORE-360,有效,有偏差,core,9,区域营业账,同一张票分两次收现金时每一个现金分录都减去了全票找零,1,0,0,0,core,g09_district/turnover,20261213-162510-181628-core,g09_district/turnover,Examiner/core/g09_district.py
+CORE-361,有效,有偏差,core,9,区域营业账,早班封袋尚未投递，营业交接却显示已连续确认到晚班的序号,1,0,0,0,core,g09_district/delivery,20261213-162510-181628-core,g09_district/delivery,Examiner/core/g09_district.py
+CORE-362,有效,有偏差,core,9,区域营业账,暂缓入账的封袋补寄后本地显示已入账，中心仍是待处理,1,0,0,0,core,g09_district/delivery,20261213-162510-181628-core,g09_district/delivery,Examiner/core/g09_district.py
+CORE-363,有效,有偏差,core,9,区域营业账,迟到的占用通知覆盖已经释放的预留量，中心差五瓶可售,1,0,0,0,core,g09_district/stock,20261213-162510-181628-core,g09_district/stock,Examiner/core/g09_district.py
+CORE-364,有效,有偏差,core,9,区域营业账,充值流水都到了，较早封袋的会员卡底让账户余额回退,1,0,0,0,core,g09_district/membership,20261213-162510-181628-core,g09_district/membership,Examiner/core/g09_district.py
+CORE-365,有效,有偏差,core,9,区域营业账,人工凭证已过账，旧的草稿袋到达后借贷又从试算表消失,1,0,0,0,core,g09_district/accounts,20261213-162510-181628-core,g09_district/accounts,Examiner/core/g09_district.py
+CORE-366,有效,有偏差,core,9,区域营业账,日结凭证页永远无法显示已经收到的待审草稿,1,0,0,0,core,g09_district/accounts,20261213-162510-181628-core,g09_district/accounts,Examiner/core/g09_district.py
+CORE-367,有效,有偏差,core,9,营业会核,两本增量账的对照左表漏了还未被交接员收集的原流水,1,0,0,0,core,g09_balance/open_books,20261213-162510-181628-core,g09_balance/open_books,Examiner/core/g09_balance.py
+CORE-368,有效,有偏差,core,9,营业会核,只重核总账，未曾复查的销售小票也被当成已消差,1,0,0,0,core,g09_balance/omitted,20261213-162510-181628-core,g09_balance/omitted,Examiner/core/g09_balance.py
+CORE-369,有效,有偏差,core,9,营业会核,按柜组拆单再合单，主办人员查看不到被合入的凭单附件,1,0,0,0,core,g09_balance/transfers,20261213-162510-181628-core,g09_balance/transfers,Examiner/core/g09_balance.py
+CORE-370,有效,有偏差,core,9,营业会核,原办理人重开合并办结的子单后没有任何相关差异，母单仍独占全部资料,1,0,0,0,core,g09_balance/transfers,20261213-162510-181628-core,g09_balance/transfers,Examiner/core/g09_balance.py
+CORE-371,有效,有偏差,core,9,营业会核,尾差口径撤回以后的新复核沿用已撤销的容许额,1,0,0,0,core,g09_balance/policy,20261213-162510-181628-core,g09_balance/policy,Examiner/core/g09_balance.py
+CORE-372,有效,有偏差,core,9,联合柜面,通知有效期最后一个营业日，受理席提前回落到原门店,1,0,0,0,core,g09_agency/run_out,20261213-162510-181628-core,g09_agency/run_out,Examiner/core/g09_agency.py
+CORE-373,有效,有偏差,core,9,联合柜面,顾客转店继续办理，两个待审申请都取得了同一瓶牛奶的退款授权,1,0,0,0,core,g09_agency/second_desk,20261213-162510-181628-core,g09_agency/second_desk,Examiner/core/g09_agency.py
+CORE-374,有效,有偏差,core,9,联合柜面,验货时核实了实物批次，但入库凭条沿用了原店推测的旧批次,1,0,0,0,core,g09_agency/custody,20261213-162510-181628-core,g09_agency/custody,Examiner/core/g09_agency.py
+CORE-375,有效,有偏差,core,9,联合柜面,会办退货通过传统服务单实付，地区仍保留未兑付的额度,1,0,0,0,core,g09_agency/old_counter,20261213-162510-181628-core,g09_agency/old_counter,Examiner/core/g09_agency.py
+CORE-376,有效,有偏差,core,9,异店清算,申请次日才实付，垫付款回到申请日清算，实付日少列一笔,1,0,0,0,core,g09_agency/delayed,20261213-162510-181628-core,g09_agency/delayed,Examiner/core/g09_agency.py
+CORE-377,有效,有偏差,core,9,异店清算,次日结清后，回看前一天的清算账龄，未结往来消失,1,0,0,0,core,g09_agency/past,20261213-162510-181628-core,g09_agency/past,Examiner/core/g09_agency.py
+CORE-378,有效,有偏差,core,9,区域营业账,异店实付并同步，受理店区域退货簿可查，原销售店区域存根已退额仍为零,2,0,0,0,core、journey,counter-refund、g09_agency/cross_file,20261213-162224-435433-journey、20261213-162510-181628-core,g09_agency/cross_file,Examiner/core/g09_agency.py
+CORE-379,有效,有偏差,core,9,联合柜面,已实付的本地回执在交班前重领，退回到可付款状态,2,0,0,0,core、journey,counter-refund、g09_agency/reissued,20261213-162224-435433-journey、20261213-162510-181628-core,g09_agency/reissued,Examiner/core/g09_agency.py
+CORE-380,有效,有偏差,core,9,营业原件,售退凭单并排调阅时两侧都变成最后读取的单据,3,0,0,0,core、journey,g09_film/pair、readers,20261213-162224-435433-journey、20261213-162510-181628-core,g09_film/pair,Examiner/core/g09_film.py
+CORE-381,有效,有偏差,core,9,营业原件,月卷从第二个64 KiB段起，阅读台在正确的编号下展示了其他凭证的正文,1,0,0,0,core,g09_film/register,20261213-162510-181628-core,g09_film/register,Examiner/core/g09_film.py
+CORE-382,有效,有偏差,core,9,营业原件,十六点以后的收银小票在卷内目录题签上显示负小时,1,0,0,0,core,g09_film/evening,20261213-162510-181628-core,g09_film/evening,Examiner/core/g09_film.py
+CORE-383,有效,有偏差,core,9,营业原件,财务补录前日凭证时，两个营业日的凭证缩在同一页上,1,0,0,0,core,g09_film/backdate,20261213-162510-181628-core,g09_film/backdate,Examiner/core/g09_film.py
+CORE-384,有效,有偏差,core,9,营业原件,二型机制作的退货卡送总目时实退额转为正收入,2,0,0,0,core、journey,g09_reading/silver、readers,20261213-162224-435433-journey、20261213-162510-181628-core,g09_reading/silver,Examiner/core/g09_reading.py
+CORE-385,有效,有偏差,core,9,营业原件,先后解除两张封存通知，先到期的一张重新改变卷袋的保管期,1,0,0,0,core,g09_reading/retain,20261213-162510-181628-core,g09_reading/retain,Examiner/core/g09_reading.py
+CORE-386,有效,有偏差,core,9,营业原件,同一张底片内的两份凭单在总部回执中占用两页,2,0,0,0,core、journey,g09_reading/sheets、loan-file,20261213-162224-435433-journey、20261213-162510-181628-core,g09_reading/sheets,Examiner/core/g09_reading.py
+CORE-387,有效,有偏差,core,9,营业原件,打印机缺纸取消任务后，调阅凭条仍算已印并占去可用联数,1,0,0,0,core,g09_reading/printer,20261213-162510-181628-core,g09_reading/printer,Examiner/core/g09_reading.py
+CORE-388,有效,有偏差,core,9,营业原件,编卷按销售号选单时漏掉挂在该销售号下的退款单,2,0,0,0,core、journey,g09_film/parent、readers,20261213-162224-435433-journey、20261213-162510-181628-core,g09_film/parent,Examiner/core/g09_film.py
+CORE-389,有效,有偏差,core,9,营业原件,原店核实异地调阅存根时，已在受理店交付的打印件显示未出纸,2,0,0,0,core、journey,g09_film/paper_at_branch、loan-file,20261213-162224-435433-journey、20261213-162510-181628-core,g09_film/paper_at_branch,Examiner/core/g09_film.py
+CORE-390,有效,有偏差,core,9,联营日报,制表人的经办身份被当作收银筛选，送签日报漏掉其他经办人的成交,3,0,0,0,core、journey,g09_mall/clerks、shopfront-journal,20261213-162224-435433-journey、20261213-162510-181628-core,g09_mall/clerks,Examiner/core/g09_mall.py
+CORE-391,有效,有偏差,core,9,价签机房,批量写签先排好的签面被末半排覆盖，打开行印校样又恢复正常,3,0,0,0,core、journey,floor-install、g09_rail/gang,20261213-162224-435433-journey、20261213-162510-181628-core,g09_rail/gang,Examiner/core/g09_rail.py
+CORE-392,有效,有偏差,core,9,价签机房,更换电池并领回签条后，控制盒排字占用仍未释放,2,0,0,0,core、journey,g09_rail/spares、label-receipt,20261213-162224-435433-journey、20261213-162510-181628-core,g09_rail/spares,Examiner/core/g09_rail.py
+CORE-393,有效,有偏差,core,9,价签机房,四楼 401 架 12 号已编到正确签面，回执却带回负地址,1,0,0,0,core,g09_rail/distant,20261213-162510-181628-core,g09_rail/distant,Examiner/core/g09_rail.py
+CORE-394,有效,有偏差,core,9,价签机房,门店编制的半公斤纸签机读卡已经在基价上换算过一次,3,0,0,0,core、journey,g09_rail/half_price、label-press,20261213-162224-435433-journey、20261213-162510-181628-core,g09_rail/half_price,Examiner/core/g09_rail.py
+CORE-395,有效,有偏差,core,9,价签机房,独立制卡台的公斤基价在旧纸签 500 克栏原样显示,2,0,0,0,core、journey,g09_rail/half_price、label-press,20261213-162224-435433-journey、20261213-162510-181628-core,g09_rail/half_price,Examiner/core/g09_rail.py
+CORE-396,有效,有偏差,core,9,价签机房,旧价格的挂起回条到达后，覆盖已写入的最新价格,1,0,0,0,core,g09_rail/delay,20261213-162510-181628-core,g09_rail/delay,Examiner/core/g09_rail.py
+CORE-397,有效,有偏差,core,9,价签机房,换品后旧柜回条填到了还未下发新卡的同号签位,2,0,0,0,core、journey,g09_rail/replacement、label-receipt,20261213-162224-435433-journey、20261213-162510-181628-core,g09_rail/replacement,Examiner/core/g09_rail.py
+CORE-398,有效,有偏差,core,9,价签机房,补收一张暂留回条却把已经签收的联数也计入本次收件,2,0,0,0,core、journey,g09_rail/overlap、label-receipt,20261213-162224-435433-journey、20261213-162510-181628-core,g09_rail/overlap,Examiner/core/g09_rail.py
+CORE-399,有效,有偏差,core,9,商品巡架,已转办的巡签单复读正常后可直接结单，楼面巡架仍挂待办,1,0,0,0,core,g09_rail/detached,20261213-162510-181628-core,g09_rail/detached,Examiner/core/g09_rail.py
+CORE-400,有效,有偏差,core,9,价签制卡,本店错收外币机读卡后，把外币金额直接挂到本地同号商品,1,0,0,0,core,g09_rail/relayed,20261213-162510-181628-core,g09_rail/relayed,Examiner/core/g09_rail.py
+CORE-401,有效,有偏差,core,9,门岗考勤,双门合抄的到店、离岗时刻都借用了末台卡钟的校时差,2,0,0,0,core、journey,clock-two-doors、g09_clocks/consoles,20261213-162224-435433-journey、20261213-162510-181628-core,g09_clocks/consoles,Examiner/core/g09_clocks.py
+CORE-402,有效,有偏差,core,9,门岗考勤,串口抄读只收到第一页，打开逐页清册后交班却完整,2,0,0,0,core、journey,clock-hand-in、g09_clocks/lead,20261213-162224-435433-journey、20261213-162510-181628-core,g09_clocks/lead,Examiner/core/g09_clocks.py
+CORE-403,有效,有偏差,core,9,门岗考勤,卡钟午间换卷后同号离岗记录被归为上班卡的重印联,2,0,0,0,core、journey,clock-two-doors、g09_clocks/rewind,20261213-162224-435433-journey、20261213-162510-181628-core,g09_clocks/rewind,Examiner/core/g09_clocks.py
+CORE-404,有效,有偏差,core,9,门岗考勤,昨日工牌交回再借出，补抄的打卡都落到今天领牌的人,1,0,0,0,core,g09_clocks/badge_date,20261213-162510-181628-core,g09_clocks/badge_date,Examiner/core/g09_clocks.py
+CORE-405,有效,有偏差,core,9,门岗考勤,原带再交把主管已经作废的重复打卡又签入有效流水,1,0,0,0,core,g09_clocks/voided,20261213-162510-181628-core,g09_clocks/voided,Examiner/core/g09_clocks.py
+CORE-406,有效,有偏差,core,9,门岗考勤,同牌剩余记录一并认领时连前一班已核实的工号也被改写,1,0,0,0,core,g09_clocks/named,20261213-162510-181628-core,g09_clocks/named,Examiner/core/g09_clocks.py
+JUDGE-001,有效,有偏差,judge,4,会员中心,合卡后旧单退款仍进已停用的原储值账户,2,0,0,0,journey,combined-account,20261213-162224-435433-journey,combined-account,python Judge/judge.py replay --reference combined-account
+JUDGE-002,有效,有偏差,judge,4,会员中心,合卡前消费在全退后仍给主卡留下消费积分,2,0,0,0,journey,combined-account、combined-points,20261213-162224-435433-journey,combined-account,python Judge/judge.py replay --reference combined-account
+JUDGE-003,有效,有偏差,judge,5,设备管理,等重果盘在同一张小票售出后只留一条秤签去向,1,0,0,0,journey,double-label,20261213-162224-435433-journey,double-label,python Judge/judge.py replay --reference double-label
+JUDGE-004,有效,有偏差,judge,5,仓储管理,手持扫描分区盘点同一商品，末行数量覆盖前一区域,1,0,0,0,journey,scan-count,20261213-162224-435433-journey,scan-count,python Judge/judge.py replay --reference scan-count
+JUDGE-005,有效,有偏差,judge,5,设备管理,打印两联小票中途换纸后重复打印第一联,2,0,0,0,journey,printer-interrupt,20261213-162224-435433-journey,printer-interrupt,python Judge/judge.py replay --reference printer-interrupt
+JUDGE-006,有效,有偏差,judge,5,门店联网,同一仓库的两家门店先后上报，会把同一批出库量算两次,2,0,0,0,journey,shared-warehouse,20261213-162224-435433-journey,shared-warehouse,python Judge/judge.py replay --reference shared-warehouse
+JUDGE-007,有效,有偏差,judge,6,电商履约,门店受理商城订单退货后，商城原单和收款日结仍按全额成交,4,0,0,0,journey,web-return,20261213-162224-435433-journey,web-return,python Judge/judge.py replay --reference web-return
+JUDGE-008,有效,有偏差,judge,6,电商履约,门店收款或过账失败，商城仍提前确认收款或交付,5,0,0,0,journey,web-after-close、web-short-balance,20261213-162224-435433-journey,"web-short-balance,web-after-close",python Judge/judge.py replay --reference web-short-balance web-after-close
+JUDGE-009,有效,有偏差,judge,6,城市配送,顾客已签收冷藏箱，改约补送常温箱时又派出整单,2,0,0,0,journey,part-delivery,20261213-162224-435433-journey,"part-delivery,second-visit",python Judge/judge.py replay --reference part-delivery second-visit
+JUDGE-010,有效,有偏差,judge,6,城市配送,承运人确认部分折减后，未结运费仍展示原价,1,0,0,0,journey,van-round,20261213-162224-435433-journey,van-round,python Judge/judge.py replay --reference van-round
+JUDGE-011,有效,有偏差,judge,6,电商履约,购物清单切换提货门店后，金额和商品币别仍取原店,3,0,0,0,journey,cart-transfer、travel-basket,20261213-162224-435433-journey,"cart-transfer,travel-basket",python Judge/judge.py replay --reference cart-transfer travel-basket
+JUDGE-012,有效,有偏差,judge,7,POS收银,日元销售联把商品、收款和找零金额全部缩成百分之一,3,0,0,0,journey,market-day、yen-change,20261213-162224-435433-journey,"market-day,yen-change",python Judge/judge.py replay --reference market-day yen-change
+JUDGE-013,有效,有偏差,judge,7,集团结算,月结单确认后补登记的客退出现在已签发销售清册中,2,0,0,0,journey,late-credit,20261213-162224-435433-journey,late-credit,python Judge/judge.py replay --reference late-credit
+JUDGE-014,有效,有偏差,judge,7,集团结算,按日折算的月结单仍按期末汇率显示销售清册与渠道合计,2,0,0,0,journey,daily-register,20261213-162224-435433-journey,daily-register,python Judge/judge.py replay --reference daily-register
+JUDGE-015,有效,有偏差,judge,7,资金中心,两种外币合付一张小票，币种报表只给第一种货币计笔数,1,0,0,0,journey,two-currencies,20261213-162224-435433-journey,two-currencies,python Judge/judge.py replay --reference two-currencies
+JUDGE-016,有效,有偏差,judge,7,售后中心,持原销售小票从普通退货入口全退，美元收款附联仍显示未退,2,0,0,0,journey,ordinary-fx-refund,20261213-162224-435433-journey,ordinary-fx-refund,python Judge/judge.py replay --reference slip-fx-refund ordinary-fx-refund
+JUDGE-017,有效,有偏差,judge,8,报表中心,顾客用两种方式各付一半，按渠道列出的税额和成本合计高于同班营业报表,3,0,0,0,journey,basket-margin,20261213-162224-435433-journey,basket-margin,python Judge/judge.py replay --reference --local-only basket-margin
+JUDGE-018,有效,有偏差,judge,8,报表中心,称重品按原标签分两次全退后，部门营业报表仍残留销售成本,3,0,0,0,journey,produce-credit,20261213-162224-435433-journey,produce-credit,python Judge/judge.py replay --reference --local-only produce-credit
+JUDGE-019,有效,有偏差,judge,8,报表中心,日本门店将单价 274 日元商品归入不足 10 的价位区间,1,0,0,0,journey,price-brackets,20261213-162224-435433-journey,price-brackets,python Judge/judge.py replay --reference --local-only price-brackets
+JUDGE-020,有效,有偏差,judge,8,报表中心,门店周报和集团快报对同一天的营业周编号不一致,1,0,0,0,journey,network-week,20261213-162224-435433-journey,network-week,python Judge/judge.py replay --reference --local-only network-week
+NATIVE-001,有效,有偏差,native,1,设备管理,净重标签在柜台重复扣盒重,1,0,0,0,native,净重标签在柜台重复扣盒重,20261213-164048-592953-native,净重标签在柜台重复扣盒重,python Examiner/native/replay.py --id NATIVE-001
+NATIVE-002,有效,有偏差,native,1,价格计算,定额称重标签扫回金额与已印金额不符,1,0,0,0,native,定额称重标签扫回金额与已印金额不符,20261213-164048-592953-native,定额称重标签扫回金额与已印金额不符,python Examiner/native/replay.py --id NATIVE-002
+NATIVE-003,有效,有偏差,native,1,商品中心,货架对比价放大克价舍入误差,1,0,0,0,native,货架对比价放大克价舍入误差,20261213-164048-592953-native,货架对比价放大克价舍入误差,python Examiner/native/replay.py --id NATIVE-003
+NATIVE-004,有效,有偏差,native,1,商品中心,不可拆盒的成组销售品未同时满足整组要求,1,0,0,0,native,不可拆盒的成组销售品未同时满足整组要求,20261213-164048-592953-native,不可拆盒的成组销售品未同时满足整组要求,python Examiner/native/replay.py --id NATIVE-004
+NATIVE-005,有效,有偏差,native,1,价格计算,星期五夜市变价单在周六凌晨失效,1,0,0,0,native,星期五夜市变价单在周六凌晨失效,20261213-164048-592953-native,星期五夜市变价单在周六凌晨失效,python Examiner/native/replay.py --id NATIVE-005
+NATIVE-006,有效,有偏差,native,1,POS收银,已找零现金单作废后交班虚增长款,1,0,0,0,native,已找零现金单作废后交班虚增长款,20261213-164048-592953-native,已找零现金单作废后交班虚增长款,python Examiner/native/replay.py --id NATIVE-006
+NATIVE-007,有效,有偏差,native,1,POS收银,钱箱足以找零时仍报告零钱不足,1,0,0,0,native,钱箱足以找零时仍报告零钱不足,20261213-164048-592953-native,钱箱足以找零时仍报告零钱不足,python Examiner/native/replay.py --id NATIVE-007
+NATIVE-008,有效,有偏差,native,1,POS收银,紧凑小票将原价与改价商品合并成同一单价,1,0,0,0,native,紧凑小票将原价与改价商品合并成同一单价,20261213-164048-592953-native,紧凑小票将原价与改价商品合并成同一单价,python Examiner/native/replay.py --id NATIVE-008
+NATIVE-009,有效,有偏差,native,1,POS收银,会员挂单取回后新扫商品不再享受原会员级别,1,0,0,0,native,会员挂单取回后新扫商品不再享受原会员级别,20261213-164048-592953-native,会员挂单取回后新扫商品不再享受原会员级别,python Examiner/native/replay.py --id NATIVE-009
+NATIVE-010,有效,有偏差,native,2,采购管理,星期订货表漏掉实际营业但零销售的一天,1,0,0,0,native,星期订货表漏掉实际营业但零销售的一天,20261213-164048-592953-native,星期订货表漏掉实际营业但零销售的一天,python Examiner/native/replay.py --id NATIVE-010
+NATIVE-011,有效,有偏差,native,2,采购管理,计划期结束后才到货的在途商品抵减本期订货,1,0,0,0,native,计划期结束后才到货的在途商品抵减本期订货,20261213-164048-592953-native,计划期结束后才到货的在途商品抵减本期订货,python Examiner/native/replay.py --id NATIVE-011
+NATIVE-012,有效,有偏差,native,2,采购管理,供应商赠箱被计入采购阶梯价门槛,1,0,0,0,native,供应商赠箱被计入采购阶梯价门槛,20261213-164048-592953-native,供应商赠箱被计入采购阶梯价门槛,python Examiner/native/replay.py --id NATIVE-012
+NATIVE-013,有效,有偏差,native,2,采购管理,免运费门槛取折扣前采购价,1,0,0,0,native,免运费门槛取折扣前采购价,20261213-164048-592953-native,免运费门槛取折扣前采购价,python Examiner/native/replay.py --id NATIVE-013
+NATIVE-014,有效,有偏差,native,2,仓储管理,先到期先出时无到期日的旧批次抢先发出,1,0,0,0,native,先到期先出时无到期日的旧批次抢先发出,20261213-164048-592953-native,先到期先出时无到期日的旧批次抢先发出,python Examiner/native/replay.py --id NATIVE-014
+NATIVE-015,有效,有偏差,native,2,仓储管理,整包不足以准确配齐时仍部分出库,1,0,0,0,native,整包不足以准确配齐时仍部分出库,20261213-164048-592953-native,整包不足以准确配齐时仍部分出库,python Examiner/native/replay.py --id NATIVE-015
+NATIVE-016,有效,有偏差,native,2,仓储管理,盘点前已下架但盘点后才过账的出库形成虚假盘亏,1,0,0,0,native,盘点前已下架但盘点后才过账的出库形成虚假盘亏,20261213-164048-592953-native,盘点前已下架但盘点后才过账的出库形成虚假盘亏,python Examiner/native/replay.py --id NATIVE-016
+NATIVE-017,有效,有偏差,native,2,采购管理,到货日与鲜度最后一天的计日口径不一致,1,0,0,0,native,到货日与鲜度最后一天的计日口径不一致,20261213-164048-592953-native,到货日与鲜度最后一天的计日口径不一致,python Examiner/native/replay.py --id NATIVE-017
+NATIVE-018,有效,有偏差,native,2,采购管理,不同供应商使用同号送货单时第二家未入库,1,0,0,0,native,不同供应商使用同号送货单时第二家未入库,20261213-164048-592953-native,不同供应商使用同号送货单时第二家未入库,python Examiner/native/replay.py --id NATIVE-018
+NATIVE-019,有效,有偏差,native,2,采购管理,保鲜上限低于供应商起订量时仍发出无效补货建议,1,0,0,0,native,保鲜上限低于供应商起订量时仍发出无效补货建议,20261213-164048-592953-native,保鲜上限低于供应商起订量时仍发出无效补货建议,python Examiner/native/replay.py --id NATIVE-019
+NATIVE-020,有效,有偏差,native,2,采购管理,同一采购行分批到货时入库货值与整行应付不相等,1,0,0,0,native,同一采购行分批到货时入库货值与整行应付不相等,20261213-164048-592953-native,同一采购行分批到货时入库货值与整行应付不相等,python Examiner/native/replay.py --id NATIVE-020
+NATIVE-021,有效,有偏差,native,3,财务总账,联营柜日报独立导出时多出 3.7% 结算基数,1,0,0,0,native,联营柜日报独立导出时多出 3.7% 结算基数,20261213-164048-592953-native,联营柜日报独立导出时多出 3.7% 结算基数,python Examiner/native/replay.py --id NATIVE-021
+NATIVE-022,有效,有偏差,native,3,财务总账,联营结算台直接导入真实销售时反向缩小基数,1,0,0,0,native,联营结算台直接导入真实销售时反向缩小基数,20261213-164048-592953-native,联营结算台直接导入真实销售时反向缩小基数,python Examiner/native/replay.py --id NATIVE-022
+NATIVE-023,有效,有偏差,native,3,财务总账,营业日起始分钟内的销售错误归属到前一日,1,0,0,0,native,营业日起始分钟内的销售错误归属到前一日,20261213-164048-592953-native,营业日起始分钟内的销售错误归属到前一日,python Examiner/native/replay.py --id NATIVE-023
+NATIVE-024,有效,有偏差,native,3,财务总账,全额阶梯扣点在恰好达标时仍沿用上一档,1,0,0,0,native,全额阶梯扣点在恰好达标时仍沿用上一档,20261213-164048-592953-native,全额阶梯扣点在恰好达标时仍沿用上一档,python Examiner/native/replay.py --id NATIVE-024
+NATIVE-025,有效,有偏差,native,3,售后中心,分批归还周转包装时押金没有累计分摊,1,0,0,0,native,分批归还周转包装时押金没有累计分摊,20261213-164048-592953-native,分批归还周转包装时押金没有累计分摊,python Examiner/native/replay.py --id NATIVE-025
+NATIVE-026,有效,有偏差,native,3,售后中心,分次退货偏离原支付方式金额比例,1,0,0,0,native,分次退货偏离原支付方式金额比例,20261213-164048-592953-native,分次退货偏离原支付方式金额比例,python Examiner/native/replay.py --id NATIVE-026
+NATIVE-027,有效,有偏差,native,3,财务总账,银行卡批次编号隔日循环后两日流水匹配同一张回单,1,0,0,0,native,银行卡批次编号隔日循环后两日流水匹配同一张回单,20261213-164048-592953-native,银行卡批次编号隔日循环后两日流水匹配同一张回单,python Examiner/native/replay.py --id NATIVE-027
+NATIVE-028,有效,有偏差,native,3,财务总账,整批净收款正好为零时仍收固定结算费,1,0,0,0,native,整批净收款正好为零时仍收固定结算费,20261213-164048-592953-native,整批净收款正好为零时仍收固定结算费,python Examiner/native/replay.py --id NATIVE-028
+NATIVE-029,有效,有偏差,native,3,财务总账,补发储值卡后已过期赠额重新可用,1,0,0,0,native,补发储值卡后已过期赠额重新可用,20261213-164048-592953-native,补发储值卡后已过期赠额重新可用,python Examiner/native/replay.py --id NATIVE-029
+NATIVE-030,有效,有偏差,native,3,财务总账,两门店同号凭证汇总后账户凭证数少一张,1,0,0,0,native,两门店同号凭证汇总后账户凭证数少一张,20261213-164048-592953-native,两门店同号凭证汇总后账户凭证数少一张,python Examiner/native/replay.py --id NATIVE-030
+NATIVE-031,有效,有偏差,native,3,财务总账,第五十三周同比的七个营业日都指向上年同一天,1,0,0,0,native,第五十三周同比的七个营业日都指向上年同一天,20261213-164048-592953-native,第五十三周同比的七个营业日都指向上年同一天,python Examiner/native/replay.py --id NATIVE-031
+NATIVE-032,有效,有偏差,native,3,售后中心,同一次退换提交中同一件序列商品被重复核入,1,0,0,0,native,同一次退换提交中同一件序列商品被重复核入,20261213-164048-592953-native,同一次退换提交中同一件序列商品被重复核入,python Examiner/native/replay.py --id NATIVE-032
+NATIVE-033,有效,有偏差,native,4,促销引擎,旧商品部指令的本地金额覆盖被 XML 模板吞掉,1,0,0,0,native,旧商品部指令的本地金额覆盖被 XML 模板吞掉,20261213-164048-592953-native,旧商品部指令的本地金额覆盖被 XML 模板吞掉,python Examiner/native/replay.py --id NATIVE-033
+NATIVE-034,有效,有偏差,native,4,促销引擎,买二赠一按货架价而不是会员实付单价选赠品,1,0,0,0,native,买二赠一按货架价而不是会员实付单价选赠品,20261213-164048-592953-native,买二赠一按货架价而不是会员实付单价选赠品,python Examiner/native/replay.py --id NATIVE-034
+NATIVE-035,有效,有偏差,native,4,促销引擎,固定面值券在活动预算不足时被部分核销,1,0,0,0,native,固定面值券在活动预算不足时被部分核销,20261213-164048-592953-native,固定面值券在活动预算不足时被部分核销,python Examiner/native/replay.py --id NATIVE-035
+NATIVE-036,有效,有偏差,native,4,会员中心,无期限老积分在限期活动积分之前被耗用,1,0,0,0,native,无期限老积分在限期活动积分之前被耗用,20261213-164048-592953-native,无期限老积分在限期活动积分之前被耗用,python Examiner/native/replay.py --id NATIVE-036
+NATIVE-037,有效,有偏差,native,4,会员中心,归并积分欠额后仍可全额使用另一账户的积分,1,0,0,0,native,归并积分欠额后仍可全额使用另一账户的积分,20261213-164048-592953-native,归并积分欠额后仍可全额使用另一账户的积分,python Examiner/native/replay.py --id NATIVE-037
+NATIVE-038,有效,有偏差,native,4,促销引擎,批量领券可以突破券批发行上限,1,0,0,0,native,批量领券可以突破券批发行上限,20261213-164048-592953-native,批量领券可以突破券批发行上限,python Examiner/native/replay.py --id NATIVE-038
+NATIVE-039,有效,有偏差,native,4,促销引擎,前日预占券隔日已过有效期仍被核销,1,0,0,0,native,前日预占券隔日已过有效期仍被核销,20261213-164048-592953-native,前日预占券隔日已过有效期仍被核销,python Examiner/native/replay.py --id NATIVE-039
+NATIVE-040,有效,有偏差,native,4,会员中心,家庭会籍续期将冻结附卡活动计入共享资格,1,0,0,0,native,家庭会籍续期将冻结附卡活动计入共享资格,20261213-164048-592953-native,家庭会籍续期将冻结附卡活动计入共享资格,python Examiner/native/replay.py --id NATIVE-040
+NATIVE-041,有效,有偏差,native,4,会员中心,续期在会籍有效期最后一天提前降级,1,0,0,0,native,续期在会籍有效期最后一天提前降级,20261213-164048-592953-native,续期在会籍有效期最后一天提前降级,python Examiner/native/replay.py --id NATIVE-041
+NATIVE-042,有效,有偏差,native,4,会员中心,卡表导出的多行备注无法再导入,1,0,0,0,native,卡表导出的多行备注无法再导入,20261213-164048-592953-native,卡表导出的多行备注无法再导入,python Examiner/native/replay.py --id NATIVE-042
+NATIVE-043,有效,有偏差,native,4,会员中心,消费积分返还原路时没有冲抵同账户欠分,1,0,0,0,native,消费积分返还原路时没有冲抵同账户欠分,20261213-164048-592953-native,消费积分返还原路时没有冲抵同账户欠分,python Examiner/native/replay.py --id NATIVE-043
+NATIVE-044,有效,有偏差,native,5,设备管理,中文品名后制表位向右漂移,1,0,0,0,native,中文品名后制表位向右漂移,20261213-164048-592953-native,中文品名后制表位向右漂移,python Examiner/native/replay.py --id NATIVE-044
+NATIVE-045,有效,有偏差,native,5,仓储管理,盘点货损已隔离仍未显示预留缺口,1,0,0,0,native,盘点货损已隔离仍未显示预留缺口,20261213-164048-592953-native,盘点货损已隔离仍未显示预留缺口,python Examiner/native/replay.py --id NATIVE-045
+NATIVE-046,有效,有偏差,native,5,设备管理,早期手持机负调整上载后变成盘盈,1,0,0,0,native,早期手持机负调整上载后变成盘盈,20261213-164048-592953-native,早期手持机负调整上载后变成盘盈,python Examiner/native/replay.py --id NATIVE-046
+NATIVE-047,有效,有偏差,native,5,设备管理,前一日未回传的首条盘点覆盖次日首条,1,0,0,0,native,前一日未回传的首条盘点覆盖次日首条,20261213-164048-592953-native,前一日未回传的首条盘点覆盖次日首条,python Examiner/native/replay.py --id NATIVE-047
+NATIVE-048,有效,有偏差,native,5,门店联网,允许先传后页时过早确认连续收讫号,1,0,0,0,native,允许先传后页时过早确认连续收讫号,20261213-164048-592953-native,允许先传后页时过早确认连续收讫号,python Examiner/native/replay.py --id NATIVE-048
+NATIVE-049,有效,有偏差,native,5,仓储管理,部分取消预留后余量无法正常提货,1,0,0,0,native,部分取消预留后余量无法正常提货,20261213-164048-592953-native,部分取消预留后余量无法正常提货,python Examiner/native/replay.py --id NATIVE-049
+NATIVE-050,有效,有偏差,native,5,仓储管理,来货流水使用混合平均价替代实际进价,1,0,0,0,native,来货流水使用混合平均价替代实际进价,20261213-164048-592953-native,来货流水使用混合平均价替代实际进价,python Examiner/native/replay.py --id NATIVE-050
+NATIVE-051,有效,有偏差,native,5,门店联网,调入方单独上传能在调出未确认时增加库存,1,0,0,0,native,调入方单独上传能在调出未确认时增加库存,20261213-164048-592953-native,调入方单独上传能在调出未确认时增加库存,python Examiner/native/replay.py --id NATIVE-051
+NATIVE-052,有效,有偏差,native,5,仓储管理,不停业盘点将期间隔离动作再次生成报损冻结,1,0,0,0,native,不停业盘点将期间隔离动作再次生成报损冻结,20261213-164048-592953-native,不停业盘点将期间隔离动作再次生成报损冻结,python Examiner/native/replay.py --id NATIVE-052
+NATIVE-053,有效,有偏差,native,5,设备管理,选页补打的回执将原页码重编为第一页,1,0,0,0,native,选页补打的回执将原页码重编为第一页,20261213-164048-592953-native,选页补打的回执将原页码重编为第一页,python Examiner/native/replay.py --id NATIVE-053
+NATIVE-054,有效,有偏差,native,5,设备管理,保留键位模式下新增畅销品挤占可沿用的旧键,1,0,0,0,native,保留键位模式下新增畅销品挤占可沿用的旧键,20261213-164048-592953-native,保留键位模式下新增畅销品挤占可沿用的旧键,python Examiner/native/replay.py --id NATIVE-054
+NATIVE-055,有效,有偏差,native,6,任务调度,无人值守券表沿用上一店职员工号,1,0,0,0,native,无人值守券表沿用上一店职员工号,20261213-164048-592953-native,无人值守券表沿用上一店职员工号,python Examiner/native/replay.py --id NATIVE-055
+NATIVE-056,有效,有偏差,native,6,任务调度,静默试算失败被交班台记为成功,1,0,0,0,native,静默试算失败被交班台记为成功,20261213-164048-592953-native,静默试算失败被交班台记为成功,python Examiner/native/replay.py --id NATIVE-056
+NATIVE-057,有效,有偏差,native,6,任务调度,只有二号工作台的待打单时无法获得机时,1,0,0,0,native,只有二号工作台的待打单时无法获得机时,20261213-164048-592953-native,只有二号工作台的待打单时无法获得机时,python Examiner/native/replay.py --id NATIVE-057
+NATIVE-058,有效,有偏差,native,6,任务调度,第一版设备的迟到完成写入已复用的接单槽,1,0,0,0,native,第一版设备的迟到完成写入已复用的接单槽,20261213-164048-592953-native,第一版设备的迟到完成写入已复用的接单槽,python Examiner/native/replay.py --id NATIVE-058
+NATIVE-059,有效,有偏差,native,6,任务调度,快速设备先应答后挂起导致交班单一直等候,1,0,0,0,native,快速设备先应答后挂起导致交班单一直等候,20261213-164048-592953-native,快速设备先应答后挂起导致交班单一直等候,python Examiner/native/replay.py --id NATIVE-059
+NATIVE-060,有效,有偏差,native,6,任务调度,已取消登记被迟到的成功回执重新激活,1,0,0,0,native,已取消登记被迟到的成功回执重新激活,20261213-164048-592953-native,已取消登记被迟到的成功回执重新激活,python Examiner/native/replay.py --id NATIVE-060
+NATIVE-061,有效,有偏差,native,6,任务调度,紧急日结的多级前置输入被普通打印抢占,1,0,0,0,native,紧急日结的多级前置输入被普通打印抢占,20261213-164048-592953-native,紧急日结的多级前置输入被普通打印抢占,python Examiner/native/replay.py --id NATIVE-061
+NATIVE-062,有效,有偏差,native,6,任务调度,等候空闲工作台时重新计算已等待时长,1,0,0,0,native,等候空闲工作台时重新计算已等待时长,20261213-164048-592953-native,等候空闲工作台时重新计算已等待时长,python Examiner/native/replay.py --id NATIVE-062
+NATIVE-063,有效,有偏差,native,6,任务调度,队首缺少资质时可运行的普通作业被整班搁置,1,0,0,0,native,队首缺少资质时可运行的普通作业被整班搁置,20261213-164048-592953-native,队首缺少资质时可运行的普通作业被整班搁置,python Examiner/native/replay.py --id NATIVE-063
+NATIVE-064,有效,有偏差,native,6,任务调度,同名日结通道误投给后登记的门店,1,0,0,0,native,同名日结通道误投给后登记的门店,20261213-164048-592953-native,同名日结通道误投给后登记的门店,python Examiner/native/replay.py --id NATIVE-064
+NATIVE-065,有效,有偏差,native,6,任务调度,清算已接收但回执遗失后的重传形成二次入账,1,0,0,0,native,清算已接收但回执遗失后的重传形成二次入账,20261213-164048-592953-native,清算已接收但回执遗失后的重传形成二次入账,python Examiner/native/replay.py --id NATIVE-065
+NATIVE-066,有效,有偏差,native,6,任务调度,先到撤销后到原票时清算端又显示已入账,1,0,0,0,native,先到撤销后到原票时清算端又显示已入账,20261213-164048-592953-native,先到撤销后到原票时清算端又显示已入账,python Examiner/native/replay.py --id NATIVE-066
+NATIVE-067,有效,有偏差,native,7,集团结算,渠道约定手续费不退时仍冲回最低收费,1,0,0,0,native,渠道约定手续费不退时仍冲回最低收费,20261213-164048-592953-native,渠道约定手续费不退时仍冲回最低收费,python Examiner/native/replay.py --id NATIVE-067
+NATIVE-068,有效,有偏差,native,7,集团结算,地区专牌在撤牌时刻仍被选入收款报价,1,0,0,0,native,地区专牌在撤牌时刻仍被选入收款报价,20261213-164048-592953-native,地区专牌在撤牌时刻仍被选入收款报价,python Examiner/native/replay.py --id NATIVE-068
+NATIVE-069,有效,有偏差,native,7,集团结算,回拨后第二轮同名时刻的带偏移小票错入上一班,1,0,0,0,native,回拨后第二轮同名时刻的带偏移小票错入上一班,20261213-164048-592953-native,回拨后第二轮同名时刻的带偏移小票错入上一班,python Examiner/native/replay.py --id NATIVE-069
+NATIVE-070,有效,有偏差,native,7,集团结算,外币卡隔日全退使用当日牌价而非原始扣款,1,0,0,0,native,外币卡隔日全退使用当日牌价而非原始扣款,20261213-164048-592953-native,外币卡隔日全退使用当日牌价而非原始扣款,python Examiner/native/replay.py --id NATIVE-070
+NATIVE-071,有效,有偏差,native,7,集团结算,外钞收款的本币找零又被计入当日净销,1,0,0,0,native,外钞收款的本币找零又被计入当日净销,20261213-164048-592953-native,外钞收款的本币找零又被计入当日净销,python Examiner/native/replay.py --id NATIVE-071
+NATIVE-072,有效,有偏差,native,7,集团结算,分次付清全部外币后原始记账币仍留尾差,1,0,0,0,native,分次付清全部外币后原始记账币仍留尾差,20261213-164048-592953-native,分次付清全部外币后原始记账币仍留尾差,python Examiner/native/replay.py --id NATIVE-072
+NATIVE-073,有效,有偏差,native,7,集团结算,集团外币调拨中间本位币取整改变最终结算额,1,0,0,0,native,集团外币调拨中间本位币取整改变最终结算额,20261213-164048-592953-native,集团外币调拨中间本位币取整改变最终结算额,python Examiner/native/replay.py --id NATIVE-073
+NATIVE-074,有效,有偏差,native,7,集团结算,不同合同和指定账户的对向调拨被直接冲抵,1,0,0,0,native,不同合同和指定账户的对向调拨被直接冲抵,20261213-164048-592953-native,不同合同和指定账户的对向调拨被直接冲抵,python Examiner/native/replay.py --id NATIVE-074
+NATIVE-075,有效,有偏差,native,7,集团结算,百日元挂牌的现钞买入价按一日元写入,1,0,0,0,native,百日元挂牌的现钞买入价按一日元写入,20261213-164048-592953-native,百日元挂牌的现钞买入价按一日元写入,python Examiner/native/replay.py --id NATIVE-075
+NATIVE-076,有效,有偏差,native,7,集团结算,银行报价单中的数值停牌标记没有生效,1,0,0,0,native,银行报价单中的数值停牌标记没有生效,20261213-164048-592953-native,银行报价单中的数值停牌标记没有生效,python Examiner/native/replay.py --id NATIVE-076
+NATIVE-077,有效,有偏差,native,7,集团结算,统一牌价与地方专牌同版号时下发次序覆盖专牌,1,0,0,0,native,统一牌价与地方专牌同版号时下发次序覆盖专牌,20261213-164048-592953-native,统一牌价与地方专牌同版号时下发次序覆盖专牌,python Examiner/native/replay.py --id NATIVE-077
+NATIVE-078,有效,有偏差,native,8,报表中心,同一贡献名次跨越分层线时获得不同等级,1,0,0,0,native,同一贡献名次跨越分层线时获得不同等级,20261213-164048-592953-native,同一贡献名次跨越分层线时获得不同等级,python Examiner/native/replay.py --id NATIVE-078
+NATIVE-079,有效,有偏差,native,8,报表中心,上期亏损时减亏列为负增长,1,0,0,0,native,上期亏损时减亏列为负增长,20261213-164048-592953-native,上期亏损时减亏列为负增长,python Examiner/native/replay.py --id NATIVE-079
+NATIVE-080,有效,有偏差,native,8,报表中心,两台收款机各自编号的小票在店级统计中只算一张,1,0,0,0,native,两台收款机各自编号的小票在店级统计中只算一张,20261213-164048-592953-native,两台收款机各自编号的小票在店级统计中只算一张,python Examiner/native/replay.py --id NATIVE-080
+NATIVE-081,有效,有偏差,native,8,商品经营,分行扫码后同购置信度超过百分之百,1,0,0,0,native,分行扫码后同购置信度超过百分之百,20261213-164048-592953-native,分行扫码后同购置信度超过百分之百,python Examiner/native/replay.py --id NATIVE-081
+NATIVE-082,有效,有偏差,native,8,经营预算,全区推介会把停业装修日重新分配进预算,1,0,0,0,native,全区推介会把停业装修日重新分配进预算,20261213-164048-592953-native,全区推介会把停业装修日重新分配进预算,python Examiner/native/replay.py --id NATIVE-082
+NATIVE-083,有效,有偏差,native,8,经营预算,输入简化时段比例后当段未结束时应完进度为零,1,0,0,0,native,输入简化时段比例后当段未结束时应完进度为零,20261213-164048-592953-native,输入简化时段比例后当段未结束时应完进度为零,python Examiner/native/replay.py --id NATIVE-083
+NATIVE-084,有效,有偏差,native,8,客流与排班,客流计连续两次读数相同仍增加整段流量,1,0,0,0,native,客流计连续两次读数相同仍增加整段流量,20261213-164048-592953-native,客流计连续两次读数相同仍增加整段流量,python Examiner/native/replay.py --id NATIVE-084
+NATIVE-085,有效,有偏差,native,8,商品经营,同批商品两次收货按单位成本回推货值增加库存金额,1,0,0,0,native,同批商品两次收货按单位成本回推货值增加库存金额,20261213-164048-592953-native,同批商品两次收货按单位成本回推货值增加库存金额,python Examiner/native/replay.py --id NATIVE-085
+NATIVE-086,有效,有偏差,native,8,商品经营,已过期前批未售库存占用后批未来的正常需求,1,0,0,0,native,已过期前批未售库存占用后批未来的正常需求,20261213-164048-592953-native,已过期前批未售库存占用后批未来的正常需求,python Examiner/native/replay.py --id NATIVE-086
+NATIVE-087,有效,有偏差,native,8,客流与排班,按半小时排班的人工费合计与整班支付不相等,1,0,0,0,native,按半小时排班的人工费合计与整班支付不相等,20261213-164048-592953-native,按半小时排班的人工费合计与整班支付不相等,python Examiner/native/replay.py --id NATIVE-087
+NATIVE-088,有效,有偏差,native,9,旧版联营交接,同一联营接口的现存静态库与用随附源码重编后的扣款金额不同,1,0,0,0,native,同一联营接口的现存静态库与用随附源码重编后的扣款金额不同,20261213-164048-592953-native,同一联营接口的现存静态库与用随附源码重编后的扣款金额不同,python Examiner/native/replay.py --id NATIVE-088
+NATIVE-089,有效,有偏差,native,9,旧版组件构建,首次安装付款日历失败，原命令再执行一次成功,1,0,0,0,native,首次安装付款日历失败，原命令再执行一次成功,20261213-164048-592953-native,首次安装付款日历失败，原命令再执行一次成功,python Examiner/native/replay.py --id NATIVE-089
+NATIVE-090,有效,有偏差,native,9,旧版组件构建,单独重布日结客户端依赖上次整机安装的分店档,1,0,0,0,native,单独重布日结客户端依赖上次整机安装的分店档,20261213-164048-592953-native,单独重布日结客户端依赖上次整机安装的分店档,python Examiner/native/replay.py --id NATIVE-090
+NATIVE-091,有效,有偏差,native,9,旧版组件构建,定宽日报接收台编译依赖的头文件拼写与交付目录大小写不符,1,0,0,0,native,定宽日报接收台编译依赖的头文件拼写与交付目录大小写不符,20261213-164048-592953-native,定宽日报接收台编译依赖的头文件拼写与交付目录大小写不符,python Examiner/native/replay.py --id NATIVE-091
+NATIVE-092,有效,有偏差,native,9,旧版组件构建,重制合同表把文创柜保证金返还周期从三周改回两周,1,0,0,0,native,重制合同表把文创柜保证金返还周期从三周改回两周,20261213-164048-592953-native,重制合同表把文创柜保证金返还周期从三周改回两周,python Examiner/native/replay.py --id NATIVE-092
+NATIVE-093,有效,有偏差,native,9,旧版组件构建,新开店的日报表头与栏位编译器互相要求对方已生成的表,1,0,0,0,native,新开店的日报表头与栏位编译器互相要求对方已生成的表,20261213-164048-592953-native,新开店的日报表头与栏位编译器互相要求对方已生成的表,python Examiner/native/replay.py --id NATIVE-093
+NATIVE-094,有效,有偏差,native,9,旧版组件构建,商品部和联营台读同一负扣点通知却给出相反方向的调整,1,0,0,0,native,商品部和联营台读同一负扣点通知却给出相反方向的调整,20261213-164048-592953-native,商品部和联营台读同一负扣点通知却给出相反方向的调整,python Examiner/native/replay.py --id NATIVE-094
+NATIVE-095,有效,有偏差,native,9,旧版组件构建,交接目录工具在新工具链下默认编译失败,1,0,0,0,native,交接目录工具在新工具链下默认编译失败,20261213-164048-592953-native,交接目录工具在新工具链下默认编译失败,python Examiner/native/replay.py --id NATIVE-095
+NATIVE-096,有效,有偏差,native,9,旧版组件构建,制作区域档案只允许从旧工具目录启动,1,0,0,0,native,制作区域档案只允许从旧工具目录启动,20261213-164048-592953-native,制作区域档案只允许从旧工具目录启动,python Examiner/native/replay.py --id NATIVE-096
+NATIVE-097,有效,有偏差,native,9,旧版组件构建,租金估算在两套优化参数下出现一分差额,1,0,0,0,native,租金估算在两套优化参数下出现一分差额,20261213-164048-592953-native,租金估算在两套优化参数下出现一分差额,python Examiner/native/replay.py --id NATIVE-097
+NATIVE-098,有效,有偏差,native,9,联营商户,未指定单号的到账款先冲销了后到期的货款,1,0,0,0,native,未指定单号的到账款先冲销了后到期的货款,20261213-164048-592953-native,未指定单号的到账款先冲销了后到期的货款,python Examiner/native/replay.py --id NATIVE-098
+NATIVE-099,有效,有偏差,native,9,联营商户,已核销部分全部退汇后原回单仍列为部分入账,1,0,0,0,native,已核销部分全部退汇后原回单仍列为部分入账,20261213-164048-592953-native,已核销部分全部退汇后原回单仍列为部分入账,python Examiner/native/replay.py --id NATIVE-099
+NATIVE-100,有效,有偏差,native,9,联营商户,全区新签的通用费率盖过尚有效的门店专约,1,0,0,0,native,全区新签的通用费率盖过尚有效的门店专约,20261213-164048-592953-native,全区新签的通用费率盖过尚有效的门店专约,python Examiner/native/replay.py --id NATIVE-100
+NATIVE-101,有效,有偏差,native,9,联营商户,同一计租组在多门店开柜被重复收取固定月费和保底差额,1,0,0,0,native,同一计租组在多门店开柜被重复收取固定月费和保底差额,20261213-164048-592953-native,同一计租组在多门店开柜被重复收取固定月费和保底差额,python Examiner/native/replay.py --id NATIVE-101
+NATIVE-102,有效,有偏差,native,9,联营商户,普通扣费抢占了唯一可以抵扣指定退货的原应付单,1,0,0,0,native,普通扣费抢占了唯一可以抵扣指定退货的原应付单,20261213-164048-592953-native,普通扣费抢占了唯一可以抵扣指定退货的原应付单,python Examiner/native/replay.py --id NATIVE-102
+NATIVE-103,有效,有偏差,native,9,联营商户,银行以受理时的回单号补发到账结果被当作记录冲突,1,0,0,0,native,银行以受理时的回单号补发到账结果被当作记录冲突,20261213-164048-592953-native,银行以受理时的回单号补发到账结果被当作记录冲突,python Examiner/native/replay.py --id NATIVE-103
+NATIVE-104,有效,有偏差,native,9,旧版联营交接,总台标为不合格的日报在装卷后列为可接收,1,0,0,0,native,总台标为不合格的日报在装卷后列为可接收,20261213-164048-592953-native,总台标为不合格的日报在装卷后列为可接收,python Examiner/native/replay.py --id NATIVE-104
+NATIVE-105,有效,有偏差,native,9,旧版联营交接,不承担商品成本的代销柜仍分得一部分商品进价,1,0,0,0,native,不承担商品成本的代销柜仍分得一部分商品进价,20261213-164048-592953-native,不承担商品成本的代销柜仍分得一部分商品进价,python Examiner/native/replay.py --id NATIVE-105
+NATIVE-106,有效,有偏差,native,9,旧版联营交接,不同柜组使用的带零和不带零的柜号相互干扰,1,0,0,0,native,不同柜组使用的带零和不带零的柜号相互干扰,20261213-164048-592953-native,不同柜组使用的带零和不带零的柜号相互干扰,python Examiner/native/replay.py --id NATIVE-106
+NATIVE-107,有效,有偏差,native,9,旧版联营交接,十号修订单不能替换已登记的九号单,1,0,0,0,native,十号修订单不能替换已登记的九号单,20261213-164048-592953-native,十号修订单不能替换已登记的九号单,python Examiner/native/replay.py --id NATIVE-107
+NATIVE-108,有效,有偏差,native,9,旧版联营交接,撤回最近一次核准的更正时还原成最初日报,1,0,0,0,native,撤回最近一次核准的更正时还原成最初日报,20261213-164048-592953-native,撤回最近一次核准的更正时还原成最初日报,python Examiner/native/replay.py --id NATIVE-108
+NATIVE-109,有效,有偏差,native,9,labels,同价商品移到新货架后增量换签单未开印,1,0,0,0,native,同价商品移到新货架后增量换签单未开印,20261213-164048-592953-native,同价商品移到新货架后增量换签单未开印,python Examiner/native/replay.py --id NATIVE-109
+NATIVE-110,有效,有偏差,native,9,labels,同张到货单的多个品种各自从第一箱编号造成条码重复,1,0,0,0,native,同张到货单的多个品种各自从第一箱编号造成条码重复,20261213-164048-592953-native,同张到货单的多个品种各自从第一箱编号造成条码重复,python Examiner/native/replay.py --id NATIVE-110
+NATIVE-111,有效,有偏差,native,9,labels,按两张切纸时未切末尾的单张标签,1,0,0,0,native,按两张切纸时未切末尾的单张标签,20261213-164048-592953-native,按两张切纸时未切末尾的单张标签,python Examiner/native/replay.py --id NATIVE-111
+NATIVE-112,有效,有偏差,native,9,labels,同一机头的送印结果随记录状态栏日志与否发生变化,1,0,0,0,native,同一机头的送印结果随记录状态栏日志与否发生变化,20261213-164048-592953-native,同一机头的送印结果随记录状态栏日志与否发生变化,python Examiner/native/replay.py --id NATIVE-112
+NATIVE-113,有效,有偏差,native,9,labels,团队领签后由实际安装人复核自己的工作仍获通过,1,0,0,0,native,团队领签后由实际安装人复核自己的工作仍获通过,20261213-164048-592953-native,团队领签后由实际安装人复核自己的工作仍获通过,python Examiner/native/replay.py --id NATIVE-113
+NATIVE-114,有效,有偏差,native,9,labels,同一商品在多处陈列时一次匿名试扫被当作所有位置都已核过,1,0,0,0,native,同一商品在多处陈列时一次匿名试扫被当作所有位置都已核过,20261213-164048-592953-native,同一商品在多处陈列时一次匿名试扫被当作所有位置都已核过,python Examiner/native/replay.py --id NATIVE-114

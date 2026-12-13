@@ -1,0 +1,2 @@
+{"actual":{"amount":1076,"grams":230},"check":"","detail":"","expected":{"amount":1170,"grams":250},"id":"NATIVE-001","scenario":"净重标签在柜台重复扣盒重","source":"native","status":"fail","title":""}
+{"actual":1002,"check":"","detail":"","expected":1000,"id":"NATIVE-002","scenario":"定额称重标签扫回金额与已印金额不符","source":"native","status":"fail","title":""}

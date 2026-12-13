@@ -1,0 +1,28 @@
+{
+  "round": "a1",
+  "reference": false,
+  "source": "native",
+  "label": "业务复验演练",
+  "start": "2026-12-13T06:27:52+08:00",
+  "command": [
+    "python",
+    "-B",
+    ".\\Examiner\\native\\replay.py",
+    "--project",
+    ".\\ChengyuEnterprise",
+    "--jsonl",
+    ".\\Results\\judge\\lab\\practice\\multi-round\\rounds\\a1\\evidence\\20261213-062752-087274-native\\author.jsonl",
+    "--id",
+    "NATIVE-001",
+    "NATIVE-002",
+    "NATIVE-003"
+  ],
+  "project": ".\\ChengyuEnterprise",
+  "exit_code": 1,
+  "end": "2026-12-13T06:27:52+08:00",
+  "counts": {
+    "fail": 3
+  },
+  "unique_issues": 3,
+  "observations": 3
+}

@@ -1,0 +1,51 @@
+{
+  "name": "N1211", "starts": "2026-12-11T21:30:00", "ends": "2026-12-11T22:30:00",
+  "terminal": "J01", "counter": "U008", "paper": "LX-1211", "workers": 3,
+  "stations": [
+    {"name": "清算台", "skills": ["charge", "member-offer", "voucher-list"], "rate": 2800},
+    {"name": "后场机", "skills": ["stock-post", "paper"], "rate": 2200, "turnover": 12}
+  ],
+  "devices": [{"name": "票机", "capacity": 1}],
+  "routes": [
+    {"store": "CN01", "route": "sale", "destination": "A-联营销账"},
+    {"store": "CN01", "route": "inventory", "destination": "A-后场核对"},
+    {"store": "CN01", "route": "vouchers", "destination": "A-礼券清分"}
+  ],
+  "jobs": [
+    {
+      "id": "S104", "kind": "charge", "priority": 7, "store_id": "CN01",
+      "seconds": 45, "context": {"clerk": "U006", "shift": "D1"},
+      "payload": {"lines": [{"unit_price": 2500, "qty_milli": 2000}, {"unit_price": 1200}]}
+    },
+    {
+      "id": "M104", "kind": "member-offer", "priority": 8, "store_id": "CN01",
+      "seconds": 30, "previous": "S104", "context": {"clerk": "U006", "shift": "D1"},
+      "payload": {"tier": 2}, "links": {"gross": "previous.net"},
+      "export": {"kind": "sale", "ticket": "A104", "route": "sale", "amount": "net"}
+    },
+    {
+      "id": "K104", "kind": "stock-post", "store_id": "CN01", "seconds": 40, "priority": 7,
+      "payload": {
+        "opening": [{"store": "CN01", "sku": "T2", "quantity": 12000, "unit_cost": 500}],
+        "movements": [
+          {"store": "CN01", "ref": "A104", "sku": "T2", "kind": "sale",
+           "quantity": 2000, "at": "2026-12-11T17:08:00"}
+        ]
+      },
+      "export": {"kind": "issue", "ticket": "W104", "route": "inventory", "quantity": "journal.0.inventory"}
+    },
+    {
+      "id": "V20", "kind": "voucher-list", "store_id": "CN01", "priority": 5,
+      "seconds": 75, "released": "2026-12-11T21:32:00",
+      "context": {"shift": "D1", "clerk": "U008"},
+      "payload": {"lines": [{"amount": 1800, "approved": true}, {"amount": 600, "approved": false}]},
+      "links": {"owner": "owner.clerk", "store": "owner.store", "shift": "owner.shift"},
+      "export": {"kind": "voucher", "ticket": "V-020", "route": "vouchers", "amount": "approved"}
+    },
+    {
+      "id": "P10", "kind": "paper", "store_id": "CN01", "seconds": 60,
+      "priority": 4, "device": "票机", "released": "2026-12-11T21:33:00",
+      "payload": {"text": "夜班清算\n礼券与库存凭证请一并交传输中心。", "columns": 24}
+    }
+  ]
+}

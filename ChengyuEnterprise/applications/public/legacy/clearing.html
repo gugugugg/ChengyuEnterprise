@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>往来结算 · 澄屿商业</title>
+  <link rel="icon" href="/isle.svg">
+  <link rel="stylesheet" href="/legacy/desk.css">
+  <link rel="stylesheet" href="/legacy/clearing.css">
+</head>
+<body>
+  <header class="team">
+    <h1>澄屿商业</h1>
+    <strong>往来结算</strong>
+    <span id="location"></span>
+    <span id="trade-date"></span>
+    <nav>
+      <a href="/legacy/central.html">营业内勤</a>
+      <a href="/">返回岗位</a>
+    </nav>
+  </header>
+  <div id="service-note" role="status" aria-live="polite"></div>
+  <section class="menu">
+    <label>机构<select id="entity"></select></label>
+    <label>账期<input id="period" type="month"></label>
+    <button id="refresh">查账</button>
+    <button id="create" class="positive">开结算单</button>
+    <span class="flex"></span>
+    <button id="check">币值换算</button>
+    <button id="print">对账联</button>
+  </section>
+  <main class="settlement-book">
+    <section>
+      <div class="binding">
+        <h2>集团往来</h2>
+        <span id="group-month"></span>
+      </div>
+      <div class="frame" id="documents"></div>
+      <div class="page-controls" id="documents-nav"></div>
+      <div class="ledger-totals" id="balance"></div>
+    </section>
+    <section>
+      <div class="binding">
+        <h2>外币折算表</h2>
+        <button id="new-rate">登记牌价</button>
+      </div>
+      <div class="fields">
+        <label>原币
+          <select id="currency">
+            <option value="">全部</option>
+            <option value="JPY">日元</option>
+            <option value="USD">美元</option>
+          </select>
+        </label>
+        <span>1 单位原币兑人民币</span>
+      </div>
+      <div class="frame" id="rates"></div>
+      <div class="page-controls" id="rates-nav"></div>
+    </section>
+  </main>
+  <div id="modal-host"></div>
+  <div id="paper"></div>
+  <script src="/legacy/desk.js"></script>
+  <script src="/legacy/clearing.js"></script>
+</body>
+</html>
